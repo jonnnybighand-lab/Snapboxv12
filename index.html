@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- PackSnap v12.7 -->
+  <!-- PackSnap v12.8 -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v12.7)</title>
+  <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v12.8)</title>
   <meta name="theme-color" content="#4f46e5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -514,7 +514,7 @@ svg{flex-shrink:0}
           </svg>
         </div>
         <div class="leading-tight">
-          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v12.7</span></div>
+          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v12.8</span></div>
           <div class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Storage Inventory &amp; Declutter</div>
         </div>
       </button>
@@ -698,10 +698,10 @@ svg{flex-shrink:0}
       </div>
 
       <!-- Quick Add Item into Box -->
-      <form id="detailQuickAddForm" class="flex gap-2 mb-4">
-        <input id="detailQuickAddInput" type="text" placeholder="Quick-add an item to this box..." class="flex-1 h-12 px-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500" />
-        <input id="detailQuickAddQty" type="number" min="1" max="999" value="1" aria-label="Quantity" class="w-16 h-12 px-2 text-center rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500/40" />
-        <button type="submit" class="h-12 px-4 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-semibold hover:opacity-90 transition-opacity shrink-0">Add</button>
+      <form id="detailQuickAddForm" novalidate class="flex gap-2 mb-4">
+        <input id="detailQuickAddInput" type="text" enterkeyhint="done" placeholder="Quick-add an item to this box..." class="flex-1 h-12 px-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500" />
+        <input id="detailQuickAddQty" type="number" min="1" max="999" value="1" inputmode="numeric" aria-label="Quantity" class="w-16 h-12 px-2 text-center rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500/40" />
+        <button id="detailQuickAddBtn" type="submit" class="h-12 px-4 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-semibold hover:opacity-90 transition-opacity shrink-0">Add</button>
       </form>
 
       <!-- Detail Controls -->
@@ -4329,21 +4329,35 @@ svg{flex-shrink:0}
             showToast('Box deleted.');
           });
         });
-        document.getElementById('detailQuickAddForm').addEventListener('submit', e => {
-          e.preventDefault();
+        const handleDetailQuickAdd = () => {
           const nameInput = document.getElementById('detailQuickAddInput');
           const qtyInput = document.getElementById('detailQuickAddQty');
-          const name = nameInput.value.trim();
-          if (!name || !ui.activeBoxId) return;
+          const name = (nameInput.value || '').trim();
+          if (!ui.activeBoxId) {
+            showToast('Open a box first to add items.', 'error');
+            return;
+          }
+          if (!name) {
+            showToast('Type an item name first.', 'error');
+            nameInput.focus();
+            return;
+          }
+          const newStatus = (ui.detailFilter && ui.detailFilter !== 'all' && DISPOSITIONS[ui.detailFilter]) ? ui.detailFilter : 'keep';
+          const qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
           data.items.unshift({
             id: uid('it'),
             boxId: ui.activeBoxId,
             name,
-            qty: Math.max(1, parseInt(qtyInput.value, 10) || 1),
+            qty,
             category: 'General',
-            packed: false,
+            status: newStatus,
+            packed: newStatus === 'keep',
             notes: '',
             thumb: null,
+            fullPhoto: null,
+            box_2d: null,
+            markerNum: null,
+            exampleIcon: null,
             createdAt: new Date().toISOString()
           });
           nameInput.value = '';
@@ -4351,7 +4365,15 @@ svg{flex-shrink:0}
           persistData();
           renderStats();
           renderBoxDetailView();
-          showToast('Item added.', 'success');
+          showToast(`Added "${name}" to this box.`, 'success');
+        };
+        document.getElementById('detailQuickAddForm').addEventListener('submit', e => {
+          e.preventDefault();
+          handleDetailQuickAdd();
+        });
+        document.getElementById('detailQuickAddBtn').addEventListener('click', e => {
+          e.preventDefault();
+          handleDetailQuickAdd();
         });
         document.querySelectorAll('.dfilter-btn').forEach(btn => {
           btn.addEventListener('click', () => {
