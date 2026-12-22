@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- PackSnap v12.9 -->
+  <!-- PackSnap v13 -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v12.9)</title>
+  <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v13)</title>
   <meta name="theme-color" content="#4f46e5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -514,7 +514,7 @@ svg{flex-shrink:0}
           </svg>
         </div>
         <div class="leading-tight">
-          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v12.9</span></div>
+          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v13</span></div>
           <div class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Storage Inventory &amp; Declutter</div>
         </div>
       </button>
@@ -1398,7 +1398,7 @@ svg{flex-shrink:0}
             </div>
           </div>
           <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mt-3">
-            <span>Local storage usage</span>
+            <span>On-device storage</span>
             <span id="storageUsageText" class="font-semibold tabular-nums">0 KB</span>
           </div>
         </div>
@@ -1565,6 +1565,72 @@ svg{flex-shrink:0}
           showToast('Storage full — try removing old thumbnails or exporting a backup.', 'error');
           return false;
         }
+      }
+
+      // v13 IndexedDB Storage Engine (hundreds of MB local capacity + graceful localStorage fallback)
+      const IDB_NAME = 'packsnap_db';
+      const IDB_STORE = 'app_state';
+      const IDB_KEY = 'state_v1';
+      let idbInstance = null;
+      let storageEngine = 'localStorage';
+
+      function idbOpen() {
+        if (idbInstance) return Promise.resolve(idbInstance);
+        return new Promise((resolve, reject) => {
+          if (typeof indexedDB === 'undefined' || !indexedDB) {
+            return reject(new Error('IndexedDB unavailable'));
+          }
+          try {
+            const req = indexedDB.open(IDB_NAME, 1);
+            req.onupgradeneeded = () => {
+              const db = req.result;
+              if (!db.objectStoreNames.contains(IDB_STORE)) {
+                db.createObjectStore(IDB_STORE);
+              }
+            };
+            req.onsuccess = () => {
+              idbInstance = req.result;
+              idbInstance.onclose = () => { idbInstance = null; };
+              resolve(idbInstance);
+            };
+            req.onerror = () => reject(req.error || new Error('IndexedDB open failed'));
+            req.onblocked = () => reject(new Error('IndexedDB blocked'));
+          } catch (e) {
+            reject(e);
+          }
+        });
+      }
+
+      function idbGetState() {
+        return idbOpen().then(db => new Promise((resolve, reject) => {
+          try {
+            const tx = db.transaction(IDB_STORE, 'readonly');
+            const req = tx.objectStore(IDB_STORE).get(IDB_KEY);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => reject(req.error);
+          } catch (e) {
+            reject(e);
+          }
+        }));
+      }
+
+      function idbSetState(val) {
+        return idbOpen().then(db => new Promise((resolve, reject) => {
+          try {
+            const tx = db.transaction(IDB_STORE, 'readwrite');
+            const req = tx.objectStore(IDB_STORE).put(val, IDB_KEY);
+            req.onsuccess = () => resolve(true);
+            req.onerror = () => reject(req.error);
+          } catch (e) {
+            reject(e);
+          }
+        }));
+      }
+
+      function formatBytesHuman(bytes) {
+        if (!bytes || bytes < 1024) return (bytes || 0) + ' B';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+        return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
       }
 
       const SAMPLE_THUMBS = {
@@ -2664,8 +2730,19 @@ svg{flex-shrink:0}
       }
 
       function persistData() {
-        safeWriteStorage(STORAGE_KEY, data);
-        updateStorageReadout();
+        if (storageEngine === 'IndexedDB') {
+          idbSetState(data).then(() => {
+            updateStorageReadout();
+          }).catch(() => {
+            safeWriteStorage(STORAGE_KEY, data);
+            updateStorageReadout();
+          });
+          // Best-effort small mirror to localStorage (ignore quota silently when IndexedDB succeeds)
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+        } else {
+          safeWriteStorage(STORAGE_KEY, data);
+          updateStorageReadout();
+        }
         if (isCloudConfigured()) {
           ui.syncStatus = 'dirty';
           updateSyncIndicators();
@@ -4157,12 +4234,29 @@ svg{flex-shrink:0}
       }
 
       function updateStorageReadout() {
-        try {
-          const bytes = (localStorage.getItem(STORAGE_KEY) || '').length + (localStorage.getItem(SETTINGS_KEY) || '').length;
-          const kb = (bytes / 1024).toFixed(1);
-          document.getElementById('storageUsageText').textContent = kb + ' KB';
-        } catch (e) {
-          document.getElementById('storageUsageText').textContent = 'Unavailable';
+        const el = document.getElementById('storageUsageText');
+        if (!el) return;
+        const approxBytes = (() => {
+          try { return JSON.stringify(data).length; } catch (e) { return 0; }
+        })();
+        if (storageEngine === 'IndexedDB') {
+          if (navigator.storage && typeof navigator.storage.estimate === 'function') {
+            navigator.storage.estimate().then(est => {
+              const used = (est && typeof est.usage === 'number' && est.usage > 0) ? est.usage : approxBytes;
+              el.textContent = `Using IndexedDB — ~${formatBytesHuman(used)} stored locally`;
+            }).catch(() => {
+              el.textContent = `Using IndexedDB — ~${formatBytesHuman(approxBytes)} stored locally`;
+            });
+          } else {
+            el.textContent = `Using IndexedDB — ~${formatBytesHuman(approxBytes)} stored locally`;
+          }
+        } else {
+          try {
+            const bytes = (localStorage.getItem(STORAGE_KEY) || '').length + (localStorage.getItem(SETTINGS_KEY) || '').length;
+            el.textContent = `Using localStorage — ~${formatBytesHuman(bytes)}`;
+          } catch (e) {
+            el.textContent = 'Unavailable';
+          }
         }
       }
 
@@ -5099,7 +5193,7 @@ svg{flex-shrink:0}
         if (nm) speakText(nm, true);
       });
 
-      // Initialize App
+      // Initialize App (instant paint from localStorage, then hydrate/migrate IndexedDB seamlessly)
       ensureBoxCodes();
       updateSpeechButtons();
       updateSyncIndicators();
@@ -5108,6 +5202,40 @@ svg{flex-shrink:0}
       updateApiKeyIndicators();
       bindEvents();
       if (!checkHashRoute()) setView('boxes');
+      updateStorageReadout();
+
+      (async function hydrateIndexedDb() {
+        try {
+          const idbData = await idbGetState();
+          storageEngine = 'IndexedDB';
+          if (idbData && Array.isArray(idbData.boxes) && Array.isArray(idbData.items)) {
+            data = idbData;
+            ensureBoxCodes();
+            backfillSampleThumbs();
+            renderStats();
+            if (ui.view === 'boxes') renderBoxesView();
+            else if (ui.view === 'boxDetail') renderBoxDetailView();
+            else if (ui.view === 'search') renderSearchView();
+            else if (ui.view === 'scan') renderScanView();
+          } else {
+            // Migrate existing localStorage data into IndexedDB with zero data loss
+            await idbSetState(data);
+            const hasLocalUserData = (data.boxes.length > 0 || data.items.length > 0);
+            if (hasLocalUserData) {
+              try {
+                if (localStorage.getItem(STORAGE_KEY)) {
+                  console.log('PackSnap v13: Migrated localStorage inventory to IndexedDB.');
+                }
+              } catch (e) {}
+            }
+          }
+          updateStorageReadout();
+        } catch (err) {
+          // Graceful fallback to localStorage if IndexedDB is blocked (e.g., strict private mode)
+          storageEngine = 'localStorage';
+          updateStorageReadout();
+        }
+      })();
     })();
   </script>
 </body>
