@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- PackSnap v13 -->
+  <!-- PackSnap v14 -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v13)</title>
+  <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v14)</title>
   <meta name="theme-color" content="#4f46e5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -492,6 +492,32 @@ svg{flex-shrink:0}
 .thumb-tag-code{position:absolute;left:2px;right:2px;bottom:2px;padding:1px 3px;border-radius:4px;background:rgba(15,23,42,0.82);color:#fff;font-size:8px;font-weight:800;line-height:1.15;letter-spacing:.02em;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 .thumb-tag-status{position:absolute;top:2px;right:2px;width:9px;height:9px;border-radius:9999px;border:1.5px solid #fff;box-shadow:0 1px 2px rgba(0,0,0,0.35);pointer-events:none}
 .thumb-tag-marker{position:absolute;top:2px;left:2px;padding:0 3px;border-radius:4px;background:#4f46e5;color:#fff;font-size:8px;font-weight:800;line-height:1.35;box-shadow:0 1px 2px rgba(0,0,0,0.35);pointer-events:none}
+
+/* PackSnap v14 Quick Snap & Unsorted Inbox utilities */
+.bg-amber-500{background-color:#f59e0b}
+.hover\:bg-amber-600:hover{background-color:#d97706}
+.bg-indigo-600{background-color:#4f46e5}
+.hover\:bg-indigo-700:hover{background-color:#4338ca}
+.bg-slate-950\/65{background-color:rgba(2,6,23,0.65)}
+.bg-slate-100\/80{background-color:rgba(241,245,249,0.8)}
+.text-amber-800\/80{color:rgba(146,64,14,0.8)}
+.dark .dark\:bg-amber-950\/30{background-color:rgba(69,26,3,0.3)}
+.dark .dark\:border-amber-800\/60{border-color:rgba(146,64,14,0.6)}
+.dark .dark\:text-amber-300\/80{color:rgba(252,211,77,0.8)}
+.dark .dark\:bg-slate-950\/40{background-color:rgba(2,6,23,0.4)}
+.focus\:ring-amber-500\/40:focus{box-shadow:0 0 0 2px rgba(245,158,11,0.4)}
+.max-w-3xl{max-width:48rem}
+.p-3\.5{padding:0.875rem}
+.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}
+.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}
+.gap-1\.5{gap:0.375rem}
+.gap-3\.5{gap:0.875rem}
+.mb-1\.5{margin-bottom:0.375rem}
+.mt-0\.5{margin-top:0.125rem}
+.mr-1{margin-right:0.25rem}
+.leading-snug{line-height:1.375}
+.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){margin-top:0.625rem}
+@media (min-width:768px){.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
@@ -502,6 +528,7 @@ svg{flex-shrink:0}
   <input id="inputScanLabelPhoto" class="sr-file-input" type="file" accept="image/*" capture="environment" />
   <input id="inputItemPhoto" class="sr-file-input" type="file" accept="image/*" capture="environment" />
   <input id="inputImportJson" class="sr-file-input" type="file" accept="application/json,.json" />
+  <input id="inputQuickSnap" class="sr-file-input" type="file" accept="image/*" capture="environment" />
 
   <!-- Top App Header -->
   <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
@@ -514,7 +541,7 @@ svg{flex-shrink:0}
           </svg>
         </div>
         <div class="leading-tight">
-          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v13</span></div>
+          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v14</span></div>
           <div class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Storage Inventory &amp; Declutter</div>
         </div>
       </button>
@@ -598,6 +625,20 @@ svg{flex-shrink:0}
         </div>
       </div>
 
+      <!-- v14 Unsorted Inbox Banner -->
+      <div id="unsortedInboxBanner" class="hidden mb-4 p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="inboxBannerThumbs" class="flex items-center gap-1 shrink-0"></div>
+          <div class="min-w-0">
+            <div class="text-sm font-bold text-amber-900 dark:text-amber-200">Unsorted Inbox (<span id="inboxBannerCount">0</span>)</div>
+            <div class="text-[11px] text-amber-800/80 dark:text-amber-300/80">Quick Snaps saved offline — sort &amp; AI-name them anytime.</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="openInboxBannerBtn" type="button" class="h-9 px-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition-colors">Sort Now</button>
+        </div>
+      </div>
+
       <!-- Quick Action Bar + Instant Search Jump -->
       <div class="flex flex-col sm:flex-row gap-3 mb-5">
         <div class="relative flex-1">
@@ -618,6 +659,10 @@ svg{flex-shrink:0}
           <button id="homePrintLabelsBtn" type="button" class="flex-1 sm:flex-none h-12 px-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 dark:hover:border-brand-500 text-sm font-semibold flex items-center justify-center gap-2 transition-colors">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><rect x="6" y="14" width="12" height="8" /></svg>
             Labels
+          </button>
+          <button id="homeQuickSnapBtn" type="button" class="flex-1 sm:flex-none h-12 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition-colors" title="Snap a photo instantly to Unsorted Inbox (sort later)">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z" /></svg>
+            Quick Snap
           </button>
           <button id="homeScanBtn" type="button" class="flex-1 sm:flex-none h-12 px-5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-sm shadow-brand-600/25 transition-colors">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -1415,6 +1460,49 @@ svg{flex-shrink:0}
     </div>
   </div>
 
+  <!-- MODAL: Quick Snap Launch Screen (?quicksnap=1) -->
+  <div id="quickSnapModal" class="hidden fixed inset-0 z-[60] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" style="z-index:85">
+    <div class="modal-pop bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-sm p-6 shadow-2xl text-center">
+      <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-amber-500 text-white flex items-center justify-center shadow-lg">
+        <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z" /></svg>
+      </div>
+      <h2 class="text-xl font-bold mb-1">Quick Snap</h2>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mb-5">Snap now, sort later. Photos save instantly offline to your Unsorted Inbox.</p>
+      <input id="quickSnapNoteInput" type="text" placeholder="Optional quick note (e.g., top shelf)" class="w-full h-11 px-3.5 mb-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40" />
+      <button id="quickSnapBigBtn" type="button" class="w-full h-14 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-base flex items-center justify-center gap-2 shadow-md mb-4 transition-colors">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /><circle cx="12" cy="13" r="3" /></svg>
+        Snap Photo Now
+      </button>
+      <div class="flex items-center justify-center gap-2">
+        <button id="quickSnapOpenInboxBtn" type="button" class="h-10 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold">Inbox (<span id="qsInboxCount">0</span>)</button>
+        <button id="closeQuickSnapModalBtn" type="button" class="h-10 px-4 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Go to PackSnap</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Unsorted Inbox (Sort Later) -->
+  <div id="inboxModal" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4" style="z-index:70">
+    <div class="modal-pop bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <h2 class="font-bold text-base">Unsorted Inbox (<span id="inboxModalCount">0</span>)</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Saved offline in IndexedDB. Tap Scan &amp; Assign on any photo, or check multiple to batch-scan.</p>
+        </div>
+        <button id="closeInboxModalBtn" type="button" class="tap-target flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Close">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M18 6 6 18M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-2">
+          <button id="inboxSnapAnotherBtn" type="button" class="h-9 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold flex items-center gap-1.5">+ Snap Another</button>
+          <button id="inboxScanSelectedBtn" type="button" class="h-9 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white text-xs font-bold" disabled>Scan Selected (0)</button>
+        </div>
+        <span class="text-[11px] text-slate-500 dark:text-slate-400">Tip: Bookmark <code>?quicksnap=1</code> for a 1-tap camera icon.</span>
+      </div>
+      <div id="inboxGrid" class="p-5 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5"></div>
+    </div>
+  </div>
+
   <!-- MODAL: Confirm Dialog -->
   <div id="confirmModal" class="hidden fixed inset-0 z-[60] bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="modal-pop bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-sm p-5 shadow-2xl">
@@ -1672,6 +1760,11 @@ svg{flex-shrink:0}
 
 
       // --- Box Code Helper ---
+      function ensureInboxArray() {
+        if (!data || typeof data !== 'object') return;
+        if (!Array.isArray(data.unsortedInbox)) data.unsortedInbox = [];
+      }
+
       function ensureBoxCodes() {
         let changed = false;
         let maxNum = 100;
@@ -4279,7 +4372,8 @@ svg{flex-shrink:0}
           version: 1,
           exportedAt: new Date().toISOString(),
           boxes: data.boxes,
-          items: data.items
+          items: data.items,
+          unsortedInbox: Array.isArray(data.unsortedInbox) ? data.unsortedInbox : []
         };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
@@ -4371,8 +4465,21 @@ svg{flex-shrink:0}
           addedItems++;
         });
 
+        ensureInboxArray();
+        if (Array.isArray(parsed.unsortedInbox)) {
+          const existingSnapIds = new Set(data.unsortedInbox.map(x => String(x.id)));
+          parsed.unsortedInbox.forEach(sn => {
+            if (!sn || !sn.thumbDataUrl) return;
+            const sId = sn.id ? String(sn.id) : uid('sn');
+            if (!existingSnapIds.has(sId)) {
+              data.unsortedInbox.push(Object.assign({}, sn, { id: sId }));
+              existingSnapIds.add(sId);
+            }
+          });
+        }
         ensureBoxCodes();
         persistData();
+        renderInboxBanner();
         closeImportChoiceModal();
         closeSettingsModal();
         setView('boxes');
@@ -4394,7 +4501,7 @@ svg{flex-shrink:0}
               throw new Error('Invalid backup structure.');
             }
             if (data.boxes.length === 0 && data.items.length === 0) {
-              data = { boxes: parsed.boxes, items: parsed.items };
+              data = { boxes: parsed.boxes, items: parsed.items, unsortedInbox: Array.isArray(parsed.unsortedInbox) ? parsed.unsortedInbox : [] };
               ensureBoxCodes();
               persistData();
               closeSettingsModal();
@@ -5163,7 +5270,7 @@ svg{flex-shrink:0}
           `This will overwrite your current inventory with ${parsed.boxes.length} bin${parsed.boxes.length === 1 ? '' : 's'} and ${parsed.items.length} item${parsed.items.length === 1 ? '' : 's'} from the backup file. Your API key and settings stay safe.`,
           'Replace Data',
           () => {
-            data = { boxes: parsed.boxes, items: parsed.items };
+            data = { boxes: parsed.boxes, items: parsed.items, unsortedInbox: Array.isArray(parsed.unsortedInbox) ? parsed.unsortedInbox : [] };
             ensureBoxCodes();
             persistData();
             closeSettingsModal();
@@ -5193,7 +5300,189 @@ svg{flex-shrink:0}
         if (nm) speakText(nm, true);
       });
 
+      // v14 Quick Snap & Unsorted Inbox
+      let selectedInboxIds = new Set();
+
+      function formatInboxTime(iso) {
+        try {
+          const d = new Date(iso);
+          return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + ' · ' + d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+        } catch (e) { return ''; }
+      }
+
+      function renderInboxBanner() {
+        ensureInboxArray();
+        const banner = document.getElementById('unsortedInboxBanner');
+        const countEl = document.getElementById('inboxBannerCount');
+        const thumbsEl = document.getElementById('inboxBannerThumbs');
+        const qsCountEl = document.getElementById('qsInboxCount');
+        const cnt = data.unsortedInbox.length;
+        if (countEl) countEl.textContent = String(cnt);
+        if (qsCountEl) qsCountEl.textContent = String(cnt);
+        if (!banner) return;
+        banner.classList.toggle('hidden', cnt === 0);
+        if (thumbsEl) {
+          thumbsEl.innerHTML = data.unsortedInbox.slice(0, 3).map(sn =>
+            `<img src="${esc(sn.thumbDataUrl)}" alt="" style="width:36px;height:36px;object-fit:cover;border-radius:8px;border:1.5px solid #f59e0b" />`
+          ).join('');
+        }
+      }
+
+      function updateInboxSelectedBtn() {
+        const btn = document.getElementById('inboxScanSelectedBtn');
+        if (!btn) return;
+        const n = selectedInboxIds.size;
+        btn.disabled = n === 0;
+        btn.textContent = `Scan Selected (${n})`;
+      }
+
+      function renderInboxModal() {
+        ensureInboxArray();
+        const cnt = data.unsortedInbox.length;
+        document.getElementById('inboxModalCount').textContent = String(cnt);
+        const grid = document.getElementById('inboxGrid');
+        if (cnt === 0) {
+          selectedInboxIds.clear();
+          updateInboxSelectedBtn();
+          grid.innerHTML = `<div class="col-span-full text-center py-10 text-sm text-slate-500 dark:text-slate-400">Your Unsorted Inbox is empty. Use <strong>Quick Snap</strong> on the Home screen to capture photos fast and sort them later.</div>`;
+          return;
+        }
+        grid.innerHTML = data.unsortedInbox.map(sn => {
+          const checked = selectedInboxIds.has(sn.id);
+          return `
+            <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 flex flex-col" data-snid="${esc(sn.id)}">
+              <div class="relative" style="height:160px;background:#0f172a">
+                <img src="${esc(sn.thumbDataUrl)}" alt="Quick Snap" style="width:100%;height:100%;object-fit:cover;display:block" />
+                <label class="absolute top-2 left-2 w-7 h-7 rounded-lg bg-white/90 flex items-center justify-center shadow cursor-pointer" title="Select for batch scan">
+                  <input type="checkbox" class="inbox-select-cb" data-snid="${esc(sn.id)}" ${checked ? 'checked' : ''} />
+                </label>
+                <button type="button" class="inbox-del-btn absolute top-2 right-2 w-7 h-7 rounded-full bg-slate-900/80 hover:bg-rose-600 text-white text-sm font-bold flex items-center justify-center" data-snid="${esc(sn.id)}" title="Delete snap" aria-label="Delete snap">&times;</button>
+              </div>
+              <div class="p-3 space-y-2 flex-1 flex flex-col">
+                <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">${esc(formatInboxTime(sn.createdAt))}</div>
+                <input type="text" class="inbox-note-input w-full h-9 px-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs" placeholder="Quick note (optional)..." value="${esc(sn.note || '')}" data-snid="${esc(sn.id)}" />
+                <button type="button" class="inbox-scan-one-btn mt-auto w-full h-9 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold" data-snid="${esc(sn.id)}">Scan &amp; Assign</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.inbox-select-cb').forEach(cb => {
+          cb.addEventListener('change', () => {
+            if (cb.checked) selectedInboxIds.add(cb.dataset.snid);
+            else selectedInboxIds.delete(cb.dataset.snid);
+            updateInboxSelectedBtn();
+          });
+        });
+        grid.querySelectorAll('.inbox-note-input').forEach(inp => {
+          inp.addEventListener('change', () => {
+            const target = data.unsortedInbox.find(x => x.id === inp.dataset.snid);
+            if (target) { target.note = inp.value.trim(); persistData(); }
+          });
+        });
+        grid.querySelectorAll('.inbox-del-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.snid;
+            data.unsortedInbox = data.unsortedInbox.filter(x => x.id !== id);
+            selectedInboxIds.delete(id);
+            persistData();
+            renderInboxBanner();
+            renderInboxModal();
+            showToast('Snap deleted.');
+          });
+        });
+        grid.querySelectorAll('.inbox-scan-one-btn').forEach(btn => {
+          btn.addEventListener('click', () => sendInboxSnapsToScan([btn.dataset.snid]));
+        });
+        updateInboxSelectedBtn();
+      }
+
+      function sendInboxSnapsToScan(ids) {
+        const chosen = data.unsortedInbox.filter(x => ids.includes(x.id));
+        if (chosen.length === 0) return;
+        ui.media = null;
+        ui.activePhotoIdx = 0;
+        chosen.forEach((sn, idx) => {
+          appendPhotoToBatch(sn.thumbDataUrl, sn.apiDataUrl || sn.thumbDataUrl, sn.note ? sn.note : `Quick Snap #${idx + 1}`, formatInboxTime(sn.createdAt));
+        });
+        data.unsortedInbox = data.unsortedInbox.filter(x => !ids.includes(x.id));
+        selectedInboxIds.clear();
+        persistData();
+        renderInboxBanner();
+        closeInboxModal();
+        setView('scan');
+        showToast(`Loaded ${chosen.length} Quick Snap${chosen.length === 1 ? '' : 's'} — tap Auto-Name Items!`, 'success');
+      }
+
+      function openInboxModal() {
+        renderInboxModal();
+        document.getElementById('inboxModal').classList.remove('hidden');
+      }
+      function closeInboxModal() {
+        document.getElementById('inboxModal').classList.add('hidden');
+      }
+      function openQuickSnapModal() {
+        renderInboxBanner();
+        document.getElementById('quickSnapModal').classList.remove('hidden');
+      }
+      function closeQuickSnapModal() {
+        document.getElementById('quickSnapModal').classList.add('hidden');
+      }
+
+      async function handleQuickSnapFile(event) {
+        const files = event.target.files ? Array.from(event.target.files) : [];
+        event.target.value = '';
+        if (files.length === 0) return;
+        ensureInboxArray();
+        const noteEl = document.getElementById('quickSnapNoteInput');
+        const noteVal = noteEl ? noteEl.value.trim() : '';
+        let added = 0;
+        for (const f of files) {
+          try {
+            const entry = await readImageFileToEntry(f, 'Quick Snap');
+            data.unsortedInbox.unshift({
+              id: uid('sn'),
+              thumbDataUrl: entry.thumbDataUrl,
+              apiDataUrl: entry.apiDataUrl,
+              note: noteVal,
+              createdAt: new Date().toISOString()
+            });
+            added++;
+          } catch (e) {}
+        }
+        if (added > 0) {
+          if (noteEl) noteEl.value = '';
+          persistData();
+          renderInboxBanner();
+          if (!document.getElementById('inboxModal').classList.contains('hidden')) renderInboxModal();
+          showToast(`Saved ${added} Quick Snap${added === 1 ? '' : 's'} to Unsorted Inbox!`, 'success');
+        } else {
+          showToast('Could not read photo — please try again.', 'error');
+        }
+      }
+
+      function checkQuickSnapShortcut() {
+        try {
+          const sp = new URLSearchParams(window.location.search || '');
+          if (sp.get('quicksnap') === '1' || window.location.hash === '#quicksnap') {
+            openQuickSnapModal();
+          }
+        } catch (e) {}
+      }
+
+      document.getElementById('homeQuickSnapBtn').addEventListener('click', () => document.getElementById('inputQuickSnap').click());
+      document.getElementById('inputQuickSnap').addEventListener('change', handleQuickSnapFile);
+      document.getElementById('openInboxBannerBtn').addEventListener('click', openInboxModal);
+      document.getElementById('closeInboxModalBtn').addEventListener('click', closeInboxModal);
+      document.getElementById('inboxModal').addEventListener('click', e => { if (e.target.id === 'inboxModal') closeInboxModal(); });
+      document.getElementById('inboxSnapAnotherBtn').addEventListener('click', () => document.getElementById('inputQuickSnap').click());
+      document.getElementById('inboxScanSelectedBtn').addEventListener('click', () => sendInboxSnapsToScan(Array.from(selectedInboxIds)));
+      document.getElementById('quickSnapBigBtn').addEventListener('click', () => document.getElementById('inputQuickSnap').click());
+      document.getElementById('quickSnapOpenInboxBtn').addEventListener('click', () => { closeQuickSnapModal(); openInboxModal(); });
+      document.getElementById('closeQuickSnapModalBtn').addEventListener('click', closeQuickSnapModal);
+
       // Initialize App (instant paint from localStorage, then hydrate/migrate IndexedDB seamlessly)
+      ensureInboxArray();
       ensureBoxCodes();
       updateSpeechButtons();
       updateSyncIndicators();
@@ -5202,7 +5491,9 @@ svg{flex-shrink:0}
       updateApiKeyIndicators();
       bindEvents();
       if (!checkHashRoute()) setView('boxes');
+      renderInboxBanner();
       updateStorageReadout();
+      checkQuickSnapShortcut();
 
       (async function hydrateIndexedDb() {
         try {
@@ -5210,8 +5501,10 @@ svg{flex-shrink:0}
           storageEngine = 'IndexedDB';
           if (idbData && Array.isArray(idbData.boxes) && Array.isArray(idbData.items)) {
             data = idbData;
+            ensureInboxArray();
             ensureBoxCodes();
             backfillSampleThumbs();
+            renderInboxBanner();
             renderStats();
             if (ui.view === 'boxes') renderBoxesView();
             else if (ui.view === 'boxDetail') renderBoxDetailView();
