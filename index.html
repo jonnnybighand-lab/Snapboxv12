@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- PackSnap v12.2 -->
+  <!-- PackSnap v12.6 -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v12.2)</title>
+  <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v12.6)</title>
   <meta name="theme-color" content="#4f46e5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -478,6 +478,20 @@ svg{flex-shrink:0}
 .photo-strip-cover-btn{width:100%;height:26px;font-size:10px;font-weight:700;text-align:center;cursor:pointer;background:#fff;color:#334155;border-top:1px solid #e2e8f0}
 .dark .photo-strip-cover-btn{background:#0f172a;color:#cbd5e1;border-top-color:#334155}
 .photo-strip-cover-btn.is-cover{background:#4f46e5;color:#fff;border-top-color:#4f46e5}
+.marker-stage-wrap{position:relative;display:inline-block;max-width:100%;border-radius:.75rem;overflow:hidden;border:1px solid #cbd5e1;background:#0f172a}
+.dark .marker-stage-wrap{border-color:#334155}
+.marker-box{position:absolute;border:2.5px solid #4f46e5;background:rgba(79,70,229,0.12);border-radius:6px;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;z-index:2;padding:0}
+.marker-box:hover{border-color:#f59e0b;background:rgba(245,158,11,0.16);z-index:6}
+.marker-box.is-active{border-color:#f59e0b;border-width:3px;background:rgba(245,158,11,0.22);box-shadow:0 0 0 4px rgba(245,158,11,0.45);z-index:10;animation:markerPulse 1.2s ease-in-out infinite}
+@keyframes markerPulse{0%,100%{box-shadow:0 0 0 3px rgba(245,158,11,0.45)}50%{box-shadow:0 0 0 7px rgba(245,158,11,0.18)}}
+.marker-badge{position:absolute;top:-2px;left:-2px;min-width:22px;height:22px;padding:0 5px;border-radius:6px 0 6px 0;background:#4f46e5;color:#fff;font-size:11px;font-weight:800;line-height:22px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,0.35)}
+.marker-box.is-active .marker-badge{background:#d97706}
+.pending-row-active{border-color:#f59e0b !important;box-shadow:0 0 0 2px rgba(245,158,11,0.35);background:rgba(254,243,199,0.55) !important}
+.dark .pending-row-active{background:rgba(120,53,15,0.32) !important}
+.photo-strip-card.is-active-view{outline:2px solid #f59e0b;outline-offset:1px}
+.thumb-tag-code{position:absolute;left:2px;right:2px;bottom:2px;padding:1px 3px;border-radius:4px;background:rgba(15,23,42,0.82);color:#fff;font-size:8px;font-weight:800;line-height:1.15;letter-spacing:.02em;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.thumb-tag-status{position:absolute;top:2px;right:2px;width:9px;height:9px;border-radius:9999px;border:1.5px solid #fff;box-shadow:0 1px 2px rgba(0,0,0,0.35);pointer-events:none}
+.thumb-tag-marker{position:absolute;top:2px;left:2px;padding:0 3px;border-radius:4px;background:#4f46e5;color:#fff;font-size:8px;font-weight:800;line-height:1.35;box-shadow:0 1px 2px rgba(0,0,0,0.35);pointer-events:none}
 </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
@@ -500,7 +514,7 @@ svg{flex-shrink:0}
           </svg>
         </div>
         <div class="leading-tight">
-          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v12.2</span></div>
+          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v12.6</span></div>
           <div class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Storage Inventory &amp; Declutter</div>
         </div>
       </button>
@@ -793,6 +807,11 @@ svg{flex-shrink:0}
               <button id="clearMediaBtn" type="button" class="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline px-2 py-1">Clear All</button>
             </div>
           </div>
+          <div id="markerControlsBar" class="hidden flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Tap a numbered box on the photo or an item in the list below to highlight both.</span>
+            <button id="toggleMarkersBtn" type="button" class="h-7 px-3 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 dark:bg-indigo-500/20 dark:text-indigo-200 dark:border-indigo-500/30 transition-colors">Hide Markers</button>
+          </div>
+          <div id="markerOverlayStage" class="hidden flex justify-center mb-3"></div>
           <div id="mediaPreviewStage" class="space-y-3"></div>
           <div id="videoProcessingStatus" class="hidden mt-2 text-xs text-brand-600 dark:text-brand-400 font-medium flex items-center gap-2">
             <svg class="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" /><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8V0C5.373 0 0 5.373 0 12h4z" /></svg>
@@ -1185,7 +1204,11 @@ svg{flex-shrink:0}
               <button id="editItemSnapPhotoBtn" type="button" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">Snap / Upload Photo</button>
             </div>
           </div>
-          <div id="editItemThumbPreview" class="w-full rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 flex items-center justify-center mb-2.5 cursor-pointer" style="min-height:140px;max-height:240px" title="Tap photo to view full screen"></div>
+          <div id="editItemPhotoViewToggle" class="hidden flex items-center gap-1.5 mb-2">
+            <button id="editItemViewCropBtn" type="button" class="h-7 px-3 rounded-full text-[11px] font-bold transition-colors">Close-Up</button>
+            <button id="editItemViewFullBtn" type="button" class="h-7 px-3 rounded-full text-[11px] font-bold transition-colors">Full Box Photo</button>
+          </div>
+          <div id="editItemThumbPreview" class="w-full rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 flex items-center justify-center mb-2.5 cursor-pointer relative" style="min-height:140px;max-height:240px" title="Tap photo to view full screen"></div>
           <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1.5">Offline fallback icon (only if misidentified):</div>
           <div id="editItemExampleGrid" class="grid grid-cols-6 gap-1.5 mb-1"></div>
         </div>
@@ -1354,17 +1377,18 @@ svg{flex-shrink:0}
         <!-- Backup & Restore -->
         <div class="pt-5 border-t border-slate-200 dark:border-slate-800">
           <h3 class="text-sm font-bold mb-1">JSON Backup &amp; Restore</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Export all boxes, items, thumbnails, and packing progress to a JSON file, or restore from a previous backup.</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Export all boxes, items, thumbnails, and statuses to a JSON file, or import a previous backup safely.</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <button id="exportJsonBtn" type="button" class="h-11 px-4 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold flex items-center justify-center gap-2 hover:opacity-90">
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" /></svg>
               Export JSON Backup
             </button>
-            <button id="importJsonBtn" type="button" class="h-11 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold flex items-center justify-center gap-2">
+            <button id="importJsonBtn" type="button" class="h-11 px-4 rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-500/20 dark:hover:bg-indigo-500/30 text-indigo-700 dark:text-indigo-200 border border-indigo-200 dark:border-indigo-500/30 text-xs font-semibold flex items-center justify-center gap-2">
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" /></svg>
-              Import JSON Backup
+              Import / Merge Backup (JSON)
             </button>
           </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-2">Lets you <strong>Merge</strong> new bins/items or <strong>Replace</strong> — keeps your API key safe.</p>
           <div class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-800">
             <div class="text-xs font-semibold text-slate-600 dark:text-slate-300 mb-2">CSV Exports (Spreadsheets &amp; Donation Receipts)</div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -1399,6 +1423,27 @@ svg{flex-shrink:0}
       <div class="flex justify-end gap-2">
         <button id="confirmCancelBtn" type="button" class="h-10 px-4 rounded-xl text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Cancel</button>
         <button id="confirmOkBtn" type="button" class="h-10 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Import Backup Choice (Merge vs Replace) -->
+  <div id="importChoiceModal" class="hidden fixed inset-0 z-[60] bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4" style="z-index:80">
+    <div class="modal-pop bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-5 shadow-2xl">
+      <h3 class="font-bold text-base mb-1.5">Import JSON Backup</h3>
+      <p id="importChoiceSummary" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4"></p>
+      <div class="space-y-2.5 mb-4">
+        <button id="importMergeBtn" type="button" class="w-full text-left p-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white transition-colors">
+          <div class="font-bold text-sm">Merge with Current Data <span class="text-[11px] font-semibold opacity-90">(Recommended)</span></div>
+          <div class="text-xs opacity-90 mt-0.5 leading-snug">Adds new bins &amp; items from the backup while keeping all existing local bins, items, photos, and your API key safe.</div>
+        </button>
+        <button id="importReplaceBtn" type="button" class="w-full text-left p-3.5 rounded-xl bg-slate-100 hover:bg-rose-50 dark:bg-slate-800 dark:hover:bg-rose-950/40 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 transition-colors">
+          <div class="font-bold text-sm text-rose-600 dark:text-rose-400">Replace Current Data</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">Overwrites all current bins and items with the backup file (asks to confirm first).</div>
+        </button>
+      </div>
+      <div class="flex justify-end">
+        <button id="importChoiceCancelBtn" type="button" class="h-10 px-4 rounded-xl text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Cancel</button>
       </div>
     </div>
   </div>
@@ -1845,8 +1890,23 @@ svg{flex-shrink:0}
       let editingItemTempIcon = null;
       function renderEditItemThumbPicker() {
         const prev = document.getElementById('editItemThumbPreview');
+        const toggleWrap = document.getElementById('editItemPhotoViewToggle');
+        const cropBtn = document.getElementById('editItemViewCropBtn');
+        const fullBtn = document.getElementById('editItemViewFullBtn');
+        const activeItem = ui.editingItemId ? data.items.find(i => i.id === ui.editingItemId) : null;
+        const hasFullAlt = !!(activeItem && activeItem.fullPhoto && activeItem.box_2d && editingItemTempThumb);
+        if (toggleWrap) toggleWrap.classList.toggle('hidden', !hasFullAlt);
+        if (cropBtn && fullBtn && hasFullAlt) {
+          const isFull = ui.editingItemPhotoView === 'full';
+          cropBtn.className = 'h-7 px-3 rounded-full text-[11px] font-bold transition-colors ' + (!isFull ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300');
+          fullBtn.className = 'h-7 px-3 rounded-full text-[11px] font-bold transition-colors ' + (isFull ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300');
+        }
         if (prev) {
-          if (editingItemTempThumb) {
+          if (hasFullAlt && ui.editingItemPhotoView === 'full') {
+            const [ymin, xmin, ymax, xmax] = activeItem.box_2d;
+            const mBadge = activeItem.markerNum ? `<span style="position:absolute;top:-2px;left:-2px;padding:0 5px;border-radius:4px 0 5px 0;background:#d97706;color:#fff;font-size:10px;font-weight:800;line-height:18px">#${Number(activeItem.markerNum)}</span>` : '';
+            prev.innerHTML = `<div class="relative inline-block" style="max-width:100%"><img src="${esc(activeItem.fullPhoto)}" alt="Full box photo" style="max-height:240px;width:auto;max-width:100%;object-fit:contain;display:block" /><div style="position:absolute;top:${(ymin/10).toFixed(2)}%;left:${(xmin/10).toFixed(2)}%;width:${((xmax-xmin)/10).toFixed(2)}%;height:${((ymax-ymin)/10).toFixed(2)}%;border:3px solid #f59e0b;background:rgba(245,158,11,0.18);border-radius:6px;pointer-events:none">${mBadge}</div></div>`;
+          } else if (editingItemTempThumb) {
             prev.innerHTML = `<img src="${esc(editingItemTempThumb)}" alt="${esc(document.getElementById('editItemName').value || 'Item')}" style="width:100%;max-height:240px;object-fit:contain;display:block" />`;
           } else {
             prev.innerHTML = `<div style="width:100%;height:140px">${renderItemThumbInner({
@@ -2404,6 +2464,10 @@ svg{flex-shrink:0}
         isRescanMode: false,
         deepRescan: false,
         rescanSaveMode: 'merge',
+        showMarkers: true,
+        activeHighlightPid: null,
+        activePhotoIdx: 0,
+        editingItemPhotoView: 'crop',
         syncStatus: 'local', // 'local' | 'synced' | 'dirty' | 'syncing' | 'error'
         syncErrorText: ''
       };
@@ -2905,7 +2969,7 @@ svg{flex-shrink:0}
               return `
                 <div class="px-4 py-3 flex items-center gap-3">
                   <input type="checkbox" class="pack-check home-match-check" data-item-id="${esc(item.id)}" ${item.packed ? 'checked' : ''} />
-                  <button type="button" class="home-open-item-btn w-9 h-9 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 hover:border-brand-500 shrink-0" style="width:36px;height:36px" data-item-id="${esc(item.id)}" title="View photo &amp; edit item">${renderItemThumbInner(item, 18)}</button>
+                  <button type="button" class="home-open-item-btn relative rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 hover:border-brand-500 shrink-0" style="width:48px;height:48px" data-item-id="${esc(item.id)}" title="View photo &amp; edit item">${renderItemThumbInner(item, 20)}${renderThumbCornerTags(item, box, true)}</button>
                   <div class="flex-1 min-w-0">
                     <div class="text-sm font-medium truncate ">${esc(item.name)} ${item.qty > 1 ? `<span class="text-xs text-slate-400 font-semibold">×${item.qty}</span>` : ''}</div>
                     ${box && formatBoxLocation(box) ? `<div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">📍 ${esc(formatBoxLocation(box))}</div>` : ''}
@@ -2977,12 +3041,25 @@ svg{flex-shrink:0}
         bindItemRowListeners(list);
       }
 
+      function renderThumbCornerTags(item, box, showCode) {
+        const st = getItemStatus(item);
+        const dotColor = st === 'sell' ? '#4f46e5' : st === 'donate' ? '#f59e0b' : st === 'dump' ? '#ef4444' : '#10b981';
+        const markerHtml = (item && item.box_2d && item.markerNum)
+          ? `<span class="thumb-tag-marker">#${Number(item.markerNum)}</span>`
+          : '';
+        const statusHtml = `<span class="thumb-tag-status" style="background:${dotColor}" title="${st.toUpperCase()}"></span>`;
+        const codeHtml = (showCode && box && box.code)
+          ? `<span class="thumb-tag-code">${esc(box.code)}</span>`
+          : '';
+        return markerHtml + statusHtml + codeHtml;
+      }
+
       function renderItemRowHtml(item, showBoxBadge) {
         const box = getBoxById(item.boxId);
         return `
           <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-3 flex items-center gap-3 transition-colors">
             ${renderStatusPill(item)}
-            <button type="button" class="item-open-detail-btn w-11 h-11 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 hover:border-brand-500 shrink-0" style="width:44px;height:44px" data-item-id="${esc(item.id)}" title="Tap to view photo &amp; rename/edit item">${renderItemThumbInner(item, 22)}</button>
+            <button type="button" class="item-open-detail-btn relative rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 hover:border-brand-500 shrink-0" style="width:56px;height:56px" data-item-id="${esc(item.id)}" title="Tap to view photo &amp; rename/edit item">${renderItemThumbInner(item, 24)}${renderThumbCornerTags(item, box, true)}</button>
             <div class="flex-1 min-w-0">
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="text-sm font-semibold ">${esc(item.name)}</span>
@@ -3111,11 +3188,12 @@ svg{flex-shrink:0}
             ui.media.thumbDataUrl = photos[cIdx] ? photos[cIdx].thumbDataUrl : null;
             document.getElementById('mediaPreviewLabel').textContent = photos.length > 1 ? 'Selected Photos' : 'Captured Photo';
             document.getElementById('mediaPreviewMeta').textContent = `${photos.length} photo${photos.length === 1 ? '' : 's'} selected`;
+            if (ui.activePhotoIdx >= photos.length) ui.activePhotoIdx = 0;
             previewStage.innerHTML = `
               <div class="photo-strip">
                 ${photos.map((ph, idx) => `
-                  <div class="photo-strip-card ${idx === cIdx ? 'is-cover' : ''}" data-phidx="${idx}">
-                    <div class="relative w-full" style="height:96px">
+                  <div class="photo-strip-card ${idx === cIdx ? 'is-cover' : ''} ${idx === ui.activePhotoIdx ? 'is-active-view' : ''}" data-phidx="${idx}">
+                    <div class="relative w-full cursor-pointer" style="height:88px" data-view-phidx="${idx}" title="Tap to view markers on Photo #${idx + 1}">
                       <img src="${esc(ph.thumbDataUrl)}" alt="Photo ${idx + 1}" style="width:100%;height:100%;object-fit:cover;display:block" />
                       <span class="photo-strip-num">#${idx + 1}</span>
                       <button type="button" class="photo-strip-remove" data-remove-phidx="${idx}" title="Remove photo ${idx + 1}" aria-label="Remove photo ${idx + 1}">&times;</button>
@@ -3125,6 +3203,13 @@ svg{flex-shrink:0}
                 `).join('')}
               </div>
             `;
+            previewStage.querySelectorAll('[data-view-phidx]').forEach(el => {
+              el.addEventListener('click', e => {
+                if (e.target.closest('[data-remove-phidx]')) return;
+                ui.activePhotoIdx = parseInt(el.getAttribute('data-view-phidx'), 10) || 0;
+                renderScanView();
+              });
+            });
             previewStage.querySelectorAll('[data-remove-phidx]').forEach(rb => {
               rb.addEventListener('click', () => {
                 const rIdx = parseInt(rb.getAttribute('data-remove-phidx'), 10);
@@ -3167,6 +3252,7 @@ svg{flex-shrink:0}
           }
         }
 
+        renderMarkerOverlayStage();
         renderPendingItems();
       }
 
@@ -3211,15 +3297,17 @@ svg{flex-shrink:0}
         }
 
         const batchSeen = new Set();
-        list.innerHTML = ui.pendingItems.map(p => {
+        list.innerHTML = ui.pendingItems.map((p, idx) => {
           const normName = (p.name || '').trim().toLowerCase();
           const isBatchRepeat = normName && batchSeen.has(normName);
           if (normName) batchSeen.add(normName);
-          const itemPreviewThumb = p.photoThumb || (ui.media && ui.media.thumbDataUrl) || null;
+          const itemPreviewThumb = p.croppedThumb || p.photoThumb || (ui.media && ui.media.thumbDataUrl) || null;
+          const isActiveHl = ui.activeHighlightPid === p.id;
           return `
-          <div class="flex flex-col sm:flex-row sm:items-center gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/70" data-pid="${esc(p.id)}">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/70 transition-all ${isActiveHl ? 'pending-row-active' : ''}" data-pid="${esc(p.id)}">
             <div class="flex items-center gap-2 flex-1 min-w-0">
-              <button type="button" class="pending-icon-cycle w-9 h-9 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0" title="Tap to pick an offline example icon">${itemPreviewThumb && !p.exampleIcon ? `<img src="${esc(itemPreviewThumb)}" alt="" style="width:100%;height:100%;object-fit:cover" />` : renderItemThumbInner(p, 18)}</button>
+              <button type="button" class="pending-num-badge w-6 h-6 rounded-full text-[11px] font-extrabold flex items-center justify-center shrink-0 transition-colors ${isActiveHl ? 'bg-amber-500 text-white' : 'bg-indigo-600 text-white'}" title="Highlight on photo">${idx + 1}</button>
+              <button type="button" class="pending-icon-cycle w-9 h-9 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0" title="Tap to highlight on photo or swap icon">${itemPreviewThumb && !p.exampleIcon ? `<img src="${esc(itemPreviewThumb)}" alt="" style="width:100%;height:100%;object-fit:cover" />` : renderItemThumbInner(p, 18)}</button>
               <input type="text" value="${esc(p.name)}" class="pending-name-input flex-1 h-9 px-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500/40" aria-label="Item name" />
               ${p.source === 'demo' ? '<span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300 shrink-0">Demo</span>' : ''}
               ${p.source === 'ai' ? '<span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300 shrink-0">AI</span>' : ''}${isBatchRepeat ? '<span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300 shrink-0" title="Appears earlier in this batch">Repeat?</span>' : ''}${existingNames.has(normName) && ui.rescanSaveMode === 'merge' ? '<span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300 shrink-0">Duplicate</span>' : ''}
@@ -3246,9 +3334,22 @@ svg{flex-shrink:0}
           row.querySelector('.pending-name-input').addEventListener('input', e => { item.name = e.target.value; });
           row.querySelector('.pending-qty-input').addEventListener('input', e => { item.qty = Math.max(1, parseInt(e.target.value, 10) || 1); });
           row.querySelector('.pending-cat-select').addEventListener('change', e => { item.category = e.target.value; });
+          const highlightOnPhoto = () => {
+            ui.activeHighlightPid = item.id;
+            if (typeof item.sourcePhotoIndex === 'number' && ui.media && Array.isArray(ui.media.photos) && ui.media.photos[item.sourcePhotoIndex]) {
+              ui.activePhotoIdx = item.sourcePhotoIndex;
+            }
+            renderScanView();
+          };
+          const numBtn = row.querySelector('.pending-num-badge');
+          if (numBtn) numBtn.addEventListener('click', highlightOnPhoto);
+          row.addEventListener('click', e => {
+            if (e.target.closest('input,select,button')) return;
+            highlightOnPhoto();
+          });
           const spkBtn = row.querySelector('.pending-speak-btn');
           if (spkBtn) {
-            spkBtn.addEventListener('click', () => speakText(item.name || 'Unnamed item', true));
+            spkBtn.addEventListener('click', () => { highlightOnPhoto(); speakText(item.name || 'Unnamed item', true); });
           }
           const cycleBtn = row.querySelector('.pending-icon-cycle');
           if (cycleBtn) {
@@ -3322,6 +3423,108 @@ svg{flex-shrink:0}
       }
 
       // Image & Video Processing Utilities
+      // v12.5 Normalized box_2d helpers & offscreen cropper
+      function sanitizeBox2d(raw) {
+        if (!Array.isArray(raw) || raw.length !== 4) return null;
+        const nums = raw.map(n => Number(n));
+        if (nums.some(n => !Number.isFinite(n))) return null;
+        let [ymin, xmin, ymax, xmax] = nums.map(n => Math.max(0, Math.min(1000, n)));
+        if (ymax <= ymin + 15 || xmax <= xmin + 15) return null;
+        return [Math.round(ymin), Math.round(xmin), Math.round(ymax), Math.round(xmax)];
+      }
+
+      function cropThumbFromBox2d(dataUrl, box2d, padRatio, outMax) {
+        return new Promise(resolve => {
+          if (!dataUrl || !box2d) return resolve(dataUrl || null);
+          const pad = typeof padRatio === 'number' ? padRatio : 0.08;
+          const maxDim = outMax || 320;
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const w = img.naturalWidth || img.width;
+              const h = img.naturalHeight || img.height;
+              const [ymin, xmin, ymax, xmax] = box2d;
+              const bw = ((xmax - xmin) / 1000) * w;
+              const bh = ((ymax - ymin) / 1000) * h;
+              const px = Math.max(0, (xmin / 1000) * w - bw * pad);
+              const py = Math.max(0, (ymin / 1000) * h - bh * pad);
+              const pw = Math.min(w - px, bw * (1 + pad * 2));
+              const ph = Math.min(h - py, bh * (1 + pad * 2));
+              if (pw < 8 || ph < 8) return resolve(dataUrl);
+              const scale = Math.min(1, maxDim / Math.max(pw, ph));
+              const cw = Math.max(1, Math.round(pw * scale));
+              const ch = Math.max(1, Math.round(ph * scale));
+              const canvas = document.createElement('canvas');
+              canvas.width = cw;
+              canvas.height = ch;
+              canvas.getContext('2d').drawImage(img, px, py, pw, ph, 0, 0, cw, ch);
+              resolve(canvas.toDataURL('image/jpeg', 0.8));
+            } catch (e) {
+              resolve(dataUrl);
+            }
+          };
+          img.onerror = () => resolve(dataUrl);
+          img.src = dataUrl;
+        });
+      }
+
+      function renderMarkerOverlayStage() {
+        const bar = document.getElementById('markerControlsBar');
+        const stage = document.getElementById('markerOverlayStage');
+        const toggleBtn = document.getElementById('toggleMarkersBtn');
+        if (!bar || !stage) return;
+
+        const isImgBatch = ui.media && ui.media.type === 'image' && Array.isArray(ui.media.photos) && ui.media.photos.length > 0;
+        const activePhoto = isImgBatch
+          ? ui.media.photos[Math.min(ui.activePhotoIdx || 0, ui.media.photos.length - 1)]
+          : (ui.media && ui.media.thumbDataUrl ? { thumbDataUrl: ui.media.thumbDataUrl } : null);
+
+        if (!activePhoto || !activePhoto.thumbDataUrl) {
+          bar.classList.add('hidden');
+          stage.classList.add('hidden');
+          stage.innerHTML = '';
+          return;
+        }
+
+        const photoIdx = isImgBatch ? Math.min(ui.activePhotoIdx || 0, ui.media.photos.length - 1) : 0;
+        const markers = ui.pendingItems
+          .map((p, idx) => ({ p, num: idx + 1 }))
+          .filter(x => x.p.box_2d && (typeof x.p.sourcePhotoIndex !== 'number' || x.p.sourcePhotoIndex === photoIdx));
+
+        bar.classList.toggle('hidden', markers.length === 0);
+        if (toggleBtn) {
+          toggleBtn.textContent = ui.showMarkers ? 'Hide Markers' : 'Show Markers';
+        }
+        stage.classList.remove('hidden');
+
+        const boxesHtml = (ui.showMarkers && markers.length > 0)
+          ? markers.map(({ p, num }) => {
+              const [ymin, xmin, ymax, xmax] = p.box_2d;
+              const isAct = ui.activeHighlightPid === p.id;
+              return `<button type="button" class="marker-box ${isAct ? 'is-active' : ''}" data-marker-pid="${esc(p.id)}" style="top:${(ymin/10).toFixed(2)}%;left:${(xmin/10).toFixed(2)}%;width:${((xmax-xmin)/10).toFixed(2)}%;height:${((ymax-ymin)/10).toFixed(2)}%" title="#${num}: ${esc(p.name)}" aria-label="Item ${num}: ${esc(p.name)}"><span class="marker-badge">${num}</span></button>`;
+            }).join('')
+          : '';
+
+        stage.innerHTML = `<div class="marker-stage-wrap"><img src="${esc(activePhoto.thumbDataUrl)}" alt="Photo with item markers" style="display:block;max-height:340px;width:auto;max-width:100%;object-fit:contain" />${boxesHtml}</div>`;
+
+        stage.querySelectorAll('[data-marker-pid]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const pid = btn.getAttribute('data-marker-pid');
+            ui.activeHighlightPid = pid;
+            renderMarkerOverlayStage();
+            renderPendingItems();
+            const targetRow = document.querySelector(`#pendingItemsList [data-pid="${pid}"]`);
+            if (targetRow && targetRow.scrollIntoView) {
+              targetRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            const itemObj = ui.pendingItems.find(x => x.id === pid);
+            if (itemObj && settings.readAloud) {
+              speakText(itemObj.name || '', true);
+            }
+          });
+        });
+      }
+
       function resizeImageToDataUrl(imgSource, maxDim, quality) {
         const w = imgSource.videoWidth || imgSource.naturalWidth || imgSource.width;
         const h = imgSource.videoHeight || imgSource.naturalHeight || imgSource.height;
@@ -3607,29 +3810,42 @@ svg{flex-shrink:0}
               { name: 'LED Headlamp', qty: 1, category: 'Tools' }
             ];
           }
+          const demoBoxes = [
+            [110, 70, 460, 460],
+            [120, 520, 470, 910],
+            [520, 90, 880, 480],
+            [530, 530, 890, 910]
+          ];
           const addedDemo = [];
           if (isImgBatch && ui.media.photos.length > 1) {
             const perPhoto = 2;
-            ui.media.photos.forEach((ph, idx) => {
+            for (let idx = 0; idx < ui.media.photos.length; idx++) {
+              const ph = ui.media.photos[idx];
               for (let j = 0; j < perPhoto; j++) {
                 const d = pool[(idx * perPhoto + j) % pool.length];
-                const entry = { id: uid('p'), name: d.name, qty: d.qty, category: d.category, notes: '', source: 'demo', photoThumb: ph.thumbDataUrl };
+                const b2d = demoBoxes[j % demoBoxes.length];
+                const cThumb = await cropThumbFromBox2d(ph.thumbDataUrl, b2d);
+                const entry = { id: uid('p'), name: d.name, qty: d.qty, category: d.category, notes: '', source: 'demo', photoThumb: ph.thumbDataUrl, sourcePhotoIndex: idx, box_2d: b2d, croppedThumb: cThumb };
                 ui.pendingItems.push(entry);
                 addedDemo.push(entry);
               }
-            });
-            showToast(`Added ${addedDemo.length} sample items across ${ui.media.photos.length} photos.`, 'info');
+            }
+            showToast(`Added ${addedDemo.length} sample items across ${ui.media.photos.length} photos with markers.`, 'info');
           } else {
             const singleThumb = isImgBatch ? ui.media.photos[0].thumbDataUrl : (ui.media && ui.media.thumbDataUrl ? ui.media.thumbDataUrl : null);
             const slice = pool.slice(0, 4);
-            slice.forEach(d => {
-              const entry = { id: uid('p'), name: d.name, qty: d.qty, category: d.category, notes: '', source: 'demo', photoThumb: singleThumb };
+            for (let j = 0; j < slice.length; j++) {
+              const d = slice[j];
+              const b2d = singleThumb ? demoBoxes[j % demoBoxes.length] : null;
+              const cThumb = singleThumb && b2d ? await cropThumbFromBox2d(singleThumb, b2d) : null;
+              const entry = { id: uid('p'), name: d.name, qty: d.qty, category: d.category, notes: '', source: 'demo', photoThumb: singleThumb, sourcePhotoIndex: 0, box_2d: b2d, croppedThumb: cThumb };
               ui.pendingItems.push(entry);
               addedDemo.push(entry);
-            });
-            showToast('Added sample demo items — edit or remove any item.', 'info');
+            }
+            showToast('Added sample demo items with numbered markers — tap any box or item!', 'info');
           }
-          renderPendingItems();
+          if (addedDemo.length > 0) ui.activeHighlightPid = addedDemo[0].id;
+          renderScanView();
           if (settings.readAloud) {
             speakText(buildNaturalItemsSummary(addedDemo, `Found ${addedDemo.length} sample item${addedDemo.length === 1 ? '' : 's'}:`), false);
           }
@@ -3649,8 +3865,8 @@ svg{flex-shrink:0}
           const model = ui.deepRescan ? (settings.deepModel || 'gemini-3.6-flash') : (settings.model || 'gemini-3.5-flash-lite');
           const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
           const promptText = ui.deepRescan
-            ? 'Carefully inspect every corner and partially hidden object in the provided image(s) of a storage bin, shelf, or garage area. Identify ALL distinct household items with specific accurate names, realistic quantities, and best matching category. Return ONLY a valid JSON array of objects with keys: "name" (short specific string), "qty" (positive integer), and "category" (one of: General, Kitchen, Clothing, Electronics, Books & Media, Tools, Decor, Fragile, Documents). Do not include markdown fences.'
-            : 'Identify distinct household items visible in the provided image(s) for a storage inventory organizer. Return ONLY a valid JSON array with objects having keys: "name" (short string), "qty" (positive integer), and "category" (one of: General, Kitchen, Clothing, Electronics, Books & Media, Tools, Decor, Fragile, Documents). Do not wrap in markdown fences if possible.';
+            ? 'Carefully inspect every corner and partially hidden object in the provided image(s) of a storage bin, shelf, or garage area. Identify ALL distinct household items with specific accurate names, realistic quantities, best matching category, and normalized bounding box coordinates. Return ONLY a valid JSON array of objects with keys: "name" (short specific string), "qty" (positive integer), "category" (one of: General, Kitchen, Clothing, Electronics, Books & Media, Tools, Decor, Fragile, Documents), and optional "box_2d" ([ymin, xmin, ymax, xmax] integers normalized 0 to 1000). Do not include markdown fences.'
+            : 'Identify distinct household items visible in the provided image(s) for a storage inventory organizer. Return ONLY a valid JSON array with objects having keys: "name" (short string), "qty" (positive integer), "category" (one of: General, Kitchen, Clothing, Electronics, Books & Media, Tools, Decor, Fragile, Documents), and optional "box_2d" ([ymin, xmin, ymax, xmax] integers normalized 0 to 1000). Do not wrap in markdown fences if possible.';
 
           const allParsed = [];
           const seenInBatch = new Set();
@@ -3680,13 +3896,15 @@ svg{flex-shrink:0}
               const cleaned = text.replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
               const parsed = JSON.parse(cleaned);
               if (Array.isArray(parsed)) {
-                parsed.forEach(entry => {
-                  if (!entry || !entry.name) return;
+                for (const entry of parsed) {
+                  if (!entry || !entry.name) continue;
                   const nm = String(entry.name).trim();
                   const key = nm.toLowerCase();
                   if (seenInBatch.has(key)) repeatCount++;
                   seenInBatch.add(key);
                   const cat = CATEGORIES.includes(entry.category) ? entry.category : 'General';
+                  const validBox = sanitizeBox2d(entry.box_2d);
+                  const cThumb = validBox ? await cropThumbFromBox2d(ph.thumbDataUrl, validBox) : null;
                   const itemObj = {
                     id: uid('p'),
                     name: nm,
@@ -3694,11 +3912,14 @@ svg{flex-shrink:0}
                     category: cat,
                     notes: '',
                     source: 'ai',
-                    photoThumb: ph.thumbDataUrl
+                    photoThumb: ph.thumbDataUrl,
+                    sourcePhotoIndex: idx,
+                    box_2d: validBox,
+                    croppedThumb: cThumb
                   };
                   ui.pendingItems.push(itemObj);
                   allParsed.push(itemObj);
-                });
+                }
               }
             }
           } else {
@@ -3814,6 +4035,7 @@ svg{flex-shrink:0}
         boxSel.value = item.boxId;
         editingItemTempThumb = item.thumb || null;
         editingItemTempIcon = item.exampleIcon || null;
+        ui.editingItemPhotoView = 'crop';
         const parentBox = getBoxById(item.boxId);
         document.getElementById('editItemUseBoxPhotoBtn').classList.toggle('hidden', !(parentBox && parentBox.coverThumb));
         renderEditItemThumbPicker();
@@ -3898,6 +4120,95 @@ svg{flex-shrink:0}
         showToast('Backup exported as JSON.', 'success');
       }
 
+      let pendingImportPayload = null;
+
+      function closeImportChoiceModal() {
+        document.getElementById('importChoiceModal').classList.add('hidden');
+        pendingImportPayload = null;
+      }
+
+      function mergeImportedBackup(parsed) {
+        let addedBins = 0;
+        let addedItems = 0;
+        let skippedDuplicates = 0;
+
+        // Build lookup maps of existing local containers by id and case-insensitive code
+        const boxById = new Map();
+        const boxByCode = new Map();
+        data.boxes.forEach(b => {
+          if (b && b.id) boxById.set(String(b.id), b);
+          if (b && b.code) boxByCode.set(String(b.code).trim().toLowerCase(), b);
+        });
+
+        // Map incoming box.id -> target local box.id
+        const incomingBoxIdMap = new Map();
+        parsed.boxes.forEach(inBox => {
+          if (!inBox || typeof inBox !== 'object') return;
+          const inId = inBox.id ? String(inBox.id) : '';
+          const inCodeNorm = inBox.code ? String(inBox.code).trim().toLowerCase() : '';
+          const match = (inId && boxById.get(inId)) || (inCodeNorm && boxByCode.get(inCodeNorm)) || null;
+          if (match) {
+            if (inId) incomingBoxIdMap.set(inId, match.id);
+          } else {
+            const newBox = Object.assign({}, inBox);
+            if (!newBox.id || boxById.has(String(newBox.id))) {
+              newBox.id = uid('box');
+            }
+            data.boxes.push(newBox);
+            boxById.set(String(newBox.id), newBox);
+            if (newBox.code) boxByCode.set(String(newBox.code).trim().toLowerCase(), newBox);
+            if (inId) incomingBoxIdMap.set(inId, newBox.id);
+            addedBins++;
+          }
+        });
+
+        // Index existing items per target box by id and case-insensitive name
+        const existingItemIds = new Set(data.items.map(it => String(it.id)));
+        const existingNamesByBox = new Map();
+        data.items.forEach(it => {
+          const bId = String(it.boxId || '');
+          if (!existingNamesByBox.has(bId)) existingNamesByBox.set(bId, new Set());
+          const nm = (it.name || '').trim().toLowerCase();
+          if (nm) existingNamesByBox.get(bId).add(nm);
+        });
+
+        parsed.items.forEach(inItem => {
+          if (!inItem || typeof inItem !== 'object') return;
+          const inBoxId = inItem.boxId ? String(inItem.boxId) : '';
+          const targetBoxId = incomingBoxIdMap.get(inBoxId) || (boxById.has(inBoxId) ? inBoxId : (data.boxes[0] ? data.boxes[0].id : ''));
+          if (!targetBoxId) return;
+
+          const itemIdStr = inItem.id ? String(inItem.id) : '';
+          const itemNameNorm = (inItem.name || '').trim().toLowerCase();
+          if (!existingNamesByBox.has(targetBoxId)) existingNamesByBox.set(targetBoxId, new Set());
+          const boxNames = existingNamesByBox.get(targetBoxId);
+
+          if ((itemIdStr && existingItemIds.has(itemIdStr)) || (itemNameNorm && boxNames.has(itemNameNorm))) {
+            skippedDuplicates++;
+            return;
+          }
+
+          const newItem = Object.assign({}, inItem, { boxId: targetBoxId });
+          if (!newItem.id || existingItemIds.has(String(newItem.id))) {
+            newItem.id = uid('it');
+          }
+          data.items.push(newItem);
+          existingItemIds.add(String(newItem.id));
+          if (itemNameNorm) boxNames.add(itemNameNorm);
+          addedItems++;
+        });
+
+        ensureBoxCodes();
+        persistData();
+        closeImportChoiceModal();
+        closeSettingsModal();
+        setView('boxes');
+        const binLabel = addedBins === 1 ? 'bin' : 'bins';
+        const itemLabel = addedItems === 1 ? 'item' : 'items';
+        const dupLabel = skippedDuplicates === 1 ? 'duplicate' : 'duplicates';
+        showToast(`Merged: added ${addedBins} new ${binLabel} and ${addedItems} new ${itemLabel} (skipped ${skippedDuplicates} ${dupLabel}).`, 'success');
+      }
+
       function handleImportJson(event) {
         const file = event.target.files && event.target.files[0];
         event.target.value = '';
@@ -3909,18 +4220,19 @@ svg{flex-shrink:0}
             if (!parsed || !Array.isArray(parsed.boxes) || !Array.isArray(parsed.items)) {
               throw new Error('Invalid backup structure.');
             }
-            openConfirm(
-              'Restore Backup?',
-              `This will replace your current inventory with ${parsed.boxes.length} box(es) and ${parsed.items.length} item(s) from the file.`,
-              'Restore',
-              () => {
-                data = { boxes: parsed.boxes, items: parsed.items };
-                persistData();
-                closeSettingsModal();
-                setView('boxes');
-                showToast('Backup restored successfully.', 'success');
-              }
-            );
+            if (data.boxes.length === 0 && data.items.length === 0) {
+              data = { boxes: parsed.boxes, items: parsed.items };
+              ensureBoxCodes();
+              persistData();
+              closeSettingsModal();
+              setView('boxes');
+              showToast(`Restored ${parsed.boxes.length} bin(s) and ${parsed.items.length} item(s).`, 'success');
+              return;
+            }
+            pendingImportPayload = parsed;
+            document.getElementById('importChoiceSummary').textContent =
+              `Backup has ${parsed.boxes.length} bin${parsed.boxes.length === 1 ? '' : 's'} and ${parsed.items.length} item${parsed.items.length === 1 ? '' : 's'}. You currently have ${data.boxes.length} bin${data.boxes.length === 1 ? '' : 's'} and ${data.items.length} item${data.items.length === 1 ? '' : 's'} on this device.`;
+            document.getElementById('importChoiceModal').classList.remove('hidden');
           } catch (err) {
             showToast('Invalid JSON backup file.', 'error');
           }
@@ -4161,6 +4473,7 @@ svg{flex-shrink:0}
               skipped = valid.length - toAdd.length;
             }
             toAdd.forEach(p => {
+              const origIdx = valid.indexOf(p);
               data.items.unshift({
                 id: uid('it'),
                 boxId: box.id,
@@ -4169,7 +4482,10 @@ svg{flex-shrink:0}
                 category: CATEGORIES.includes(p.category) ? p.category : 'General',
                 status: newStatus, packed: newStatus === 'keep',
                 notes: p.notes || '',
-                thumb: p.exampleIcon ? null : (p.photoThumb || thumb),
+                thumb: p.exampleIcon ? null : (p.croppedThumb || p.photoThumb || thumb),
+                fullPhoto: p.photoThumb || thumb || null,
+                box_2d: p.box_2d || null,
+                markerNum: p.box_2d ? (origIdx >= 0 ? origIdx + 1 : null) : null,
                 exampleIcon: p.exampleIcon || null,
                 createdAt: now
               });
@@ -4372,6 +4688,7 @@ svg{flex-shrink:0}
         // Escape key closes topmost modal
         document.addEventListener('keydown', e => {
           if (e.key === 'Escape') {
+            if (!document.getElementById('importChoiceModal').classList.contains('hidden')) return closeImportChoiceModal();
             if (!document.getElementById('confirmModal').classList.contains('hidden')) return closeConfirm();
             if (!document.getElementById('lightboxModal').classList.contains('hidden')) return closeLightbox();
             if (!document.getElementById('labelScannerModal').classList.contains('hidden')) return closeLabelScanner();
@@ -4638,6 +4955,43 @@ svg{flex-shrink:0}
         const msg = buildNaturalItemsSummary(items, `${box.name} has ${items.length} item${items.length === 1 ? '' : 's'}:`);
         if (msg) speakText(msg, true);
         else showToast('This container has no items yet.');
+      });
+      document.getElementById('importMergeBtn').addEventListener('click', () => {
+        if (pendingImportPayload) mergeImportedBackup(pendingImportPayload);
+      });
+      document.getElementById('importReplaceBtn').addEventListener('click', () => {
+        const parsed = pendingImportPayload;
+        closeImportChoiceModal();
+        if (!parsed) return;
+        openConfirm(
+          'Replace Current Data?',
+          `This will overwrite your current inventory with ${parsed.boxes.length} bin${parsed.boxes.length === 1 ? '' : 's'} and ${parsed.items.length} item${parsed.items.length === 1 ? '' : 's'} from the backup file. Your API key and settings stay safe.`,
+          'Replace Data',
+          () => {
+            data = { boxes: parsed.boxes, items: parsed.items };
+            ensureBoxCodes();
+            persistData();
+            closeSettingsModal();
+            setView('boxes');
+            showToast('Backup restored successfully.', 'success');
+          }
+        );
+      });
+      document.getElementById('importChoiceCancelBtn').addEventListener('click', closeImportChoiceModal);
+      document.getElementById('importChoiceModal').addEventListener('click', e => {
+        if (e.target.id === 'importChoiceModal') closeImportChoiceModal();
+      });
+      document.getElementById('toggleMarkersBtn').addEventListener('click', () => {
+        ui.showMarkers = !ui.showMarkers;
+        renderMarkerOverlayStage();
+      });
+      document.getElementById('editItemViewCropBtn').addEventListener('click', () => {
+        ui.editingItemPhotoView = 'crop';
+        renderEditItemThumbPicker();
+      });
+      document.getElementById('editItemViewFullBtn').addEventListener('click', () => {
+        ui.editingItemPhotoView = 'full';
+        renderEditItemThumbPicker();
       });
       document.getElementById('speakEditItemBtn').addEventListener('click', () => {
         const nm = document.getElementById('editItemName').value.trim();
