@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- PackSnap v12.8 -->
+  <!-- PackSnap v12.9 -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v12.8)</title>
+  <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v12.9)</title>
   <meta name="theme-color" content="#4f46e5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -514,7 +514,7 @@ svg{flex-shrink:0}
           </svg>
         </div>
         <div class="leading-tight">
-          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v12.8</span></div>
+          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v12.9</span></div>
           <div class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Storage Inventory &amp; Declutter</div>
         </div>
       </button>
@@ -3603,76 +3603,151 @@ svg{flex-shrink:0}
         }
       }
 
-      function handleVideoFile(file, sourceLabel) {
-        const url = URL.createObjectURL(file);
+      function waitForVideoReady(video, timeoutMs) {
+        return new Promise((resolve, reject) => {
+          if (video.readyState >= 2 && video.videoWidth > 0) return resolve();
+          let settled = false;
+          const cleanup = () => {
+            video.removeEventListener('loadeddata', onReady);
+            video.removeEventListener('canplay', onReady);
+            video.removeEventListener('loadedmetadata', onMeta);
+            video.removeEventListener('error', onErr);
+            clearTimeout(timer);
+          };
+          const onReady = () => {
+            if (settled) return;
+            if (video.videoWidth > 0) { settled = true; cleanup(); resolve(); }
+          };
+          const onMeta = () => {
+            if (video.readyState >= 2 && video.videoWidth > 0) onReady();
+          };
+          const onErr = () => {
+            if (settled) return;
+            settled = true; cleanup(); reject(new Error('decode_error'));
+          };
+          const timer = setTimeout(() => {
+            if (settled) return;
+            settled = true; cleanup();
+            if (video.readyState >= 2 && video.videoWidth > 0) resolve();
+            else reject(new Error('timeout'));
+          }, timeoutMs || 6500);
+          video.addEventListener('loadeddata', onReady);
+          video.addEventListener('canplay', onReady);
+          video.addEventListener('loadedmetadata', onMeta);
+          video.addEventListener('error', onErr);
+        });
+      }
+
+      async function handleVideoFile(file, sourceLabel) {
+        const errBanner = document.getElementById('aiErrorBanner');
+        const statusEl = document.getElementById('videoProcessingStatus');
+        if (errBanner) errBanner.classList.add('hidden');
+        setView('scan');
+        if (statusEl) statusEl.classList.remove('hidden');
+
+        let url = null;
         const video = document.createElement('video');
         video.muted = true;
         video.playsInline = true;
-        video.preload = 'metadata';
+        video.autoplay = false;
+        video.preload = 'auto';
+        video.setAttribute('muted', '');
+        video.setAttribute('playsinline', '');
+        video.setAttribute('webkit-playsinline', '');
 
-        ui.media = {
-          type: 'video',
-          thumbDataUrl: null,
-          apiDataUrls: [],
-          frameDataUrls: [],
-          label: sourceLabel || 'Video Clip',
-          meta: 'Processing...'
-        };
-        setView('scan');
-        document.getElementById('videoProcessingStatus').classList.remove('hidden');
+        try {
+          url = URL.createObjectURL(file);
+          video.src = url;
+          try { video.load(); } catch (e) {}
 
-        video.onloadedmetadata = async () => {
-          const duration = isFinite(video.duration) && video.duration > 0 ? video.duration : 1;
-          const frameCount = duration < 1.5 ? 1 : duration < 4 ? 2 : duration < 8 ? 3 : 4;
-          const thumbFrames = [];
-          const apiFrames = [];
+          // Wait until at least one decodable video frame exists (readyState >= 2)
+          await waitForVideoReady(video, 7000);
 
+          const rawDur = video.duration;
+          const duration = (typeof rawDur === 'number' && isFinite(rawDur) && rawDur > 0) ? rawDur : 0;
+          const frameCount = duration <= 0 ? 1 : duration < 2 ? 2 : duration < 4.5 ? 3 : duration < 9 ? 4 : 5;
+          const extracted = [];
+
+          // Try seeking evenly spaced timestamps (fallback safely to frame 0 if seeking fails on Android)
           for (let i = 0; i < frameCount; i++) {
-            const targetTime = Math.min(duration - 0.05, (duration / (frameCount + 1)) * (i + 1));
-            await seekVideo(video, Math.max(0, targetTime));
-            thumbFrames.push(resizeImageToDataUrl(video, 640, 0.78));
-            apiFrames.push(resizeImageToDataUrl(video, 896, 0.78));
+            try {
+              if (duration > 0.25) {
+                const targetTime = Math.min(Math.max(0, duration - 0.08), (duration / (frameCount + 1)) * (i + 1));
+                await seekVideo(video, targetTime);
+              }
+              if (video.readyState >= 2 && video.videoWidth > 0) {
+                const thumbDataUrl = resizeImageToDataUrl(video, 640, 0.8);
+                const apiDataUrl = resizeImageToDataUrl(video, 800, 0.82);
+                if (thumbDataUrl && thumbDataUrl.length > 200) {
+                  extracted.push({
+                    thumbDataUrl,
+                    apiDataUrl,
+                    label: `${sourceLabel || 'Video'} · Frame ${i + 1}`,
+                    meta: `${video.videoWidth}×${video.videoHeight}px`
+                  });
+                }
+              }
+            } catch (frameErr) {
+              // Skip individual failed seek and keep trying remaining frames
+            }
           }
-          URL.revokeObjectURL(url);
-          document.getElementById('videoProcessingStatus').classList.add('hidden');
-          ui.media = {
-            type: 'video',
-            thumbDataUrl: thumbFrames[0] || null,
-            apiDataUrls: apiFrames,
-            frameDataUrls: thumbFrames,
-            label: sourceLabel || 'Video Clip',
-            meta: `${duration.toFixed(1)}s · ${thumbFrames.length} preview frame${thumbFrames.length === 1 ? '' : 's'}`
-          };
-          renderScanView();
-          showToast(`Extracted ${thumbFrames.length} frame${thumbFrames.length === 1 ? '' : 's'} from video.`, 'success');
-        };
 
-        video.onerror = () => {
-          URL.revokeObjectURL(url);
-          document.getElementById('videoProcessingStatus').classList.add('hidden');
-          ui.media = null;
+          // Fallback: if seeking yielded 0 frames, try capturing frame 0 directly
+          if (extracted.length === 0 && video.readyState >= 2 && video.videoWidth > 0) {
+            const thumbDataUrl = resizeImageToDataUrl(video, 640, 0.8);
+            const apiDataUrl = resizeImageToDataUrl(video, 800, 0.82);
+            if (thumbDataUrl && thumbDataUrl.length > 200) {
+              extracted.push({ thumbDataUrl, apiDataUrl, label: `${sourceLabel || 'Video'} · Frame 1`, meta: `${video.videoWidth}×${video.videoHeight}px` });
+            }
+          }
+
+          if (extracted.length === 0) {
+            throw new Error('no_frames');
+          }
+
+          // Feed extracted video frames straight into the unified multi-photo + box_2d pipeline!
+          extracted.forEach(fr => appendPhotoToBatch(fr.thumbDataUrl, fr.apiDataUrl, fr.label, fr.meta));
+          ui.activePhotoIdx = Math.max(0, ui.media.photos.length - extracted.length);
           renderScanView();
-          showToast('Could not extract frames from this video format.', 'error');
-        };
-        video.src = url;
+          showToast(`Extracted ${extracted.length} snapshot${extracted.length === 1 ? '' : 's'} from video — remove blurry ones or tap Scan!`, 'success');
+        } catch (err) {
+          if (errBanner) {
+            errBanner.textContent = "Couldn't decode this video format on your browser (common with some Android HEVC/H.265 clips). Try tapping Take Photo or Select Photos to pick snapshots instead — your inventory wasn't changed.";
+            errBanner.classList.remove('hidden');
+          }
+          showToast('Video format not supported by browser — try Take Photo or Select Photos.', 'error');
+          renderScanView();
+        } finally {
+          if (url) { try { URL.revokeObjectURL(url); } catch (e) {} }
+          try { video.removeAttribute('src'); video.load(); } catch (e) {}
+          if (statusEl) statusEl.classList.add('hidden');
+        }
       }
 
       function seekVideo(video, time) {
         return new Promise(resolve => {
           let settled = false;
+          let timer = null;
           const done = () => {
             if (settled) return;
             settled = true;
+            if (timer) clearTimeout(timer);
             video.removeEventListener('seeked', done);
+            video.removeEventListener('canplay', done);
             resolve();
           };
           video.addEventListener('seeked', done);
+          video.addEventListener('canplay', done);
+          timer = setTimeout(done, 1800);
           try {
+            if (Math.abs((video.currentTime || 0) - time) < 0.05 && video.readyState >= 2) {
+              done();
+              return;
+            }
             video.currentTime = time;
           } catch (e) {
             done();
           }
-          setTimeout(done, 1500);
         });
       }
 
@@ -3680,8 +3755,10 @@ svg{flex-shrink:0}
         const files = event.target.files ? Array.from(event.target.files) : [];
         event.target.value = '';
         if (files.length === 0) return;
-        const imageFiles = files.filter(f => f.type && f.type.startsWith('image/'));
-        const videoFile = files.find(f => f.type && f.type.startsWith('video/'));
+        const isImg = f => (f.type && f.type.startsWith('image/')) || /\.(jpe?g|png|webp|gif|heic|heif)$/i.test(f.name || '');
+        const isVid = f => (f.type && f.type.startsWith('video/')) || /\.(mp4|mov|webm|mkv|3gp|m4v)$/i.test(f.name || '');
+        const imageFiles = files.filter(isImg);
+        const videoFile = files.find(isVid);
         if (imageFiles.length > 0) {
           handleImageFiles(imageFiles, sourceLabel || 'Selected Photo');
         } else if (videoFile) {
