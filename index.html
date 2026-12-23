@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- PackSnap v14.5 iPhone -->
+  <!-- PackSnap v15.2 iPhone -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v14.5 iPhone)</title>
+  <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v15.2 iPhone)</title>
   <meta name="theme-color" content="#4f46e5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -577,6 +577,120 @@ header.sticky{padding-top:env(safe-area-inset-top)}
 .p-2\.5{padding:0.625rem}
 .pt-3{padding-top:0.75rem}
 .px-3\.5{padding-left:0.875rem;padding-right:0.875rem}
+
+/* PackSnap v14.6 Built-in Offline Help Buttons & Quick Guide Modal */
+.ps-help-btn{width:28px;height:28px;border-radius:9999px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;line-height:1;background:rgba(99,102,241,0.12);color:#4338ca;border:1px solid rgba(99,102,241,0.28);flex-shrink:0;transition:all 0.15s ease;cursor:pointer}
+.ps-help-btn:hover{background:rgba(99,102,241,0.22);transform:scale(1.05)}
+.dark .ps-help-btn{background:rgba(129,140,248,0.18);color:#c7d2fe;border-color:rgba(129,140,248,0.38)}
+.ps-help-btn-dark{width:32px;height:32px;border-radius:9999px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;line-height:1;background:rgba(51,65,85,0.9);color:#e2e8f0;border:1px solid rgba(148,163,184,0.45);flex-shrink:0;cursor:pointer}
+.ps-help-btn-dark:hover{background:rgba(71,85,105,1)}
+#psHelpModal details{border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc;padding:10px 12px}
+.dark #psHelpModal details{border-color:#334155;background:#0f172a}
+#psHelpModal summary{cursor:pointer;font-weight:700;font-size:13px;color:#0f172a;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dark #psHelpModal summary{color:#f8fafc}
+#psHelpModal summary::-webkit-details-marker{display:none}
+#psHelpModal summary::after{content:'+';font-weight:800;color:#6366f1;font-size:15px}
+#psHelpModal details[open] summary::after{content:'−'}
+#psHelpModal .ps-help-body{margin-top:8px;font-size:12.5px;line-height:1.5;color:#334155}
+.dark #psHelpModal .ps-help-body{color:#cbd5e1}
+#psHelpModal code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;background:#e2e8f0;padding:1px 5px;border-radius:5px;color:#0f172a}
+.dark #psHelpModal code{background:#1e293b;color:#e2e8f0}
+
+
+/* PackSnap v15.0 4-Tab Bottom Navigation Redesign */
+.v15-legacy-nav{display:none !important}
+#themeToggleBtn,#headerSyncPill,#headerBackupBtn,#openSettingsBtn{display:none !important}
+body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+#v15BottomNav{
+  position:fixed;left:0;right:0;bottom:0;z-index:80;
+  background:rgba(255,255,255,0.96);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid #e2e8f0;
+  padding-bottom:max(6px, env(safe-area-inset-bottom));
+  box-shadow:0 -4px 24px rgba(15,23,42,0.06);
+}
+.dark #v15BottomNav{
+  background:rgba(15,23,42,0.96);
+  border-top-color:#1e293b;
+  box-shadow:0 -4px 24px rgba(0,0,0,0.35);
+}
+.v15-tab-bar{display:grid;grid-template-columns:repeat(4,1fr);max-width:640px;margin:0 auto;height:62px;padding:0 6px}
+.v15-tab-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  border-radius:14px;margin:4px 3px;font-size:11px;font-weight:700;color:#64748b;
+  transition:all 0.15s ease;cursor:pointer;background:transparent;
+}
+.dark .v15-tab-btn{color:#94a3b8}
+.v15-tab-btn svg{width:22px;height:22px;stroke-width:2}
+.v15-tab-btn.active{color:#4f46e5;background:#eef2ff}
+.dark .v15-tab-btn.active{color:#a5b4fc;background:rgba(99,102,241,0.18)}
+.v15-tab-btn:active{transform:scale(0.96)}
+
+.v15-tab-screen{
+  position:fixed;left:0;right:0;top:64px;bottom:calc(68px + env(safe-area-inset-bottom));
+  z-index:45;overflow-y:auto;background:#f8fafc;
+  padding:16px 16px 28px;
+}
+.dark .v15-tab-screen{background:#020617}
+.v15-tab-screen.hidden{display:none !important}
+.v15-capture-card{
+  width:100%;display:flex;align-items:center;gap:14px;text-align:left;
+  padding:18px;border-radius:20px;border:1px solid #e2e8f0;background:#ffffff;
+  box-shadow:0 4px 16px rgba(15,23,42,0.04);transition:transform 0.14s ease, box-shadow 0.14s ease;
+}
+.dark .v15-capture-card{background:#0f172a;border-color:#1e293b}
+.v15-capture-card:active{transform:scale(0.985)}
+.v15-tool-card{
+  background:#ffffff;border:1px solid #e2e8f0;border-radius:18px;padding:14px;
+}
+.dark .v15-tool-card{background:#0f172a;border-color:#1e293b}
+.v15-tool-btn{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:10px 12px;border-radius:12px;font-size:13px;font-weight:700;
+  background:#f8fafc;border:1px solid #e2e8f0;color:#0f172a;transition:background 0.14s ease;
+}
+.dark .v15-tool-btn{background:#1e293b;border-color:#334155;color:#f1f5f9}
+.v15-tool-btn:hover{background:#eef2ff;border-color:#c7d2fe}
+.dark .v15-tool-btn:hover{background:#312e81;border-color:#4f46e5}
+
+#snapNotesModal.v15-docked-notes{
+  padding:0 !important;
+  top:64px !important;
+  bottom:calc(68px + env(safe-area-inset-bottom)) !important;
+  background:#f8fafc !important;
+  backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
+  z-index:46 !important;
+}
+.dark #snapNotesModal.v15-docked-notes{background:#020617 !important}
+#snapNotesModal.v15-docked-notes > div{
+  max-width:768px !important;width:100% !important;height:100% !important;max-height:100% !important;
+  border-radius:0 !important;border-top:0 !important;border-bottom:0 !important;box-shadow:none !important;
+}
+#tripodModal{z-index:92 !important}
+#psHelpModal{z-index:110 !important}
+
+
+/* PackSnap v15.1 Tripod Mode Green Flash Confirmation Banner */
+#tpConfirmBanner{
+  position:absolute;left:12px;right:12px;bottom:12px;z-index:12;
+  background:rgba(5,150,105,0.96);color:#ffffff;
+  border:2px solid #6ee7b7;border-radius:16px;
+  padding:12px 14px;font-size:15px;font-weight:900;text-align:center;
+  letter-spacing:0.01em;box-shadow:0 8px 28px rgba(0,0,0,0.45);
+  opacity:0;transform:translateY(8px);pointer-events:none;
+  transition:opacity 0.16s ease, transform 0.16s ease;
+}
+#tpConfirmBanner.show{opacity:1;transform:translateY(0)}
+
+
+/* PackSnap v15.2 Condition Tag Pills, Session Pill & Undo Banner */
+.ps-note-pill{display:inline-flex;align-items:center;gap:3px;padding:1px 7px;border-radius:9999px;font-size:10.5px;font-weight:700;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;white-space:normal;line-height:1.3}
+.dark .ps-note-pill{background:#1e293b;color:#e2e8f0;border-color:#475569}
+.ps-note-pill.warn{background:#fef3c7;color:#92400e;border-color:#fcd34d}
+.dark .ps-note-pill.warn{background:rgba(245,158,11,0.18);color:#fde68a;border-color:rgba(251,191,36,0.45)}
+#tpConfirmBanner.undo{background:rgba(217,119,6,0.97) !important;border-color:#fde68a !important}
+#tpConfirmBanner.info{background:rgba(67,56,202,0.96) !important;border-color:#a5b4fc !important}
+
 </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
@@ -602,13 +716,13 @@ header.sticky{padding-top:env(safe-area-inset-top)}
           </svg>
         </div>
         <div class="leading-tight">
-          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v14.5 iPhone</span></div>
+          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v15.2 iPhone</span></div>
           <div class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Storage Inventory &amp; Declutter</div>
         </div>
       </button>
 
       <!-- Desktop Navigation -->
-      <nav class="hidden md:flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl" aria-label="Main navigation">
+      <nav class="v15-legacy-nav hidden md:flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl" aria-label="Main navigation">
         <button type="button" data-nav="boxes" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-colors">Boxes</button>
         <button type="button" data-nav="scan" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-colors">Scan &amp; Add</button>
         <button type="button" data-nav="search" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-colors">Search Items</button>
@@ -632,6 +746,7 @@ header.sticky{padding-top:env(safe-area-inset-top)}
           <span id="headerSyncDot" class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
           <span id="headerSyncText" class="hidden sm:inline">Local Only</span>
         </button>
+        <button id="headerHelpBtn" type="button" class="ps-help-btn" title="PackSnap Quick Guide" aria-label="Open PackSnap Quick Guide">?</button>
         <button id="headerBackupBtn" type="button" class="tap-target flex items-center gap-1.5 px-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="Quick JSON Backup" aria-label="Export JSON Backup">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" /></svg>
           <span class="hidden sm:inline text-sm font-medium">Backup</span>
@@ -702,6 +817,7 @@ header.sticky{padding-top:env(safe-area-inset-top)}
             </div>
           </div>
           <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" data-open-help="inbox" class="ps-help-btn" title="Quick Snap &amp; Inbox help" aria-label="Quick Snap and Inbox help">?</button>
             <button id="inboxBannerQuickSnapBtn" type="button" class="h-9 px-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition-colors">Quick Snap</button>
             <button id="openInboxBannerBtn" type="button" class="h-9 px-3.5 rounded-xl bg-white dark:bg-slate-900 border border-amber-300/80 dark:border-amber-700 text-amber-900 dark:text-amber-200 hover:bg-amber-100/70 text-xs font-bold transition-colors">Open Inbox</button>
           </div>
@@ -722,6 +838,7 @@ header.sticky{padding-top:env(safe-area-inset-top)}
             </div>
           </div>
           <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" data-open-help="notes" class="ps-help-btn" title="Snap Notes help" aria-label="Snap Notes help">?</button>
             <button id="homeNewSnapNoteBtn" type="button" class="h-9 px-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-colors">+ New Page</button>
             <button id="homeOpenSnapNotesBtn" type="button" class="h-9 px-3.5 rounded-xl bg-white dark:bg-slate-900 border border-indigo-300/80 dark:border-indigo-700 text-indigo-900 dark:text-indigo-200 hover:bg-indigo-100/70 text-xs font-bold transition-colors">Open Notebook</button>
           </div>
@@ -1132,7 +1249,7 @@ header.sticky{padding-top:env(safe-area-inset-top)}
   </main>
 
   <!-- Mobile Bottom Navigation -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 safe-bottom" aria-label="Mobile navigation">
+  <nav class="v15-legacy-nav md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 safe-bottom" aria-label="Mobile navigation">
     <div class="grid grid-cols-3 h-16 max-w-md mx-auto">
       <button type="button" data-nav="boxes" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-xs font-semibold transition-colors">
         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -1517,7 +1634,7 @@ header.sticky{padding-top:env(safe-area-inset-top)}
 
         <!-- Backup & Restore -->
         <div class="pt-5 border-t border-slate-200 dark:border-slate-800">
-          <h3 class="text-sm font-bold mb-1">JSON Backup &amp; Restore</h3>
+          <div class="flex items-center justify-between gap-2 mb-1"><h3 class="text-sm font-bold">JSON Backup &amp; Restore</h3><button type="button" data-open-help="backup" class="ps-help-btn" title="Auto-save &amp; sync help" aria-label="Auto-save and backup help">?</button></div>
           <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Export all boxes, items, thumbnails, and statuses to a JSON file, or import a previous backup safely.</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <button id="exportJsonBtn" type="button" class="h-11 px-4 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold flex items-center justify-center gap-2 hover:opacity-90">
@@ -1642,10 +1759,11 @@ header.sticky{padding-top:env(safe-area-inset-top)}
         <div class="flex items-center gap-2 flex-wrap">
           <h2 class="text-base sm:text-lg font-bold tracking-tight">Hands-Free Tripod Mode</h2>
           <span id="tpWakeBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">Wake Lock: off</span>
+          <span id="tpSessionCountBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-teal-900/80 text-teal-200 border border-teal-600/50 tabular-nums">Session: 0 saved</span>
         </div>
         <div id="tpSubStatus" class="text-xs text-slate-400">Tap Start to turn on camera &amp; voice commands</div>
       </div>
-      <button id="closeTripodModalBtn" type="button" class="h-10 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-bold text-white shrink-0">Close</button>
+      <div class="flex items-center gap-2 shrink-0"><button type="button" data-open-help="tripod" class="ps-help-btn-dark" title="Voice command cheat sheet" aria-label="Tripod Mode voice command help">?</button><button id="closeTripodModalBtn" type="button" class="h-10 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-bold text-white shrink-0">Close</button></div>
     </div>
 
     <!-- Main Scrollable High-Contrast Body -->
@@ -1655,6 +1773,7 @@ header.sticky{padding-top:env(safe-area-inset-top)}
         <div class="relative rounded-2xl overflow-hidden border border-slate-700 bg-black flex items-center justify-center" style="min-height:220px;max-height:42vh">
           <video id="tpVideo" playsinline muted autoplay class="w-full h-full object-cover" style="max-height:42vh"></video>
           <div id="tpFlash" class="tp-flash"></div>
+          <div id="tpConfirmBanner" aria-live="assertive"></div>
           <div id="tpCamPlaceholder" class="text-center p-6 text-slate-400 text-sm">
             Camera preview appears here when you tap <strong>Start Tripod Mode</strong>.
           </div>
@@ -1691,6 +1810,7 @@ header.sticky{padding-top:env(safe-area-inset-top)}
             <button id="tpToggleSpeakBtn" type="button" class="tp-toggle-chip" data-on="true">Voice Confirm: ON</button>
             <button id="tpToggleChimeBtn" type="button" class="tp-toggle-chip" data-on="true">Chime: ON</button>
             <button id="tpToggleAiBtn" type="button" class="tp-toggle-chip" data-on="false">AI Auto-Label: OFF</button>
+            <button id="tpTestVoiceBtn" type="button" class="tp-toggle-chip" data-on="false">🔊 Test Voice</button>
           </div>
         </div>
 
@@ -1726,6 +1846,7 @@ header.sticky{padding-top:env(safe-area-inset-top)}
           <p class="text-[11px] text-slate-500 dark:text-slate-400">Ideas, Receipts &amp; Voice Memos — kept separate from inventory counts.</p>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" data-open-help="notes" class="ps-help-btn" title="Snap Notes help" aria-label="Snap Notes help">?</button>
           <button id="snToggleListBtn" type="button" class="h-9 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold">All Pages</button>
           <button id="snNewPageBtn" type="button" class="h-9 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">+ New</button>
           <button id="closeSnapNotesModalBtn" type="button" class="tap-target flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Close Snap Notes">
@@ -3842,7 +3963,7 @@ header.sticky{padding-top:env(safe-area-inset-top)}
                 ? `<div class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5 flex flex-wrap items-center gap-x-2">
                     ${parseFloat(item.value) > 0 ? `<span class="font-semibold text-indigo-700 dark:text-indigo-200 tabular-nums">$${Number(item.value).toLocaleString(undefined, { maximumFractionDigits: 2 })}</span>` : ''}
                     ${item.lastUsed ? `<span class="tabular-nums">${isUntouched6Mo(item) ? '⏳ ' : ''}Used ${esc(item.lastUsed)}</span>` : ''}
-                    ${item.notes ? `<span>${esc(item.notes)}</span>` : ''}
+                    ${item.notes && item.notes !== 'Captured in Tripod Mode' ? `<span class="ps-note-pill${/\b(not working|broken|as is|for parts|needs repair|needs batter|missing|damaged|cracked|scratched|untested)\b/i.test(item.notes) ? ' warn' : ''}">${esc(item.notes)}</span>` : ''}
                   </div>`
                 : ''}
               ${showBoxBadge && box ? `<div class="mt-1"><button type="button" class="jump-box-btn inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-md bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300 hover:underline" data-jump-box="${esc(box.id)}">${esc(box.type || 'Box')}: ${esc(box.name)}${formatBoxLocation(box) ? ' · ' + esc(formatBoxLocation(box)) : ''}</button></div>` : ''}
@@ -6771,34 +6892,104 @@ header.sticky{padding-top:env(safe-area-inset-top)}
       let snDictRec = null;
       let snDictActive = false;
 
+            let tpAudioCtx = null;
+      let tpIsSpeaking = false;
+      let tpSpeakSafetyTimer = null;
+      let tpConfirmBannerTimer = null;
+
+      function unlockTpAudio() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            if (!tpAudioCtx) tpAudioCtx = new AudioCtx();
+            if (tpAudioCtx.state === 'suspended') tpAudioCtx.resume().catch(() => {});
+            // Play silent 1ms buffer to unlock audio output on iOS/Android
+            const buf = tpAudioCtx.createBuffer(1, 1, 22050);
+            const src = tpAudioCtx.createBufferSource();
+            src.buffer = buf;
+            src.connect(tpAudioCtx.destination);
+            src.start(0);
+          }
+        } catch (e) {}
+        try {
+          if ('speechSynthesis' in window) {
+            const warm = new SpeechSynthesisUtterance(' ');
+            warm.volume = 0;
+            warm.rate = 1.0;
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(warm);
+          }
+        } catch (e) {}
+      }
+
+      function showTpConfirmBanner(text) {
+        const el = document.getElementById('tpConfirmBanner');
+        if (!el) return;
+        el.textContent = text;
+        el.classList.add('show');
+        clearTimeout(tpConfirmBannerTimer);
+        tpConfirmBannerTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
       function playTpChime() {
         if (!tpChimeOn) return;
         try {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           if (!AudioCtx) return;
-          const ctx = new AudioCtx();
+          if (!tpAudioCtx) tpAudioCtx = new AudioCtx();
+          if (tpAudioCtx.state === 'suspended') tpAudioCtx.resume().catch(() => {});
+          const ctx = tpAudioCtx;
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = 'sine';
           osc.frequency.setValueAtTime(880, ctx.currentTime);
           osc.frequency.exponentialRampToValueAtTime(1174, ctx.currentTime + 0.08);
-          gain.gain.setValueAtTime(0.08, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
+          gain.gain.setValueAtTime(0.11, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
           osc.connect(gain);
           gain.connect(ctx.destination);
           osc.start();
-          osc.stop(ctx.currentTime + 0.18);
-          setTimeout(() => { try { ctx.close(); } catch (e) {} }, 250);
+          osc.stop(ctx.currentTime + 0.2);
         } catch (e) {}
       }
 
-      function tpSpeak(msg) {
+      function tpSpeak(msg, forceSpeak) {
         const fb = document.getElementById('tpFeedbackLine');
-        if (fb) fb.textContent = msg;
-        if (!tpSpeakOn) return;
+        if (fb) {
+          fb.textContent = msg;
+          fb.style.color = '#6ee7b7';
+        }
+        if (!tpSpeakOn && !forceSpeak) return;
+        if (!('speechSynthesis' in window)) return;
         try {
-          if (typeof speakText === 'function') speakText(msg, true);
-        } catch (e) {}
+          tpIsSpeaking = true;
+          clearTimeout(tpSpeakSafetyTimer);
+          const resumeAfterSpeak = () => {
+            tpIsSpeaking = false;
+            clearTimeout(tpSpeakSafetyTimer);
+            const isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+            if (tpRunning && !isIos && !tpRec) {
+              setTimeout(() => { if (tpRunning) startTpRecognition(); }, 180);
+            }
+          };
+          // Pause active recognition on Android to avoid self-echo while reading back
+          const isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+          if (tpRunning && !isIos && tpRec) {
+            try { tpRec.onend = null; tpRec.stop(); } catch (e) {}
+            tpRec = null;
+          }
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(msg);
+          utter.lang = 'en-US';
+          utter.rate = 1.02;
+          utter.volume = 1.0;
+          utter.onend = resumeAfterSpeak;
+          utter.onerror = resumeAfterSpeak;
+          window.speechSynthesis.speak(utter);
+          tpSpeakSafetyTimer = setTimeout(resumeAfterSpeak, 3500);
+        } catch (e) {
+          tpIsSpeaking = false;
+        }
       }
 
       function addTpLog(text) {
@@ -6869,6 +7060,47 @@ header.sticky{padding-top:env(safe-area-inset-top)}
         return page;
       }
 
+            const SPOKEN_NUM_MAP = {
+        zero:'0', one:'1', won:'1', two:'2', to_num:'2', three:'3', four:'4', five:'5',
+        six:'6', seven:'7', eight:'8', nine:'9', ten:'10', eleven:'11', twelve:'12',
+        thirteen:'13', fourteen:'14', fifteen:'15', sixteen:'16', seventeen:'17',
+        eighteen:'18', nineteen:'19', twenty:'20'
+      };
+      function normalizeSpokenNumbers(str) {
+        return String(str || '').replace(/\b(box|bin|tote|crate|shelf)\s+(zero|one|won|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)\b/gi, (_, kw, word) => {
+          return kw + ' ' + (SPOKEN_NUM_MAP[word.toLowerCase()] || word);
+        }).replace(/\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)\b/gi, (w) => {
+          return SPOKEN_NUM_MAP[w.toLowerCase()] || w;
+        });
+      }
+      function titleCaseSimple(s) {
+        return String(s || '').trim().replace(/\b\w/g, c => c.toUpperCase());
+      }
+      function ensureNamedBox(boxPhrase) {
+        const cleanNorm = normalizeSpokenNumbers(boxPhrase).trim();
+        let foundId = findBoxBySpoken(cleanNorm);
+        if (foundId) return foundId;
+        // Auto-create numbered boxes cleanly (e.g., "Box 1", "Bin 2") so packing never stalls
+        const numBoxMatch = cleanNorm.match(/^(box|bin|tote|crate|shelf)\s+(\d+)$/i);
+        if (numBoxMatch) {
+          const niceName = titleCaseSimple(numBoxMatch[1]) + ' ' + numBoxMatch[2];
+          const newBox = {
+            id: uid('box'),
+            name: niceName,
+            code: 'B' + numBoxMatch[2],
+            location: 'Unsorted',
+            notes: 'Created by Tripod Mode voice command',
+            photos: [],
+            createdAt: new Date().toISOString()
+          };
+          data.boxes.push(newBox);
+          renderTpBoxSelect();
+          persistData();
+          return newBox.id;
+        }
+        return null;
+      }
+
       function findBoxBySpoken(rawName) {
         const needle = (rawName || '').trim().toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
         if (!needle) return null;
@@ -6935,85 +7167,369 @@ header.sticky{padding-top:env(safe-area-inset-top)}
         } catch (e) {}
       }
 
-      async function saveTpItem(itemName, targetBoxOverride) {
+            let tpSessionSavedCount = 0;
+      let tpLastAction = null; // { type: 'item'|'inbox'|'note', id, name, boxId, boxLabel, noteLine }
+
+      const TP_CONDITION_PHRASES = [
+        'brand new', 'like new', 'good condition', 'fair condition',
+        'not working', 'for parts', 'as is', 'needs repair', 'needs batteries',
+        'needs battery', 'missing lid', 'missing charger', 'missing parts',
+        'broken', 'damaged', 'scratched', 'cracked', 'tested', 'untested',
+        'used', 'new', 'fair', 'mint', 'vintage'
+      ];
+
+      function updateTpSessionBadge() {
+        const el = document.getElementById('tpSessionCountBadge');
+        if (el) el.textContent = `Session: ${tpSessionSavedCount} saved`;
+      }
+
+      function showTpBannerStyled(text, styleClass) {
+        const el = document.getElementById('tpConfirmBanner');
+        if (!el) return;
+        el.classList.remove('undo', 'info');
+        if (styleClass) el.classList.add(styleClass);
+        el.textContent = text;
+        el.classList.add('show');
+        clearTimeout(tpConfirmBannerTimer);
+        tpConfirmBannerTimer = setTimeout(() => el.classList.remove('show'), 2900);
+      }
+
+      function parseSpokenAttributes(rawStr) {
+        let work = String(rawStr || '').trim();
+        let status = null;
+        let value = null;
+        const notes = [];
+
+        // Extract explicit note/description/condition/comment tail first
+        const explicitNoteMatch = work.match(/(?:,|\s)\b(?:note|description|condition|comment|desc)\s*[:,-]?\s+(.+)$/i);
+        if (explicitNoteMatch) {
+          const tail = explicitNoteMatch[1].trim();
+          work = work.slice(0, explicitNoteMatch.index).trim();
+          if (tail) notes.push(tail);
+        }
+
+        // Normalize spoken number words for price extraction
+        const numWords = {
+          zero:0, one:1, two:2, three:3, four:4, five:5, six:6, seven:7, eight:8, nine:9,
+          ten:10, eleven:11, twelve:12, thirteen:13, fourteen:14, fifteen:15, sixteen:16,
+          seventeen:17, eighteen:18, nineteen:19, twenty:20, twentyfive:25, thirty:30,
+          forty:40, fifty:50, sixty:60, seventy:70, eighty:80, ninety:90, hundred:100
+        };
+        let norm = work.replace(/\btwenty[- ]five\b/gi, '25')
+          .replace(/\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)\b/gi, (w) => {
+            const v = numWords[w.toLowerCase()];
+            return v !== undefined ? String(v) : w;
+          });
+
+        // Price ($15, 20 dollars, 15 bucks)
+        const priceMatch = norm.match(/(?:\$\s*(\d+(?:\.\d{1,2})?)|\b(\d+(?:\.\d{1,2})?)\s*(?:dollars?|bucks?)\b)/i);
+        if (priceMatch) {
+          value = parseFloat(priceMatch[1] || priceMatch[2]);
+          norm = norm.replace(priceMatch[0], ' ');
+        }
+
+        // Declutter status (keep / sell / donate / dump / trash / toss)
+        const stMatch = norm.match(/\b(keep|sell|donate|dump|trash|toss)\b/i);
+        if (stMatch) {
+          const s = stMatch[1].toLowerCase();
+          status = (s === 'trash' || s === 'toss') ? 'dump' : s;
+          norm = norm.replace(stMatch[0], ' ');
+        }
+
+        // Extract known condition/issue phrases (longest first)
+        const sortedConds = TP_CONDITION_PHRASES.slice().sort((a, b) => b.length - a.length);
+        for (const phrase of sortedConds) {
+          const re = new RegExp(`\\b${phrase.replace(/\s+/g, '\\s+')}\\b`, 'i');
+          if (re.test(norm)) {
+            notes.push(phrase);
+            norm = norm.replace(re, ' ');
+          }
+        }
+
+        // Any remaining comma-separated chunks become description notes too
+        norm.split(',').forEach(part => {
+          const cleaned = part.replace(/^\s*(?:and|marked|tagged|condition|with)\s+/i, '').replace(/[^a-zA-Z0-9\s'&/-]+/g, ' ').replace(/\s+/g, ' ').trim();
+          if (cleaned && cleaned.length >= 2) {
+            if (!notes.some(n => n.toLowerCase() === cleaned.toLowerCase())) {
+              notes.push(cleaned);
+            }
+          }
+        });
+
+        // Deduplicate & preserve natural order
+        const seen = new Set();
+        const uniqueNotes = notes.filter(n => {
+          const k = n.toLowerCase().trim();
+          if (!k || seen.has(k)) return false;
+          seen.add(k);
+          return true;
+        });
+
+        return { status, value, note: uniqueNotes.join(', ') };
+      }
+
+      async function applyTagToLastItem(tagText) {
+        if (!tpLastAction || (tpLastAction.type !== 'item' && tpLastAction.type !== 'inbox')) {
+          tpSpeak('No recent item to tag yet. Snap an item first.');
+          showTpBannerStyled('NO RECENT ITEM TO TAG', 'info');
+          return;
+        }
+        const parsed = parseSpokenAttributes(tagText);
+        if (!parsed.status && parsed.value === null && !parsed.note) {
+          tpSpeak('Say something like mark last not working, as is, or sell twenty dollars.');
+          return;
+        }
+        if (tpLastAction.type === 'item') {
+          const item = data.items.find(it => it.id === tpLastAction.id);
+          if (!item) {
+            tpSpeak('Could not find the last item.');
+            return;
+          }
+          if (parsed.status) item.status = parsed.status;
+          if (parsed.value !== null) item.value = parsed.value;
+          if (parsed.note) {
+            const base = (item.notes && item.notes !== 'Captured in Tripod Mode') ? item.notes.trim() : '';
+            item.notes = base ? `${base}, ${parsed.note}` : parsed.note;
+          }
+          await persistData();
+          if (typeof renderStats === 'function') renderStats();
+          if (typeof renderBoxes === 'function') renderBoxes();
+          const parts = [];
+          if (parsed.note) parts.push(parsed.note);
+          if (parsed.status) parts.push(parsed.status);
+          if (parsed.value !== null) parts.push(`$${parsed.value}`);
+          const desc = parts.join(', ');
+          playTpChime();
+          addTpLog(`Tagged ${item.name} → ${desc}`);
+          showTpBannerStyled(`TAGGED: ${item.name} — ${desc}`, '');
+          tpSpeak(`Tagged ${item.name}: ${desc}.`);
+          return;
+        }
+        // Unsorted Inbox last item
+        const sn = data.unsortedInbox.find(x => x.id === tpLastAction.id);
+        if (sn && parsed.note) {
+          sn.note = sn.note && sn.note !== 'Tripod Quick Snap' ? `${sn.note}, ${parsed.note}` : parsed.note;
+          await persistData();
+          if (typeof renderInboxBanner === 'function') renderInboxBanner();
+          playTpChime();
+          addTpLog(`Tagged inbox snap → ${parsed.note}`);
+          showTpBannerStyled(`TAGGED: ${parsed.note}`, '');
+          tpSpeak(`Tagged last snap: ${parsed.note}.`);
+        }
+      }
+
+      async function undoLastTpAction() {
+        if (!tpLastAction) {
+          showTpBannerStyled('NOTHING TO UNDO', 'info');
+          tpSpeak('Nothing to undo in this session.');
+          return;
+        }
+        const act = tpLastAction;
+        tpLastAction = null;
+        if (act.type === 'item') {
+          const idx = data.items.findIndex(it => it.id === act.id);
+          if (idx !== -1) {
+            data.items.splice(idx, 1);
+            await persistData();
+            if (typeof renderStats === 'function') renderStats();
+            if (typeof renderBoxes === 'function') renderBoxes();
+          }
+          if (tpSessionSavedCount > 0) tpSessionSavedCount--;
+          updateTpSessionBadge();
+          addTpLog(`Undone → removed ${act.name}`);
+          showTpBannerStyled(`UNDONE: Removed ${act.name}`, 'undo');
+          tpSpeak(`Undone: removed ${act.name}.`);
+        } else if (act.type === 'inbox') {
+          const idx = data.unsortedInbox.findIndex(sn => sn.id === act.id);
+          if (idx !== -1) {
+            data.unsortedInbox.splice(idx, 1);
+            await persistData();
+            if (typeof renderInboxBanner === 'function') renderInboxBanner();
+          }
+          if (tpSessionSavedCount > 0) tpSessionSavedCount--;
+          updateTpSessionBadge();
+          addTpLog(`Undone → removed ${act.name}`);
+          showTpBannerStyled(`UNDONE: Removed ${act.name}`, 'undo');
+          tpSpeak(`Undone: removed ${act.name}.`);
+        } else if (act.type === 'note') {
+          ensureNotebookArray();
+          const page = data.notebookPages.find(p => p.id === act.pageId);
+          if (page && page.body && act.noteLine) {
+            const lines = page.body.split('\n');
+            const pos = lines.lastIndexOf(act.noteLine);
+            if (pos !== -1) {
+              lines.splice(pos, 1);
+              page.body = lines.join('\n').trim();
+              page.updatedAt = new Date().toISOString();
+              await persistData();
+              if (typeof renderSnapNotesCard === 'function') renderSnapNotesCard();
+              if (!document.getElementById('snapNotesModal').classList.contains('hidden')) renderSnapNotesModal();
+            }
+          }
+          addTpLog(`Undone note → ${act.name.slice(0, 32)}`);
+          showTpBannerStyled(`UNDONE NOTE: ${act.name.slice(0, 30)}`, 'undo');
+          tpSpeak(`Undone note: ${act.name}.`);
+        }
+      }
+
+      function readTpBox(boxPhrase) {
+        const cleanNorm = normalizeSpokenNumbers(boxPhrase).trim();
+        const foundId = findBoxBySpoken(cleanNorm);
+        if (!foundId) {
+          const nice = titleCaseSimple(cleanNorm);
+          showTpBannerStyled(`BOX NOT FOUND: ${nice}`, 'info');
+          tpSpeak(`I couldn't find ${nice}.`);
+          return;
+        }
+        if (foundId === '__inbox__') {
+          ensureInboxArray();
+          const cnt = data.unsortedInbox.length;
+          const names = data.unsortedInbox.slice(0, 5).map(x => x.note || 'Quick Snap').join(', ');
+          const msg = cnt === 0
+            ? 'Unsorted Inbox is empty.'
+            : `Unsorted Inbox has ${cnt} item${cnt === 1 ? '' : 's'}: ${names}.`;
+          addTpLog(`Read Unsorted Inbox (${cnt})`);
+          showTpBannerStyled(`INBOX: ${cnt} item${cnt === 1 ? '' : 's'}`, 'info');
+          tpSpeak(msg);
+          return;
+        }
+        const box = getBoxById(foundId);
+        const list = data.items.filter(it => it.boxId === foundId);
+        const cnt = list.length;
+        const sample = list.slice(0, 6).map(it => it.name).join(', ');
+        const extra = cnt > 6 ? `, plus ${cnt - 6} more` : '';
+        const msg = cnt === 0
+          ? `${box.name} is empty.`
+          : `${box.name} has ${cnt} item${cnt === 1 ? '' : 's'}: ${sample}${extra}.`;
+        addTpLog(`${box.name}: ${cnt} item${cnt === 1 ? '' : 's'}`);
+        showTpBannerStyled(`${box.name}: ${cnt} — ${sample || 'empty'}`, 'info');
+        tpSpeak(msg);
+      }
+
+            async function saveTpItem(itemName, targetBoxOverride, meta) {
         const cleanName = (itemName || '').trim();
+        const m = meta || {};
         const thumbDataUrl = captureTpFrameDataUrl();
         const targetId = targetBoxOverride || tpActiveBoxId || '__inbox__';
         const now = new Date().toISOString();
 
+        const extraParts = [];
+        if (m.note) extraParts.push(m.note);
+        if (m.status && m.status !== 'keep') extraParts.push(m.status);
+        if (m.value !== null && m.value !== undefined && !isNaN(m.value)) extraParts.push('$' + m.value);
+        const spokenExtra = extraParts.length ? `, marked ${extraParts.join(', ')}` : '';
+        const bannerExtra = extraParts.length ? ` [${extraParts.join(' · ')}]` : '';
+
         if (targetId === '__inbox__') {
           ensureInboxArray();
+          const newId = uid('sn');
+          const inboxNote = [cleanName || 'Tripod Quick Snap', m.note || ''].filter(Boolean).join(' — ');
           data.unsortedInbox.unshift({
-            id: uid('sn'),
+            id: newId,
             thumbDataUrl: thumbDataUrl || '',
             apiDataUrl: thumbDataUrl || '',
-            note: cleanName || 'Tripod Quick Snap',
+            note: inboxNote,
             createdAt: now
           });
+          tpLastAction = { type: 'inbox', id: newId, name: cleanName || 'Quick Snap' };
+          tpSessionSavedCount++;
+          updateTpSessionBadge();
           await persistData();
           renderInboxBanner();
           playTpChime();
-          const logMsg = cleanName ? `Saved ${cleanName} → Unsorted Inbox` : 'Snapped photo → Unsorted Inbox';
+          const logMsg = cleanName ? `Saved ${cleanName} → Unsorted Inbox${bannerExtra}` : 'Snapped photo → Unsorted Inbox';
           addTpLog(logMsg);
-          tpSpeak(cleanName ? `Saved ${cleanName} to Unsorted Inbox.` : 'Snapped to Unsorted Inbox.');
+          showTpBannerStyled(cleanName ? `SAVED: ${titleCaseSimple(cleanName)} → Unsorted Inbox${bannerExtra}` : 'SNAPPED → Unsorted Inbox', '');
+          tpSpeak(cleanName ? `Saved ${cleanName} to Unsorted Inbox${spokenExtra}.` : 'Snapped to Unsorted Inbox.');
           return;
         }
 
         const box = getBoxById(targetId);
         const boxLabel = box ? box.name : 'Unsorted Inbox';
         if (!box) {
-          return saveTpItem(cleanName, '__inbox__');
+          return saveTpItem(cleanName, '__inbox__', m);
         }
-        const finalName = cleanName || 'Quick Snap Item';
+        const finalName = titleCaseSimple(cleanName || 'Quick Snap Item');
         const newItem = {
           id: uid('it'),
           boxId: box.id,
           name: finalName,
           qty: 1,
           category: 'General',
-          status: 'keep',
+          status: m.status || 'keep',
           packed: true,
-          notes: 'Captured in Tripod Mode',
+          notes: m.note || 'Captured in Tripod Mode',
           thumb: thumbDataUrl || null,
           createdAt: now
         };
+        if (m.value !== null && m.value !== undefined && !isNaN(m.value)) {
+          newItem.value = m.value;
+        }
         data.items.unshift(newItem);
+        tpLastAction = { type: 'item', id: newItem.id, name: finalName, boxId: box.id, boxLabel };
+        tpSessionSavedCount++;
+        updateTpSessionBadge();
         if (!box.coverThumb && thumbDataUrl) box.coverThumb = thumbDataUrl;
         await persistData();
         renderStats();
         playTpChime();
-        addTpLog(`Saved ${finalName} → ${boxLabel}`);
-        tpSpeak(cleanName ? `Saved ${finalName} to ${boxLabel}.` : `Snapped to ${boxLabel}.`);
-        if (tpAiOn && thumbDataUrl) {
-          enrichItemWithAiBackground(newItem.id, thumbDataUrl);
-        }
+        addTpLog(`Saved ${finalName} → ${boxLabel}${bannerExtra}`);
+        showTpBannerStyled(`SAVED: ${finalName} → ${boxLabel}${bannerExtra}`, '');
+        tpSpeak(cleanName ? `Saved ${finalName} to ${boxLabel}${spokenExtra}.` : `Snapped to ${boxLabel}.`);
+        if (tpAiOn && thumbDataUrl) enrichItemWithAiBackground(newItem.id, thumbDataUrl);
       }
 
-      async function saveTpNote(noteText) {
+            async function saveTpNote(noteText) {
         const cleanText = (noteText || '').trim();
         if (!cleanText) return;
         const page = getOrCreateTodayNotePage();
         const t = new Date().toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
         const line = `• [${t}] ${cleanText}`;
-        page.body = page.body ? `${page.body.trimEnd()}
-${line}` : line;
+        page.body = page.body ? `${page.body.trimEnd()}\n${line}` : line;
         if (!Array.isArray(page.tags)) page.tags = [];
         if (!page.tags.includes('Voice')) page.tags.push('Voice');
         page.updatedAt = new Date().toISOString();
+        tpLastAction = { type: 'note', pageId: page.id, name: cleanText, noteLine: line };
         await persistData();
         renderSnapNotesCard();
         if (!document.getElementById('snapNotesModal').classList.contains('hidden')) renderSnapNotesModal();
         playTpChime();
         addTpLog(`Added note → ${cleanText.slice(0, 48)}`);
+        showTpBannerStyled(`NOTE SAVED: ${cleanText.slice(0, 40)}`, '');
         tpSpeak(`Added to Snap Notes: ${cleanText}.`);
       }
 
-      function parseTripodCommand(rawTranscript) {
+            function parseTripodCommand(rawTranscript) {
         const raw = (rawTranscript || '').trim();
         if (!raw) return;
-        const lower = raw.toLowerCase().replace(/[.!?]+$/, '').trim();
+        const normalizedRaw = normalizeSpokenNumbers(raw).trim();
+        const lower = normalizedRaw.toLowerCase().replace(/[.!?]+$/, '').trim();
         const txBox = document.getElementById('tpTranscriptBox');
+        const fb = document.getElementById('tpFeedbackLine');
         if (txBox) txBox.textContent = `You said: "${raw}"`;
+
+        // 0. Undo last item or note
+        if (/^(?:undo last|undo|delete last|remove last|cancel last|oops|scratch that)$/.test(lower)) {
+          hideMissingBoxPrompt();
+          undoLastTpAction();
+          return;
+        }
+
+        // 0b. Read back box contents ("what's in box 1", "read box 1", "list box 2", "check box 1")
+        const readMatch = lower.match(/^(?:what'?s in|whats in|read|list|check|show)\s+((?:box|bin|tote|crate|shelf)\s+\w+|unsorted inbox|inbox|[a-z0-9 ]+)$/);
+        if (readMatch && (lower.startsWith("what's in") || lower.startsWith('whats in') || lower.startsWith('read ') || lower.startsWith('list ') || lower.startsWith('check '))) {
+          hideMissingBoxPrompt();
+          readTpBox(readMatch[1].trim());
+          return;
+        }
+
+        // 0c. Follow-up tag on last saved item ("mark last as is, not working", "tag last used", "add note missing charger")
+        const followUpMatch = raw.match(/^(?:mark last|tag last|label last|update last|last item|add note|add description|condition)\s*[,:-]?\s+(.+?)[.!?]*$/i);
+        if (followUpMatch && followUpMatch[1].trim()) {
+          hideMissingBoxPrompt();
+          applyTagToLastItem(followUpMatch[1].trim());
+          return;
+        }
 
         // 1. Voice-to-Snap-Notes
         const notePrefixes = [
@@ -7036,12 +7552,12 @@ ${line}` : line;
           }
         }
 
-        // 2. Switch active box
+        // 2. Switch active box ("box one", "switch to box 2", "go to kitchen")
         const switchMatch = lower.match(/^(?:switch to|go to|active box|open box|select)\s+(.+)$/) ||
                             lower.match(/^((?:box|bin|tote|crate|shelf)\s+\w+)$/);
-        if (switchMatch && !lower.startsWith('add ') && !lower.startsWith('put ')) {
+        if (switchMatch && !/^(?:capture|record|pack|store|log|take|add|save|snap|put|drop)\s/.test(lower)) {
           const targetPhrase = switchMatch[1].trim();
-          const foundId = findBoxBySpoken(targetPhrase);
+          const foundId = ensureNamedBox(targetPhrase);
           if (foundId) {
             tpActiveBoxId = foundId;
             renderTpBoxSelect();
@@ -7049,52 +7565,70 @@ ${line}` : line;
             playTpChime();
             const lbl = getTpActiveBoxLabel();
             addTpLog(`Active box → ${lbl}`);
+            showTpBannerStyled(`ACTIVE BOX: ${lbl}`, 'info');
             tpSpeak(`Switched to ${lbl}.`);
           } else {
-            const niceName = targetPhrase.replace(/\w/g, c => c.toUpperCase());
+            const niceName = titleCaseSimple(targetPhrase);
             showMissingBoxPrompt(niceName);
             tpSpeak(`${niceName} doesn't exist yet. Tap Create ${niceName} to add it.`);
           }
           return;
         }
 
-        // 3. Snap & name item with destination ("add <item> to <box>", "put <item> in <box>")
-        const addToMatch = raw.match(/^(?:add|put)\s+(.+?)\s+(?:to|in|into)\s+(.+?)[.!?]*$/i);
-        if (addToMatch) {
-          const itemName = addToMatch[1].trim();
-          const boxPhrase = addToMatch[2].trim();
-          const foundId = findBoxBySpoken(boxPhrase);
+        // 3. Snap & name item with destination + optional comma/space tags (status, price, condition/description)
+        const verbToBoxMatch = normalizedRaw.match(/^(?:capture|record|pack|store|log|take|add|save|snap|put|drop)\s+(.+?)\s+(?:to|in|into)\s+((?:box|bin|tote|crate|shelf)\s+\w+|unsorted inbox|inbox)(?:[\s,]+(.+))?[.!?]*$/i);
+        const directToBoxMatch = !verbToBoxMatch && normalizedRaw.match(/^(.+?)\s+(?:to|in|into)\s+((?:box|bin|tote|crate|shelf)\s+\w+|unsorted inbox|inbox)(?:[\s,]+(.+))?[.!?]*$/i);
+        const destMatch = verbToBoxMatch || directToBoxMatch;
+        if (destMatch) {
+          const itemName = destMatch[1].replace(/^(?:a|an|the)\s+/i, '').trim();
+          const boxPhrase = destMatch[2].trim();
+          const trailingTags = (destMatch[3] || '').trim();
+          const meta = trailingTags ? parseSpokenAttributes(trailingTags) : {};
+          const foundId = ensureNamedBox(boxPhrase);
           if (foundId) {
             tpActiveBoxId = foundId;
             renderTpBoxSelect();
             hideMissingBoxPrompt();
-            saveTpItem(itemName, foundId);
+            saveTpItem(itemName, foundId, meta);
           } else {
-            const niceName = boxPhrase.replace(/\w/g, c => c.toUpperCase());
+            const niceName = titleCaseSimple(boxPhrase);
             showMissingBoxPrompt(niceName);
-            saveTpItem(itemName, tpActiveBoxId);
+            saveTpItem(itemName, tpActiveBoxId, meta);
           }
           return;
         }
 
         // 4. Bare snap commands
-        if (/^(?:snap|save|photo|take picture|take a picture|capture)$/.test(lower)) {
+        if (/^(?:snap|save|photo|take picture|take a picture|capture|record)$/.test(lower)) {
           hideMissingBoxPrompt();
-          saveTpItem('', tpActiveBoxId);
+          saveTpItem('', tpActiveBoxId, {});
           return;
         }
 
-        // 5. Snap & name item into active box
-        const namedMatch = raw.match(/^(?:save|snap|this is a|this is an|this is|add)\s+(.+?)[.!?]*$/i);
+        // 5. Snap & name item into active box (with optional comma-separated tags: "add radio, needs batteries, donate")
+        const namedMatch = normalizedRaw.match(/^(?:capture|record|pack|store|log|take|save|snap|put|drop|add|this is a|this is an|this is)\s+(.+?)[.!?]*$/i);
         if (namedMatch && namedMatch[1].trim()) {
-          hideMissingBoxPrompt();
-          saveTpItem(namedMatch[1].trim(), tpActiveBoxId);
-          return;
+          const fullRest = namedMatch[1].replace(/^(?:a|an|the)\s+/i, '').trim();
+          let itemName = fullRest;
+          let meta = {};
+          const commaIdx = fullRest.indexOf(',');
+          if (commaIdx !== -1) {
+            itemName = fullRest.slice(0, commaIdx).trim();
+            meta = parseSpokenAttributes(fullRest.slice(commaIdx + 1).trim());
+          }
+          if (itemName) {
+            hideMissingBoxPrompt();
+            saveTpItem(itemName, tpActiveBoxId, meta);
+            return;
+          }
         }
 
-        // Gentle hint if unrecognized
-        const fb = document.getElementById('tpFeedbackLine');
-        if (fb) fb.textContent = 'Try: "snap coffee mug", "box 1", or "add to notes ..."';
+        // Gentle yellow hint so the user ALWAYS knows the mic heard them
+        if (txBox) txBox.textContent = `Heard: "${raw}" — try "Capture <item> to Box 1, used, sell"`;
+        if (fb) {
+          fb.textContent = 'Not matched — say "Capture <item> to Box 1", "Undo last", or "What\'s in Box 1"';
+          fb.style.color = '#fcd34d';
+        }
       }
 
       async function requestTpWakeLock() {
@@ -7188,6 +7722,7 @@ ${line}` : line;
           if (resumeWrap) resumeWrap.classList.add('hidden');
         };
         rec.onresult = (ev) => {
+          if (tpIsSpeaking) return;
           let interim = '';
           let finalStr = '';
           for (let i = ev.resultIndex; i < ev.results.length; i++) {
@@ -7256,6 +7791,7 @@ ${line}` : line;
       }
 
       async function startTripodMode() {
+        unlockTpAudio();
         tpRunning = true;
         const btn = document.getElementById('tpStartStopBtn');
         const lbl = document.getElementById('tpStartStopLabel');
@@ -7497,6 +8033,411 @@ ${line}` : line;
           updateStorageReadout();
         }
       })();
+    })();
+  </script>
+
+  <!-- PackSnap v14.6 Offline Quick Guide Modal -->
+  <div id="psHelpModal" class="hidden fixed inset-0 z-[105] bg-slate-950/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full sm:max-w-xl max-h-[90vh] bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between gap-3 px-4 py-3.5 border-b border-slate-200 dark:border-slate-800 shrink-0">
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="text-base font-extrabold text-slate-900 dark:text-white">PackSnap Quick Guide</h2>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-50 dark:bg-indigo-500/20 text-brand-700 dark:text-indigo-200">v15.2 iPhone</span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">100% offline plain-English instructions &amp; cheat sheet</p>
+        </div>
+        <button id="closePsHelpModalBtn" type="button" class="h-9 px-3.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200">Close</button>
+      </div>
+      <div class="p-4 overflow-y-auto space-y-2.5">
+        <div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800/70 text-xs text-indigo-900 dark:text-indigo-100">
+          <strong>Your Build: v15.2 iPhone (Safari)</strong> — Tuned with <code>webkitSpeechRecognition</code>, a large <strong>Tap to Speak / Resume</strong> bar if Safari pauses listening, <code>audio/mp4</code> voice memos, inline camera safety (<code>playsinline muted</code>), and iOS notch/home-bar safe-area padding.
+        </div>
+
+        <details data-help-sec="home">
+          <summary>Home Screen Map</summary>
+          <div class="ps-help-body space-y-1.5">
+            <p>• Use the 4-tab bottom bar (<strong>Boxes</strong>, <strong>Capture</strong>, <strong>Notes</strong>, <strong>Tools</strong>). Check the top badge (<strong>v15.2 iPhone</strong>) and the save pill: <strong>Saving…</strong> / <strong>Saved on device</strong>.</p>
+            <p>• Use <strong>Quick Snap</strong> for instant camera capture, <strong>Tripod Mode</strong> for hands-free voice packing, <strong>Scan Items</strong> for multi-photo/video scanning, and <strong>New Box</strong> to create storage bins.</p>
+            <p>• Tap <strong>Backup</strong> in the top header anytime to download a JSON backup file.</p>
+          </div>
+        </details>
+
+        <details data-help-sec="inbox">
+          <summary>Quick Snap &amp; Unsorted Inbox</summary>
+          <div class="ps-help-body space-y-1.5">
+            <p>• Every <strong>Quick Snap</strong> photo saves to your device <strong>immediately</strong> and lands in the permanent <strong>Unsorted Inbox</strong> (always visible even at <code>0 items</code>).</p>
+            <p>• Tap <strong>Open Inbox</strong> (or <strong>Sort Now</strong> when items are waiting) to assign snaps to boxes or scan them with AI.</p>
+            <p>• <strong>1-Tap Shortcut tip:</strong> Add <code>?quicksnap=1</code> to the end of your PackSnap URL when saving a Home Screen shortcut to jump straight to <strong>Snap Photo Now</strong>.</p>
+          </div>
+        </details>
+
+        <details data-help-sec="notes">
+          <summary>Snap Notes (Ideas, Receipts &amp; Voice Memos)</summary>
+          <div class="ps-help-body space-y-1.5">
+            <p>• Kept <strong>completely separate</strong> from physical inventory counts, box totals, Est. Value sums, and CSV exports.</p>
+            <p>• Tap <strong>+ New Page</strong> or <strong>Open Notebook</strong> to flip pages (<strong>&larr; Older</strong> / <strong>Newer &rarr;</strong> / <strong>All Pages</strong>), filter by tag (Idea, Receipt, Handwriting, Note, Voice), or delete with confirmation.</p>
+            <p>• Mix typed notes (auto-saved as you type), <strong>Dictate</strong> (speak straight onto the page), <strong>Snap Photo</strong> / <strong>Add from Gallery</strong>, and offline <strong>Record Memo</strong> audio.</p>
+          </div>
+        </details>
+
+        <details data-help-sec="tripod">
+          <summary>Tripod Mode &amp; Voice Command Cheat Sheet</summary>
+          <div class="ps-help-body space-y-2">
+            <p>On <strong>iPhone Safari</strong>, if the browser pauses listening, tap the large <strong>Tap to Speak / Resume</strong> bar anytime. Allow Camera &amp; Mic under iPhone Settings → Safari if blocked.</p>
+            <div class="space-y-1 bg-white dark:bg-slate-950 p-2.5 rounded-lg border border-slate-200 dark:border-slate-800">
+              <p><strong>Snap &amp; name:</strong> <em>&ldquo;Capture phone to Box 1&rdquo;</em>, <em>&ldquo;Save toothpaste to Box one&rdquo;</em>, <em>&ldquo;Add blue screwdriver to Box 1&rdquo;</em>, <em>&ldquo;Save ceramic mug&rdquo;</em>, <em>&ldquo;Put extension cord in Garage&rdquo;</em>, <em>&ldquo;This is a tape measure&rdquo;</em></p>
+              <p><strong>Bare snap:</strong> <em>&ldquo;Snap&rdquo;</em>, <em>&ldquo;Save&rdquo;</em>, <em>&ldquo;Photo&rdquo;</em>, <em>&ldquo;Take picture&rdquo;</em></p>
+              <p><strong>Switch box:</strong> <em>&ldquo;Box 1&rdquo;</em>, <em>&ldquo;Switch to Box 2&rdquo;</em>, <em>&ldquo;Go to Kitchen&rdquo;</em>, <em>&ldquo;Active box Unsorted Inbox&rdquo;</em></p>
+              <p><strong>Condition / price / status:</strong> <em>&ldquo;Capture drill to Box 1, not working, as is&rdquo;</em>, <em>&ldquo;Save kettle to Box 2, sell, twenty dollars&rdquo;</em>, <em>&ldquo;Mark last as is&rdquo;</em></p>
+              <p><strong>Undo &amp; check box:</strong> <em>&ldquo;Undo last&rdquo;</em>, <em>&ldquo;What&rsquo;s in Box 1?&rdquo;</em></p>
+              <p><strong>Add to Snap Notes:</strong> <em>&ldquo;Add to my notes buy label tape&rdquo;</em>, <em>&ldquo;Note to self check batteries&rdquo;</em>, <em>&ldquo;Remember to measure shelf&rdquo;</em></p>
+            </div>
+            <p>• Use <strong>Flip Cam</strong> to switch cameras, <strong>Voice Confirm</strong> / <strong>Chime</strong> to toggle feedback, and keep <strong>AI Auto-Label</strong> OFF for instant zero-wait local saves (turn ON only if you saved a Gemini API key).</p>
+          </div>
+        </details>
+
+        <details data-help-sec="scan">
+          <summary>Scanning, Declutter Tools &amp; Labels</summary>
+          <div class="ps-help-body space-y-1.5">
+            <p>• Open any box to use <strong>Scan Here</strong>, <strong>Rescan</strong>, or <strong>Label</strong>. Capture multiple pics with <strong>+ Snap Another</strong>, tap <strong>Add All to Review List</strong>, then save.</p>
+            <p>• Mark items <strong>Keep</strong>, <strong>Sell</strong>, <strong>Donate</strong>, or <strong>Dump</strong>, track estimated values, and export <strong>All Items (CSV)</strong>, <strong>Sell List (CSV)</strong>, or <strong>Donate List (CSV)</strong>.</p>
+            <p>• Use <strong>Scan Label</strong> and <strong>Labels</strong> to print or scan QR/barcode stickers for physical totes.</p>
+          </div>
+        </details>
+
+        <details data-help-sec="backup">
+          <summary>Auto-Save, Backup &amp; Two-Phone Sync</summary>
+          <div class="ps-help-body space-y-1.5">
+            <p>• Photos save instantly and text edits auto-save on the fly. Watch the header pill: <strong>Saving…</strong> &rarr; <strong>Saved on device</strong>.</p>
+            <p>• <strong>Sync Android &harr; iPhone:</strong> Tap <strong>Backup</strong> (or <strong>Export JSON Backup</strong>) on Phone A, send the <code>.json</code> file to Phone B, then tap <strong>Import / Merge Backup (JSON)</strong> &rarr; <strong>Merge with Current Data (Recommended)</strong>. Both builds share the exact same format.</p>
+            <p>• Keep <strong>one consistent Cloudflare Pages URL</strong> per phone so saved data always stays in the same place.</p>
+          </div>
+        </details>
+
+        <details data-help-sec="troubleshoot">
+          <summary>Updating on GitHub / Cloudflare &amp; Troubleshooting</summary>
+          <div class="ps-help-body space-y-1.5">
+            <p>• <strong>Updating:</strong> Unzip your package and upload lowercase <code>index.html</code> (and optional <code>README.md</code>) at the root of your GitHub repo. Wait ~30 seconds for Cloudflare Pages, then refresh your phone.</p>
+            <p>• <strong>Old version showing?</strong> Hard-refresh your browser or close &amp; reopen the app (avoid clearing site data).</p>
+            <p>• <strong>Camera/mic blocked?</strong> Allow Camera &amp; Microphone in Safari (iPhone Settings &rarr; Safari) or Chrome (lock icon in address bar).</p>
+            <p>• <strong>Android video scans:</strong> If live <strong>Record Video</strong> acts up, use multiple photos (<strong>+ Snap Another</strong>) or the native camera picker.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+
+      // PackSnap v14.6 Built-in Offline Help Guide
+      function openPsHelpModal(sectionKey) {
+        const modal = document.getElementById('psHelpModal');
+        if (!modal) return;
+        const detailsList = modal.querySelectorAll('details[data-help-sec]');
+        detailsList.forEach(d => {
+          if (sectionKey) {
+            d.open = (d.getAttribute('data-help-sec') === sectionKey);
+          } else {
+            d.open = (d.getAttribute('data-help-sec') === 'home');
+          }
+        });
+        modal.classList.remove('hidden');
+        if (sectionKey) {
+          const target = modal.querySelector(`details[data-help-sec="${sectionKey}"]`);
+          if (target) setTimeout(() => { try { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 40);
+        }
+      }
+      function closePsHelpModal() {
+        const modal = document.getElementById('psHelpModal');
+        if (modal) modal.classList.add('hidden');
+      }
+      const headerHelpBtn = document.getElementById('headerHelpBtn');
+      if (headerHelpBtn) headerHelpBtn.addEventListener('click', () => openPsHelpModal('home'));
+      const closePsHelpBtn = document.getElementById('closePsHelpModalBtn');
+      if (closePsHelpBtn) closePsHelpBtn.addEventListener('click', closePsHelpModal);
+      const psHelpModalEl = document.getElementById('psHelpModal');
+      if (psHelpModalEl) psHelpModalEl.addEventListener('click', (e) => { if (e.target === psHelpModalEl) closePsHelpModal(); });
+      document.querySelectorAll('[data-open-help]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openPsHelpModal(btn.getAttribute('data-open-help') || 'home');
+        });
+      });
+
+    })();
+  </script>
+
+  <!-- PackSnap v15.0 Capture Tab Screen -->
+  <section id="v15CaptureTab" class="v15-tab-screen hidden" aria-label="Capture">
+    <div class="max-w-xl mx-auto space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h1 class="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">Capture</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Pick how you want to add items right now</p>
+        </div>
+        <button type="button" data-open-help="tripod" class="ps-help-btn" title="Capture &amp; Tripod Mode help" aria-label="Capture help">?</button>
+      </div>
+
+      <button id="v15CapQuickSnap" type="button" class="v15-capture-card">
+        <div class="w-14 h-14 rounded-2xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="text-base font-extrabold text-slate-900 dark:text-white">Quick Snap</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Instant photo straight into <strong>Unsorted Inbox</strong> — sort later anytime.</div>
+        </div>
+      </button>
+
+      <button id="v15CapScanBox" type="button" class="v15-capture-card">
+        <div class="w-14 h-14 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7V5a2 2 0 0 1 2-2h2M16 3h2a2 2 0 0 1 2 2v2M20 17v2a2 2 0 0 1-2 2h-2M8 21H6a2 2 0 0 1-2-2v-2"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 12h10"/>
+          </svg>
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="text-base font-extrabold text-slate-900 dark:text-white">Scan Box</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Single photo, multi-photo batch, or video AI scan directly into a box.</div>
+        </div>
+      </button>
+
+      <button id="v15CapTripod" type="button" class="v15-capture-card">
+        <div class="w-14 h-14 rounded-2xl bg-teal-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/>
+          </svg>
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="text-base font-extrabold text-slate-900 dark:text-white">Tripod Mode</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Hands-free live camera, voice commands &amp; Voice-to-Snap-Notes.</div>
+        </div>
+      </button>
+
+      <div class="p-3.5 rounded-2xl bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-200/70 dark:border-indigo-800/60 text-xs text-indigo-900 dark:text-indigo-100 leading-relaxed">
+        <strong>1-Tap Home Screen shortcut:</strong> Add <code>?quicksnap=1</code> to the end of your PackSnap URL when pinning a shortcut so it opens straight to <strong>Snap Photo Now</strong>.
+      </div>
+    </div>
+  </section>
+
+  <!-- PackSnap v15.0 Tools Tab Screen -->
+  <section id="v15ToolsTab" class="v15-tab-screen hidden" aria-label="Tools">
+    <div class="max-w-xl mx-auto space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h1 class="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">Tools</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Declutter lists, labels, backups, sync &amp; settings</p>
+        </div>
+        <button type="button" data-open-help="backup" class="ps-help-btn" title="Auto-save &amp; sync help" aria-label="Tools and backup help">?</button>
+      </div>
+
+      <div class="v15-tool-card space-y-2.5">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Declutter Lists</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" class="v15-tool-btn" data-v15-declutter="keep"><span>Keep</span><span id="v15CntKeep" class="text-xs text-emerald-600 dark:text-emerald-400 tabular-nums">0</span></button>
+          <button type="button" class="v15-tool-btn" data-v15-declutter="sell"><span>Sell</span><span id="v15CntSell" class="text-xs text-amber-600 dark:text-amber-400 tabular-nums">0</span></button>
+          <button type="button" class="v15-tool-btn" data-v15-declutter="donate"><span>Donate</span><span id="v15CntDonate" class="text-xs text-indigo-600 dark:text-indigo-400 tabular-nums">0</span></button>
+          <button type="button" class="v15-tool-btn" data-v15-declutter="dump"><span>Dump</span><span id="v15CntDump" class="text-xs text-rose-600 dark:text-rose-400 tabular-nums">0</span></button>
+        </div>
+        <button type="button" class="v15-tool-btn w-full" data-v15-declutter="untouched"><span>Untouched 6+ mo</span><span id="v15CntUntouched" class="text-xs text-slate-500 dark:text-slate-400 tabular-nums">0</span></button>
+      </div>
+
+      <div class="v15-tool-card space-y-2.5">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">QR &amp; Barcode Labels</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="v15ScanLabelBtn" type="button" class="v15-tool-btn justify-center"><span>Scan Label</span></button>
+          <button id="v15PrintLabelsBtn" type="button" class="v15-tool-btn justify-center"><span>Labels</span></button>
+        </div>
+      </div>
+
+      <div class="v15-tool-card space-y-2.5">
+        <div class="flex items-center justify-between">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Backup, Sync &amp; CSV Exports</div>
+          <button type="button" data-open-help="backup" class="ps-help-btn" title="How to sync Android and iPhone" aria-label="Sync help">?</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button id="v15ExportJsonBtn" type="button" class="v15-tool-btn justify-center"><span>Backup (JSON)</span></button>
+          <button id="v15ImportJsonBtn" type="button" class="v15-tool-btn justify-center"><span>Import / Merge Backup (JSON)</span></button>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <button id="v15CsvAllBtn" type="button" class="v15-tool-btn justify-center text-xs">All CSV</button>
+          <button id="v15CsvSellBtn" type="button" class="v15-tool-btn justify-center text-xs">Sell CSV</button>
+          <button id="v15CsvDonateBtn" type="button" class="v15-tool-btn justify-center text-xs">Donate CSV</button>
+        </div>
+      </div>
+
+      <div class="v15-tool-card space-y-2.5">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Settings &amp; Help</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="v15OpenSettingsBtn" type="button" class="v15-tool-btn justify-center"><span>AI / Cloud Settings</span></button>
+          <button id="v15ThemeBtn" type="button" class="v15-tool-btn justify-center"><span>Light / Dark</span></button>
+        </div>
+        <button id="v15QuickGuideBtn" type="button" class="v15-tool-btn w-full justify-center"><span>Open PackSnap Quick Guide</span></button>
+      </div>
+
+      <div class="v15-tool-card space-y-1.5">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">On-Device Storage</div>
+        <div id="v15StorageSummary" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Checking local storage…</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PackSnap v15.0 Fixed 4-Tab Bottom Navigation Bar -->
+  <nav id="v15BottomNav" aria-label="PackSnap main tabs">
+    <div class="v15-tab-bar">
+      <button type="button" data-v15-tab="boxes" class="v15-tab-btn active" aria-label="Boxes">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path stroke-linecap="round" stroke-linejoin="round" d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+        <span>Boxes</span>
+      </button>
+      <button type="button" data-v15-tab="capture" class="v15-tab-btn" aria-label="Capture">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        <span>Capture</span>
+      </button>
+      <button type="button" data-v15-tab="notes" class="v15-tab-btn" aria-label="Notes">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path stroke-linecap="round" stroke-linejoin="round" d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Notes</span>
+      </button>
+      <button type="button" data-v15-tab="tools" class="v15-tab-btn" aria-label="Tools">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>Tools</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    (function() {
+
+      // PackSnap v15.0 4-Tab Bottom Navigation Controller
+      let v15CurrentTab = 'boxes';
+
+      function v15SetActiveTabUI(tab) {
+        v15CurrentTab = tab;
+        document.querySelectorAll('#v15BottomNav [data-v15-tab]').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-v15-tab') === tab);
+        });
+      }
+
+      function v15RefreshToolsStats() {
+        try {
+          const raw = localStorage.getItem('packsnap_inventory_v1') || '';
+          const parsed = raw ? JSON.parse(raw) : null;
+          const items = (parsed && Array.isArray(parsed.items)) ? parsed.items : [];
+          const boxes = (parsed && Array.isArray(parsed.boxes)) ? parsed.boxes : [];
+          const inbox = (parsed && Array.isArray(parsed.unsortedInbox)) ? parsed.unsortedInbox : [];
+          const notes = (parsed && Array.isArray(parsed.notebookPages)) ? parsed.notebookPages : [];
+          const nowMs = Date.now();
+          const sixMo = 180 * 24 * 60 * 60 * 1000;
+          const cnt = { keep: 0, sell: 0, donate: 0, dump: 0, untouched: 0 };
+          items.forEach(it => {
+            const st = String(it.status || '').toLowerCase();
+            if (st in cnt) cnt[st]++;
+            const dt = Date.parse(it.lastAccessed || it.updatedAt || it.createdAt || '');
+            if (!isNaN(dt) && (nowMs - dt) >= sixMo) cnt.untouched++;
+          });
+          const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v); };
+          set('v15CntKeep', cnt.keep);
+          set('v15CntSell', cnt.sell);
+          set('v15CntDonate', cnt.donate);
+          set('v15CntDump', cnt.dump);
+          set('v15CntUntouched', cnt.untouched);
+          const sumEl = document.getElementById('v15StorageSummary');
+          if (sumEl) {
+            const approxKb = Math.round((raw.length || 0) / 1024);
+            sumEl.textContent = `${boxes.length} boxes · ${items.length} items · ${inbox.length} in Unsorted Inbox · ${notes.length} Snap Notes pages (local cache ~${approxKb} KB).`;
+          }
+          if (navigator.storage && navigator.storage.estimate) {
+            navigator.storage.estimate().then(est => {
+              const sEl = document.getElementById('v15StorageSummary');
+              if (!sEl || !est.usage) return;
+              const mb = (est.usage / (1024 * 1024)).toFixed(2);
+              const q = est.quota ? ` of ${(est.quota / (1024 * 1024)).toFixed(0)} MB` : '';
+              sEl.textContent = `${boxes.length} boxes · ${items.length} items · ${inbox.length} in Unsorted Inbox · ${notes.length} Snap Notes pages · IndexedDB using ${mb} MB${q}.`;
+            }).catch(() => {});
+          }
+        } catch (e) {}
+      }
+
+      function v15SwitchTab(tab) {
+        const cap = document.getElementById('v15CaptureTab');
+        const tools = document.getElementById('v15ToolsTab');
+        const snModal = document.getElementById('snapNotesModal');
+        if (cap) cap.classList.add('hidden');
+        if (tools) tools.classList.add('hidden');
+        if (tab !== 'notes' && snModal) {
+          snModal.classList.remove('v15-docked-notes');
+          if (!snModal.classList.contains('hidden')) {
+            const closeBtn = document.getElementById('closeSnapNotesModalBtn');
+            if (closeBtn) closeBtn.click();
+            else snModal.classList.add('hidden');
+          }
+        }
+        if (tab === 'boxes') {
+          const boxNav = document.querySelector('[data-nav="boxes"]');
+          if (boxNav) boxNav.click();
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        } else if (tab === 'capture') {
+          if (cap) cap.classList.remove('hidden');
+        } else if (tab === 'notes') {
+          const openBtn = document.getElementById('homeOpenSnapNotesBtn');
+          if (openBtn) openBtn.click();
+          if (snModal) snModal.classList.add('v15-docked-notes');
+        } else if (tab === 'tools') {
+          v15RefreshToolsStats();
+          if (tools) tools.classList.remove('hidden');
+        }
+        v15SetActiveTabUI(tab);
+      }
+
+      document.querySelectorAll('#v15BottomNav [data-v15-tab]').forEach(btn => {
+        btn.addEventListener('click', () => v15SwitchTab(btn.getAttribute('data-v15-tab')));
+      });
+
+      const bindClick = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener('click', fn); };
+      const triggerId = (id) => { const el = document.getElementById(id); if (el) el.click(); };
+
+      bindClick('v15CapQuickSnap', () => triggerId('homeQuickSnapBtn'));
+      bindClick('v15CapScanBox', () => { v15SwitchTab('boxes'); triggerId('homeScanBtn'); });
+      bindClick('v15CapTripod', () => triggerId('homeTripodModeBtn'));
+
+      bindClick('v15ScanLabelBtn', () => triggerId('homeScanLabelBtn'));
+      bindClick('v15PrintLabelsBtn', () => triggerId('homePrintLabelsBtn'));
+      bindClick('v15ExportJsonBtn', () => triggerId('exportJsonBtn'));
+      bindClick('v15ImportJsonBtn', () => triggerId('importJsonBtn'));
+      bindClick('v15CsvAllBtn', () => triggerId('exportAllCsvBtn'));
+      bindClick('v15CsvSellBtn', () => triggerId('exportSellCsvBtn'));
+      bindClick('v15CsvDonateBtn', () => triggerId('exportDonateCsvBtn'));
+      bindClick('v15OpenSettingsBtn', () => triggerId('openSettingsBtn'));
+      bindClick('v15ThemeBtn', () => triggerId('themeToggleBtn'));
+      bindClick('v15QuickGuideBtn', () => triggerId('headerHelpBtn'));
+
+      document.querySelectorAll('[data-v15-declutter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const st = btn.getAttribute('data-v15-declutter');
+          const tools = document.getElementById('v15ToolsTab');
+          if (tools) tools.classList.add('hidden');
+          const sNav = document.querySelector('[data-nav="search"]');
+          if (sNav) sNav.click();
+          setTimeout(() => {
+            const stBtn = document.querySelector(`.sstatus-btn[data-sstatus="${st}"]`);
+            if (stBtn) stBtn.click();
+          }, 40);
+          v15SetActiveTabUI('boxes');
+        });
+      });
+
+      bindClick('closeSnapNotesModalBtn', () => {
+        const snModal = document.getElementById('snapNotesModal');
+        if (snModal) snModal.classList.remove('v15-docked-notes');
+        if (v15CurrentTab === 'notes') v15SetActiveTabUI('boxes');
+      });
+
+      bindClick('brandHomeBtn', () => v15SwitchTab('boxes'));
+
     })();
   </script>
 </body>
