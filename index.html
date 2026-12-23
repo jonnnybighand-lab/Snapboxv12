@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- PackSnap v15.3 iPhone -->
+  <!-- PackSnap v15.4 iPhone -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v15.3 iPhone)</title>
+  <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v15.4 iPhone)</title>
   <meta name="theme-color" content="#4f46e5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -706,6 +706,13 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 #tpFrameLockBadge.show{opacity:1;transform:scale(1);background:rgba(5,150,105,0.92);border-color:#6ee7b7;color:#ffffff}
 #tpFrameLockDot{width:7px;height:7px;border-radius:9999px;background:#6ee7b7}
 
+
+/* PackSnap v15.4 Side-by-Side User Note Pill + AI Description */
+.ps-ai-desc{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:#475569;background:#eef2ff;border:1px solid #c7d2fe;border-radius:9999px;padding:1px 7px;line-height:1.3}
+.dark .ps-ai-desc{color:#c7d2fe;background:rgba(79,70,229,0.16);border-color:rgba(129,140,248,0.35)}
+.inbox-save-direct-btn{height:34px;padding:0 10px;border-radius:10px;background:#059669;color:#ffffff;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.inbox-save-direct-btn:hover{background:#047857}
+
 </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
@@ -731,7 +738,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
           </svg>
         </div>
         <div class="leading-tight">
-          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v15.3 iPhone</span></div>
+          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v15.4 iPhone</span></div>
           <div class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Storage Inventory &amp; Declutter</div>
         </div>
       </button>
@@ -3470,7 +3477,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
             if (payload && payload.pendingItems && payload.pendingItems.length > 0) {
               localStorage.setItem('packsnap_scan_draft_v1', JSON.stringify({
                 pendingItems: payload.pendingItems.map(p => ({
-                  id: p.id, name: p.name, qty: p.qty, category: p.category, notes: p.notes || '', source: p.source || 'manual', exampleIcon: p.exampleIcon || null
+                  id: p.id, name: p.name, qty: p.qty, category: p.category, notes: [ui.carriedInboxNotes || '', p.notes || ''].filter(Boolean).filter((v, i, arr) => arr.indexOf(v) === i).join(' · '),
+                aiDescription: p.aiDescription || '', source: p.source || 'manual', exampleIcon: p.exampleIcon || null
                 })),
                 updatedAt: payload.updatedAt
               }));
@@ -3844,7 +3852,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         });
         const matches = data.items.filter(item => {
           const box = getBoxById(item.boxId);
-          const hay = [item.name, item.category, item.notes, box ? box.name : '', box ? box.room : '', box ? (box.code || '') : '', box ? (box.spot || '') : '', box ? (box.type || '') : ''].join(' ').toLowerCase();
+          const hay = [item.name, item.category, item.notes, item.aiDescription || '', box ? box.name : '', box ? box.room : '', box ? (box.code || '') : '', box ? (box.spot || '') : '', box ? (box.type || '') : ''].join(' ').toLowerCase();
           return hay.includes(q);
         });
         container.classList.remove('hidden');
@@ -3976,11 +3984,12 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
                 ${item.qty > 1 ? `<span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 tabular-nums">×${item.qty}</span>` : ''}
                 ${item.category && item.category !== 'General' ? `<span class="text-[11px] font-medium px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${esc(item.category)}</span>` : ''}
               </div>
-              ${(item.value !== undefined && item.value !== null && item.value !== '' && !isNaN(parseFloat(item.value)) && parseFloat(item.value) > 0) || item.lastUsed || item.notes
+              ${(item.value !== undefined && item.value !== null && item.value !== '' && !isNaN(parseFloat(item.value)) && parseFloat(item.value) > 0) || item.lastUsed || item.notes || item.aiDescription
                 ? `<div class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5 flex flex-wrap items-center gap-x-2">
                     ${parseFloat(item.value) > 0 ? `<span class="font-semibold text-indigo-700 dark:text-indigo-200 tabular-nums">$${Number(item.value).toLocaleString(undefined, { maximumFractionDigits: 2 })}</span>` : ''}
                     ${item.lastUsed ? `<span class="tabular-nums">${isUntouched6Mo(item) ? '⏳ ' : ''}Used ${esc(item.lastUsed)}</span>` : ''}
                     ${item.notes && item.notes !== 'Captured in Tripod Mode' ? `<span class="ps-note-pill${/\b(not working|broken|as is|for parts|needs repair|needs batter|missing|damaged|cracked|scratched|untested)\b/i.test(item.notes) ? ' warn' : ''}">${esc(item.notes)}</span>` : ''}
+                    ${item.aiDescription ? `<span class="ps-ai-desc">AI: ${esc(item.aiDescription)}</span>` : ''}
                   </div>`
                 : ''}
               ${showBoxBadge && box ? `<div class="mt-1"><button type="button" class="jump-box-btn inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-md bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300 hover:underline" data-jump-box="${esc(box.id)}">${esc(box.type || 'Box')}: ${esc(box.name)}${formatBoxLocation(box) ? ' · ' + esc(formatBoxLocation(box)) : ''}</button></div>` : ''}
@@ -4311,7 +4320,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
           if (ui.searchCat !== 'all' && item.category !== ui.searchCat) return false;
           if (q) {
             const box = getBoxById(item.boxId);
-            const hay = [item.name, item.category, item.notes, box ? box.name : '', box ? box.room : '', box ? (box.code || '') : '', box ? (box.spot || '') : '', box ? (box.type || '') : ''].join(' ').toLowerCase();
+            const hay = [item.name, item.category, item.notes, item.aiDescription || '', box ? box.name : '', box ? box.room : '', box ? (box.code || '') : '', box ? (box.spot || '') : '', box ? (box.type || '') : ''].join(' ').toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -5870,7 +5879,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
             if (ui.searchCat !== 'all' && item.category !== ui.searchCat) return false;
             if (q) {
               const box = getBoxById(item.boxId);
-              const hay = [item.name, item.category, item.notes, box ? box.name : '', box ? box.room : '', box ? (box.code || '') : '', box ? (box.spot || '') : '', box ? (box.type || '') : ''].join(' ').toLowerCase();
+              const hay = [item.name, item.category, item.notes, item.aiDescription || '', box ? box.name : '', box ? box.room : '', box ? (box.code || '') : '', box ? (box.spot || '') : '', box ? (box.type || '') : ''].join(' ').toLowerCase();
               if (!hay.includes(q)) return false;
             }
             return true;
@@ -6213,7 +6222,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
               <div class="p-3 space-y-2 flex-1 flex flex-col">
                 <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">${esc(formatInboxTime(sn.createdAt))}</div>
                 <input type="text" class="inbox-note-input w-full h-9 px-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs" placeholder="Quick note (optional)..." value="${esc(sn.note || '')}" data-snid="${esc(sn.id)}" />
-                <button type="button" class="inbox-scan-one-btn mt-auto w-full h-9 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold" data-snid="${esc(sn.id)}">Scan &amp; Assign</button>
+                <button type="button" class="inbox-save-direct-btn" data-snid="${esc(sn.id)}" title="Save straight to box without AI scan">Save to Box</button><button type="button" class="inbox-scan-one-btn mt-auto w-full h-9 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold" data-snid="${esc(sn.id)}">Scan &amp; Assign</button>
               </div>
             </div>
           `;
@@ -6259,10 +6268,60 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
             showToast('Snap deleted.');
           });
         });
+        grid.querySelectorAll('.inbox-save-direct-btn').forEach(btn => {
+          btn.addEventListener('click', () => saveInboxSnapDirectly(btn.dataset.snid));
+        });
         grid.querySelectorAll('.inbox-scan-one-btn').forEach(btn => {
           btn.addEventListener('click', () => sendInboxSnapsToScan([btn.dataset.snid]));
         });
         updateInboxSelectedBtn();
+      }
+
+            function saveInboxSnapDirectly(snId) {
+        ensureInboxArray();
+        const sn = data.unsortedInbox.find(x => x.id === snId);
+        if (!sn) return;
+        // Prefer currently active Tripod box if valid, else first existing box, else auto-create Box 1
+        let targetBox = (tpActiveBoxId && tpActiveBoxId !== '__inbox__') ? getBoxById(tpActiveBoxId) : null;
+        if (!targetBox && data.boxes.length > 0) targetBox = data.boxes[0];
+        if (!targetBox) {
+          targetBox = {
+            id: uid('box'),
+            name: 'Box 1',
+            code: 'B1',
+            location: 'Unsorted',
+            notes: 'Created from Unsorted Inbox save',
+            photos: [],
+            createdAt: new Date().toISOString()
+          };
+          data.boxes.push(targetBox);
+        }
+        const rawNote = String(sn.note || '').trim();
+        const itemName = rawNote && !rawNote.toLowerCase().includes('tripod quick snap') && !rawNote.toLowerCase().includes('quick snap #')
+          ? rawNote.split('—')[0].split(',')[0].trim()
+          : 'Quick Snap Item';
+        const extraNote = rawNote.includes('—') ? rawNote.split('—').slice(1).join('—').trim() : (rawNote !== itemName ? rawNote : '');
+        const newItem = {
+          id: uid('it'),
+          boxId: targetBox.id,
+          name: itemName || 'Quick Snap Item',
+          qty: 1,
+          category: 'General',
+          status: 'keep',
+          packed: true,
+          notes: extraNote || '',
+          thumb: sn.thumbDataUrl || null,
+          createdAt: new Date().toISOString()
+        };
+        data.items.unshift(newItem);
+        if (!targetBox.coverThumb && sn.thumbDataUrl) targetBox.coverThumb = sn.thumbDataUrl;
+        data.unsortedInbox = data.unsortedInbox.filter(x => x.id !== snId);
+        selectedInboxIds.delete(snId);
+        persistData();
+        renderInboxBanner();
+        renderInboxModal();
+        renderStats();
+        showToast(`Saved "${newItem.name}" directly to ${targetBox.name}!`, 'success');
       }
 
       function sendInboxSnapsToScan(ids) {
@@ -6270,6 +6329,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         if (chosen.length === 0) return;
         ui.media = null;
         ui.activePhotoIdx = 0;
+        const carried = chosen.map(s => String(s.note || '').trim()).filter(n => n && n.toLowerCase() !== 'tripod quick snap').join(' · ');
+        ui.carriedInboxNotes = carried;
         chosen.forEach((sn, idx) => {
           appendPhotoToBatch(sn.thumbDataUrl, sn.apiDataUrl || sn.thumbDataUrl, sn.note ? sn.note : `Quick Snap #${idx + 1}`, formatInboxTime(sn.createdAt));
         });
@@ -7222,6 +7283,26 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         }
       }
 
+            function applyAiResultPreservingUserNote(target, parsed) {
+        if (!target || !parsed) return;
+        // 1. Category (safe to update from AI)
+        if (parsed.category && CATEGORIES.includes(parsed.category)) {
+          target.category = parsed.category;
+        }
+        // 2. Name: update only if user left it generic / empty
+        const curName = String(target.name || '').trim().toLowerCase();
+        const isGenericName = !curName || curName === 'quick snap item' || curName === 'tripod quick snap' || curName === 'unnamed item';
+        if (parsed.name && isGenericName) {
+          target.name = String(parsed.name).trim();
+        }
+        // 3. AI Description stored SEPARATELY so user's spoken condition note is NEVER overwritten
+        const aiText = String(parsed.description || parsed.notes || '').trim();
+        if (aiText) {
+          target.aiDescription = aiText;
+        }
+        // 4. NEVER overwrite target.notes (condition/broken/as is), target.status, or target.value!
+      }
+
       async function enrichItemWithAiBackground(itemId, imgDataUrl) {
         if (!tpAiOn || !settings.apiKey || !settings.apiKey.trim() || !imgDataUrl) return;
         try {
@@ -7235,7 +7316,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
             body: JSON.stringify({
               contents: [{
                 parts: [
-                  { text: 'Return ONLY a JSON object with keys "category" (one of General, Kitchen, Clothing, Electronics, Books & Media, Tools, Decor, Fragile, Documents) and "notes" (brief 5-10 word description of the object in the photo).' },
+                  { text: 'Return ONLY a JSON object with keys "name" (short 2-4 word object name), "category" (one of General, Kitchen, Clothing, Electronics, Books & Media, Tools, Decor, Fragile, Documents), and "description" (brief 5-10 word description of what the object is — do NOT guess working condition).' },
                   { inline_data: { mime_type: 'image/jpeg', data: base64 } }
                 ]
               }]
@@ -7250,14 +7331,14 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
           const parsed = JSON.parse(m[0]);
           const target = data.items.find(i => i.id === itemId);
           if (!target) return;
-          if (parsed.category && CATEGORIES.includes(parsed.category)) target.category = parsed.category;
-          if (parsed.notes && !target.notes) target.notes = String(parsed.notes).trim();
+          applyAiResultPreservingUserNote(target, parsed);
           await persistData();
           renderStats();
+          if (typeof renderBoxes === 'function') renderBoxes();
         } catch (e) {}
       }
 
-            let tpSessionSavedCount = 0;
+      let tpSessionSavedCount = 0;
       let tpLastAction = null; // { type: 'item'|'inbox'|'note', id, name, boxId, boxLabel, noteLine }
 
       const TP_CONDITION_PHRASES = [
@@ -8141,7 +8222,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         <div>
           <div class="flex items-center gap-2">
             <h2 class="text-base font-extrabold text-slate-900 dark:text-white">PackSnap Quick Guide</h2>
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-50 dark:bg-indigo-500/20 text-brand-700 dark:text-indigo-200">v15.3 iPhone</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-50 dark:bg-indigo-500/20 text-brand-700 dark:text-indigo-200">v15.4 iPhone</span>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400">100% offline plain-English instructions &amp; cheat sheet</p>
         </div>
@@ -8149,13 +8230,13 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
       </div>
       <div class="p-4 overflow-y-auto space-y-2.5">
         <div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800/70 text-xs text-indigo-900 dark:text-indigo-100">
-          <strong>Your Build: v15.3 iPhone (Safari)</strong> — Tuned with <code>webkitSpeechRecognition</code>, a large <strong>Tap to Speak / Resume</strong> bar if Safari pauses listening, <code>audio/mp4</code> voice memos, inline camera safety (<code>playsinline muted</code>), and iOS notch/home-bar safe-area padding.
+          <strong>Your Build: v15.4 iPhone (Safari)</strong> — Tuned with <code>webkitSpeechRecognition</code>, a large <strong>Tap to Speak / Resume</strong> bar if Safari pauses listening, <code>audio/mp4</code> voice memos, inline camera safety (<code>playsinline muted</code>), and iOS notch/home-bar safe-area padding.
         </div>
 
         <details data-help-sec="home">
           <summary>Home Screen Map</summary>
           <div class="ps-help-body space-y-1.5">
-            <p>• Use the 4-tab bottom bar (<strong>Boxes</strong>, <strong>Capture</strong>, <strong>Notes</strong>, <strong>Tools</strong>). Check the top badge (<strong>v15.3 iPhone</strong>) and the save pill: <strong>Saving…</strong> / <strong>Saved on device</strong>.</p>
+            <p>• Use the 4-tab bottom bar (<strong>Boxes</strong>, <strong>Capture</strong>, <strong>Notes</strong>, <strong>Tools</strong>). Check the top badge (<strong>v15.4 iPhone</strong>) and the save pill: <strong>Saving…</strong> / <strong>Saved on device</strong>.</p>
             <p>• Use <strong>Quick Snap</strong> for instant camera capture, <strong>Tripod Mode</strong> for hands-free voice packing, <strong>Scan Items</strong> for multi-photo/video scanning, and <strong>New Box</strong> to create storage bins.</p>
             <p>• Tap <strong>Backup</strong> in the top header anytime to download a JSON backup file.</p>
           </div>
@@ -8165,7 +8246,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
           <summary>Quick Snap &amp; Unsorted Inbox</summary>
           <div class="ps-help-body space-y-1.5">
             <p>• Every <strong>Quick Snap</strong> photo saves to your device <strong>immediately</strong> and lands in the permanent <strong>Unsorted Inbox</strong> (always visible even at <code>0 items</code>).</p>
-            <p>• Tap <strong>Open Inbox</strong> (or <strong>Sort Now</strong> when items are waiting) to assign snaps to boxes or scan them with AI.</p>
+            <p>• Tap <strong>Open Inbox</strong> (or <strong>Sort Now</strong>) to either <strong>Save to Box</strong> directly (no scan needed) or <strong>Scan &amp; Assign</strong> with AI. Your spoken condition notes are <strong>always preserved</strong> alongside AI identification.</p>
             <p>• <strong>1-Tap Shortcut tip:</strong> Add <code>?quicksnap=1</code> to the end of your PackSnap URL when saving a Home Screen shortcut to jump straight to <strong>Snap Photo Now</strong>.</p>
           </div>
         </details>
