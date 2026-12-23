@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- PackSnap v14 -->
+  <!-- PackSnap v14.1 -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v14)</title>
@@ -518,6 +518,17 @@ svg{flex-shrink:0}
 .leading-snug{line-height:1.375}
 .space-y-2\.5 > :not([hidden]) ~ :not([hidden]){margin-top:0.625rem}
 @media (min-width:768px){.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* PackSnap v14.1 Backup & Restore CSS fixes (Safari dark & light mode) */
+.dark .dark\:bg-indigo-500\/20{background-color:rgba(99,102,241,0.2)}
+.dark .dark\:hover\:bg-indigo-500\/30:hover{background-color:rgba(99,102,241,0.3)}
+.dark .dark\:bg-indigo-600{background-color:#4f46e5}
+.dark .dark\:hover\:bg-indigo-500:hover{background-color:#6366f1}
+.dark .dark\:text-white{color:#ffffff}
+.gap-2\.5{gap:0.625rem}
+.p-2\.5{padding:0.625rem}
+.pt-3{padding-top:0.75rem}
+.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}
 </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
@@ -541,7 +552,7 @@ svg{flex-shrink:0}
           </svg>
         </div>
         <div class="leading-tight">
-          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v14</span></div>
+          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v14.1</span></div>
           <div class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Storage Inventory &amp; Declutter</div>
         </div>
       </button>
@@ -1428,7 +1439,7 @@ svg{flex-shrink:0}
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" /></svg>
               Export JSON Backup
             </button>
-            <button id="importJsonBtn" type="button" class="h-11 px-4 rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-500/20 dark:hover:bg-indigo-500/30 text-indigo-700 dark:text-indigo-200 border border-indigo-200 dark:border-indigo-500/30 text-xs font-semibold flex items-center justify-center gap-2">
+            <button id="importJsonBtn" type="button" class="h-11 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white dark:text-white text-xs font-semibold flex items-center justify-center gap-2 shadow-sm">
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" /></svg>
               Import / Merge Backup (JSON)
             </button>
