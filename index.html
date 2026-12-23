@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- PackSnap v14.1 -->
+  <!-- PackSnap v14.2 -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v14)</title>
@@ -552,7 +552,7 @@ svg{flex-shrink:0}
           </svg>
         </div>
         <div class="leading-tight">
-          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v14.1</span></div>
+          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v14.2</span></div>
           <div class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Storage Inventory &amp; Declutter</div>
         </div>
       </button>
@@ -4418,14 +4418,17 @@ svg{flex-shrink:0}
           if (b && b.code) boxByCode.set(String(b.code).trim().toLowerCase(), b);
         });
 
-        // Map incoming box.id -> target local box.id
+        // Map incoming box.id -> target local box.id (and keep source box ref for photo preservation)
         const incomingBoxIdMap = new Map();
+        const incomingBoxById = new Map();
         parsed.boxes.forEach(inBox => {
           if (!inBox || typeof inBox !== 'object') return;
           const inId = inBox.id ? String(inBox.id) : '';
+          if (inId) incomingBoxById.set(inId, inBox);
           const inCodeNorm = inBox.code ? String(inBox.code).trim().toLowerCase() : '';
           const match = (inId && boxById.get(inId)) || (inCodeNorm && boxByCode.get(inCodeNorm)) || null;
           if (match) {
+            if (!match.coverThumb && inBox.coverThumb) match.coverThumb = inBox.coverThumb;
             if (inId) incomingBoxIdMap.set(inId, match.id);
           } else {
             const newBox = Object.assign({}, inBox);
@@ -4467,6 +4470,14 @@ svg{flex-shrink:0}
           }
 
           const newItem = Object.assign({}, inItem, { boxId: targetBoxId });
+          // Preserve original full box photo when v12.7 deduplicated it against the source box's coverThumb
+          if (!newItem.fullPhoto && inBoxId) {
+            const srcBox = incomingBoxById.get(inBoxId);
+            const tgtBox = boxById.get(String(targetBoxId));
+            if (srcBox && srcBox.coverThumb && (!tgtBox || tgtBox.coverThumb !== srcBox.coverThumb)) {
+              newItem.fullPhoto = srcBox.coverThumb;
+            }
+          }
           if (!newItem.id || existingItemIds.has(String(newItem.id))) {
             newItem.id = uid('it');
           }
