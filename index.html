@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- PackSnap v14.3 -->
+  <!-- PackSnap v14.4 -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v14.3)</title>
+  <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v14.4)</title>
   <meta name="theme-color" content="#4f46e5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -519,6 +519,19 @@ svg{flex-shrink:0}
 .space-y-2\.5 > :not([hidden]) ~ :not([hidden]){margin-top:0.625rem}
 @media (min-width:768px){.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
+/* PackSnap v14.4 Pinned Snap Notes Notebook / Ledger */
+.sn-notebook-area{width:100%;min-height:190px;padding:0.9rem 1rem;border-radius:0.9rem;border:1px solid #cbd5e1;background:#fffdf7;color:#0f172a;font-size:15px;line-height:1.7;resize:vertical;font-family:inherit}
+.dark .sn-notebook-area{background:#0f172a;border-color:#334155;color:#f1f5f9}
+.sn-notebook-area:focus{outline:none;border-color:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,0.18)}
+.sn-tag-pill{height:28px;padding:0 11px;border-radius:9999px;font-size:11px;font-weight:700;border:1px solid #cbd5e1;background:#ffffff;color:#475569;transition:all 0.14s ease;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.dark .sn-tag-pill{background:#1e293b;border-color:#475569;color:#cbd5e1}
+.sn-tag-pill[data-active="true"]{background:#4f46e5;border-color:#4f46e5;color:#ffffff}
+.dark .sn-tag-pill[data-active="true"]{background:#6366f1;border-color:#6366f1;color:#ffffff}
+.sn-rec-btn{height:38px;padding:0 14px;border-radius:12px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:6px;background:#e11d48;color:#ffffff;transition:all 0.15s ease}
+.sn-rec-btn:hover{background:#be123c}
+.sn-rec-btn[data-recording="true"]{background:#0f172a;color:#fda4af;border:1px solid #f43f5e}
+.sn-rec-dot{width:8px;height:8px;border-radius:9999px;background:#ffffff}
+.sn-rec-btn[data-recording="true"] .sn-rec-dot{background:#f43f5e;animation:psSavePulse 0.9s ease-in-out infinite}
 /* PackSnap v14.3 Live Auto-Save indicator */
 @keyframes psSavePulse{0%,100%{opacity:1}50%{opacity:.4}}
 .ps-save-pulse{animation:psSavePulse 1s ease-in-out infinite}
@@ -559,6 +572,8 @@ svg{flex-shrink:0}
   <input id="inputItemPhoto" class="sr-file-input" type="file" accept="image/*" capture="environment" />
   <input id="inputImportJson" class="sr-file-input" type="file" accept="application/json,.json" />
   <input id="inputQuickSnap" class="sr-file-input" type="file" accept="image/*" capture="environment" />
+  <input id="inputSnapNoteCamera" class="sr-file-input" type="file" accept="image/*" capture="environment" />
+  <input id="inputSnapNoteGallery" class="sr-file-input" type="file" accept="image/*" multiple />
 
   <!-- Top App Header -->
   <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
@@ -571,7 +586,7 @@ svg{flex-shrink:0}
           </svg>
         </div>
         <div class="leading-tight">
-          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v14.3</span></div>
+          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v14.4</span></div>
           <div class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Storage Inventory &amp; Declutter</div>
         </div>
       </button>
@@ -659,17 +674,41 @@ svg{flex-shrink:0}
         </div>
       </div>
 
-      <!-- v14 Unsorted Inbox Banner -->
-      <div id="unsortedInboxBanner" class="hidden mb-4 p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3 min-w-0">
-          <div id="inboxBannerThumbs" class="flex items-center gap-1 shrink-0"></div>
-          <div class="min-w-0">
-            <div class="text-sm font-bold text-amber-900 dark:text-amber-200">Unsorted Inbox (<span id="inboxBannerCount">0</span>)</div>
-            <div class="text-[11px] text-amber-800/80 dark:text-amber-300/80">Quick Snaps saved offline — sort &amp; AI-name them anytime.</div>
+      <!-- v14.4 Permanent Pinned Sections: Unsorted Inbox & Snap Notes -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+        <!-- Permanent Pinned Unsorted Inbox (always visible even at 0 items) -->
+        <div id="unsortedInboxBanner" class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 flex flex-col justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div id="inboxBannerThumbs" class="flex items-center gap-1 shrink-0"></div>
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-amber-900 dark:text-amber-200">Unsorted Inbox (<span id="inboxBannerCount">0</span> <span id="inboxBannerUnit">items</span>)</div>
+              <div id="inboxBannerSubtitle" class="text-[11px] text-amber-800/80 dark:text-amber-300/80">No unsorted snaps right now — use Quick Snap anytime to save items fast.</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button id="inboxBannerQuickSnapBtn" type="button" class="h-9 px-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition-colors">Quick Snap</button>
+            <button id="openInboxBannerBtn" type="button" class="h-9 px-3.5 rounded-xl bg-white dark:bg-slate-900 border border-amber-300/80 dark:border-amber-700 text-amber-900 dark:text-amber-200 hover:bg-amber-100/70 text-xs font-bold transition-colors">Open Inbox</button>
           </div>
         </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <button id="openInboxBannerBtn" type="button" class="h-9 px-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition-colors">Sort Now</button>
+
+        <!-- Permanent Pinned Snap Notes (separate from physical inventory) -->
+        <div id="snapNotesHomeCard" class="p-3.5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/60 flex flex-col justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path stroke-linecap="round" stroke-linejoin="round" d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" /><path stroke-linecap="round" d="M9 7h7M9 11h5" /></svg>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-sm font-bold text-indigo-900 dark:text-indigo-200">Snap Notes</span>
+                <span id="snapNotesHomeCount" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/90 dark:bg-slate-900/80 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-700/60">0 pages</span>
+              </div>
+              <div id="snapNotesHomeSubtitle" class="text-[11px] text-indigo-800/80 dark:text-indigo-300/80 truncate">Ideas, Receipts &amp; Voice Memos</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button id="homeNewSnapNoteBtn" type="button" class="h-9 px-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-colors">+ New Page</button>
+            <button id="homeOpenSnapNotesBtn" type="button" class="h-9 px-3.5 rounded-xl bg-white dark:bg-slate-900 border border-indigo-300/80 dark:border-indigo-700 text-indigo-900 dark:text-indigo-200 hover:bg-indigo-100/70 text-xs font-bold transition-colors">Open Notebook</button>
+          </div>
         </div>
       </div>
 
@@ -1575,6 +1614,114 @@ svg{flex-shrink:0}
   </div>
 
   <!-- MODAL: Image Lightbox -->
+  <!-- MODAL: Snap Notes (Chronological Notebook / Ledger) -->
+  <div id="snapNotesModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4" style="z-index:72">
+    <div class="modal-pop bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <!-- Header -->
+      <div class="flex items-center justify-between gap-2 px-4 sm:px-5 py-3.5 border-b border-slate-200 dark:border-slate-800">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h2 class="font-bold text-base">Snap Notes</h2>
+            <span id="snModalCountBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200">0 pages</span>
+            <span id="snSaveHint" class="ps-modal-save-hint" data-state="saved">Saved on device</span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Ideas, Receipts &amp; Voice Memos — kept separate from inventory counts.</p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="snToggleListBtn" type="button" class="h-9 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold">All Pages</button>
+          <button id="snNewPageBtn" type="button" class="h-9 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">+ New</button>
+          <button id="closeSnapNotesModalBtn" type="button" class="tap-target flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Close Snap Notes">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M18 6 6 18M6 6l12 12" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search + Quick Tag Filters -->
+      <div class="px-4 sm:px-5 py-2.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/30 space-y-2">
+        <div class="flex gap-2">
+          <input id="snSearchInput" type="search" placeholder="Search notebook pages, titles, or text..." class="flex-1 h-9 px-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+        </div>
+        <div id="snFilterTagsRow" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <button type="button" class="sn-tag-pill sn-filter-pill" data-filter-tag="all" data-active="true">All</button>
+          <button type="button" class="sn-tag-pill sn-filter-pill" data-filter-tag="Idea">Idea</button>
+          <button type="button" class="sn-tag-pill sn-filter-pill" data-filter-tag="Receipt">Receipt</button>
+          <button type="button" class="sn-tag-pill sn-filter-pill" data-filter-tag="Handwriting">Handwriting</button>
+          <button type="button" class="sn-tag-pill sn-filter-pill" data-filter-tag="Note">Note</button>
+          <button type="button" class="sn-tag-pill sn-filter-pill" data-filter-tag="Voice">Voice</button>
+        </div>
+      </div>
+
+      <!-- Body (switches between List View and Book Page View) -->
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5">
+        <!-- List View -->
+        <div id="snListView" class="hidden space-y-2.5"></div>
+
+        <!-- Book Page View -->
+        <div id="snPageView" class="space-y-4">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-200 dark:border-slate-800">
+            <div class="flex items-center gap-1.5">
+              <button id="snPrevPageBtn" type="button" class="h-8 px-2.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-40 text-xs font-semibold">&larr; Older</button>
+              <span id="snPageIndicator" class="text-xs font-semibold text-slate-600 dark:text-slate-300 px-1 tabular-nums">Page 1 of 1</span>
+              <button id="snNextPageBtn" type="button" class="h-8 px-2.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-40 text-xs font-semibold">Newer &rarr;</button>
+            </div>
+            <button id="snDeletePageBtn" type="button" class="h-8 px-2.5 rounded-lg text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40">Delete Page</button>
+          </div>
+
+          <div class="space-y-2">
+            <div id="snPageDateStamp" class="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 tabular-nums"></div>
+            <input id="snPageTitleInput" type="text" placeholder="Page title (e.g., Home Depot Receipt, Garage Idea)..." class="w-full h-11 px-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+            <div id="snPageTagsRow" class="flex items-center gap-1.5 flex-wrap pt-0.5">
+              <span class="text-[11px] font-medium text-slate-400 mr-1">Tags:</span>
+              <button type="button" class="sn-tag-pill sn-page-tag-pill" data-page-tag="Idea">Idea</button>
+              <button type="button" class="sn-tag-pill sn-page-tag-pill" data-page-tag="Receipt">Receipt</button>
+              <button type="button" class="sn-tag-pill sn-page-tag-pill" data-page-tag="Handwriting">Handwriting</button>
+              <button type="button" class="sn-tag-pill sn-page-tag-pill" data-page-tag="Note">Note</button>
+              <button type="button" class="sn-tag-pill sn-page-tag-pill" data-page-tag="Voice">Voice</button>
+            </div>
+          </div>
+
+          <div>
+            <textarea id="snPageBodyInput" class="sn-notebook-area" placeholder="Write ideas, receipt totals, checklists, or notes from today... (auto-saves as you type)"></textarea>
+          </div>
+
+          <!-- Attached Photos -->
+          <div class="space-y-2 pt-1 border-t border-slate-200 dark:border-slate-800">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="text-xs font-bold text-slate-700 dark:text-slate-200">Photos (<span id="snPhotoCount">0</span>)</div>
+              <div class="flex items-center gap-1.5">
+                <button id="snSnapPhotoBtn" type="button" class="h-8 px-3 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">Snap Photo</button>
+                <button id="snUploadPhotoBtn" type="button" class="h-8 px-3 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold">Add from Gallery</button>
+              </div>
+            </div>
+            <div id="snPhotosGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+          </div>
+
+          <!-- Voice Recordings / Audio Memos -->
+          <div class="space-y-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="text-xs font-bold text-slate-700 dark:text-slate-200">Voice Memos (<span id="snAudioCount">0</span>)</div>
+              <div class="flex items-center gap-2">
+                <span id="snRecTimer" class="hidden text-xs font-bold text-rose-600 dark:text-rose-400 tabular-nums">0:00</span>
+                <button id="snRecordBtn" type="button" class="sn-rec-btn" data-recording="false">
+                  <span class="sn-rec-dot"></span>
+                  <span id="snRecordBtnLabel">Record Memo</span>
+                </button>
+              </div>
+            </div>
+            <div id="snAudioError" class="hidden text-xs text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 rounded-xl px-3 py-2"></div>
+            <div id="snAudioList" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- Empty State -->
+        <div id="snEmptyState" class="hidden text-center py-12 space-y-3">
+          <div class="text-sm text-slate-500 dark:text-slate-400">No notebook pages match right now.</div>
+          <button id="snEmptyNewPageBtn" type="button" class="h-10 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">+ Create First Page</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="lightboxModal" class="hidden fixed inset-0 z-[60] bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
     <button id="closeLightboxBtn" type="button" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center" aria-label="Close preview">
       <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M18 6 6 18M6 6l12 12" /></svg>
@@ -1740,6 +1887,11 @@ svg{flex-shrink:0}
           qsHint.setAttribute('data-state', state === 'saving' ? 'saving' : 'saved');
           qsHint.textContent = state === 'saving' ? 'Saving on device…' : (state === 'error' ? 'Storage warning — check space' : (lastSavedTimeStr ? `Saved on device · ${lastSavedTimeStr}` : 'Auto-save ready'));
         }
+        const snHint = document.getElementById('snSaveHint');
+        if (snHint) {
+          snHint.setAttribute('data-state', state === 'saving' ? 'saving' : 'saved');
+          snHint.textContent = state === 'saving' ? 'Saving…' : (state === 'error' ? 'Save error' : (lastSavedTimeStr ? `Saved · ${lastSavedTimeStr}` : 'Saved on device'));
+        }
       }
 
       async function requestPersistentStorage() {
@@ -1888,6 +2040,12 @@ svg{flex-shrink:0}
       function ensureInboxArray() {
         if (!data || typeof data !== 'object') return;
         if (!Array.isArray(data.unsortedInbox)) data.unsortedInbox = [];
+        if (!Array.isArray(data.notebookPages)) data.notebookPages = [];
+      }
+
+      function ensureNotebookArray() {
+        if (!data || typeof data !== 'object') return;
+        if (!Array.isArray(data.notebookPages)) data.notebookPages = [];
       }
 
       function ensureBoxCodes() {
@@ -3171,6 +3329,11 @@ svg{flex-shrink:0}
           clearTimeout(scanDraftTimer);
           scanDraftTimer = null;
           persistScanDraft(true);
+        }
+        if (typeof snBodyTimer !== 'undefined' && snBodyTimer) {
+          clearTimeout(snBodyTimer);
+          snBodyTimer = null;
+          if (typeof applyActiveSnapNoteInputs === 'function' && applyActiveSnapNoteInputs()) dirty = true;
         }
         if (dirty) {
           return persistData();
@@ -4707,7 +4870,8 @@ svg{flex-shrink:0}
           exportedAt: new Date().toISOString(),
           boxes: data.boxes,
           items: data.items,
-          unsortedInbox: Array.isArray(data.unsortedInbox) ? data.unsortedInbox : []
+          unsortedInbox: Array.isArray(data.unsortedInbox) ? data.unsortedInbox : [],
+          notebookPages: Array.isArray(data.notebookPages) ? data.notebookPages : []
         };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
@@ -4822,16 +4986,53 @@ svg{flex-shrink:0}
             }
           });
         }
+        let addedNotes = 0;
+        let updatedNotes = 0;
+        ensureNotebookArray();
+        if (Array.isArray(parsed.notebookPages)) {
+          const noteMap = new Map();
+          data.notebookPages.forEach(p => { if (p && p.id) noteMap.set(String(p.id), p); });
+          parsed.notebookPages.forEach(inPage => {
+            if (!inPage || typeof inPage !== 'object') return;
+            const pId = inPage.id ? String(inPage.id) : uid('np');
+            const existing = noteMap.get(pId);
+            if (!existing) {
+              const copy = Object.assign({}, inPage, {
+                id: pId,
+                tags: Array.isArray(inPage.tags) ? inPage.tags : [],
+                photos: Array.isArray(inPage.photos) ? inPage.photos : [],
+                audioMemos: Array.isArray(inPage.audioMemos) ? inPage.audioMemos : []
+              });
+              data.notebookPages.push(copy);
+              noteMap.set(pId, copy);
+              addedNotes++;
+            } else {
+              const inTs = Date.parse(inPage.updatedAt || inPage.createdAt || '') || 0;
+              const exTs = Date.parse(existing.updatedAt || existing.createdAt || '') || 0;
+              if (inTs > exTs) {
+                Object.assign(existing, inPage, {
+                  id: pId,
+                  tags: Array.isArray(inPage.tags) ? inPage.tags : [],
+                  photos: Array.isArray(inPage.photos) ? inPage.photos : [],
+                  audioMemos: Array.isArray(inPage.audioMemos) ? inPage.audioMemos : []
+                });
+                updatedNotes++;
+              }
+            }
+          });
+        }
         ensureBoxCodes();
         persistData();
         renderInboxBanner();
+        renderSnapNotesCard();
         closeImportChoiceModal();
         closeSettingsModal();
         setView('boxes');
         const binLabel = addedBins === 1 ? 'bin' : 'bins';
         const itemLabel = addedItems === 1 ? 'item' : 'items';
         const dupLabel = skippedDuplicates === 1 ? 'duplicate' : 'duplicates';
-        showToast(`Merged: added ${addedBins} new ${binLabel} and ${addedItems} new ${itemLabel} (skipped ${skippedDuplicates} ${dupLabel}).`, 'success');
+        const noteExtra = (addedNotes > 0 || updatedNotes > 0) ? `, ${addedNotes} new/${updatedNotes} updated Snap Note${(addedNotes + updatedNotes) === 1 ? '' : 's'}` : '';
+        showToast(`Merged: added ${addedBins} new ${binLabel} and ${addedItems} new ${itemLabel}${noteExtra} (skipped ${skippedDuplicates} ${dupLabel}).`, 'success');
       }
 
       function handleImportJson(event) {
@@ -4846,7 +5047,7 @@ svg{flex-shrink:0}
               throw new Error('Invalid backup structure.');
             }
             if (data.boxes.length === 0 && data.items.length === 0) {
-              data = { boxes: parsed.boxes, items: parsed.items, unsortedInbox: Array.isArray(parsed.unsortedInbox) ? parsed.unsortedInbox : [] };
+              data = { boxes: parsed.boxes, items: parsed.items, unsortedInbox: Array.isArray(parsed.unsortedInbox) ? parsed.unsortedInbox : [], notebookPages: Array.isArray(parsed.notebookPages) ? parsed.notebookPages : [] };
               ensureBoxCodes();
               persistData();
               closeSettingsModal();
@@ -5667,7 +5868,7 @@ svg{flex-shrink:0}
           `This will overwrite your current inventory with ${parsed.boxes.length} bin${parsed.boxes.length === 1 ? '' : 's'} and ${parsed.items.length} item${parsed.items.length === 1 ? '' : 's'} from the backup file. Your API key and settings stay safe.`,
           'Replace Data',
           () => {
-            data = { boxes: parsed.boxes, items: parsed.items, unsortedInbox: Array.isArray(parsed.unsortedInbox) ? parsed.unsortedInbox : [] };
+            data = { boxes: parsed.boxes, items: parsed.items, unsortedInbox: Array.isArray(parsed.unsortedInbox) ? parsed.unsortedInbox : [], notebookPages: Array.isArray(parsed.notebookPages) ? parsed.notebookPages : [] };
             ensureBoxCodes();
             persistData();
             closeSettingsModal();
@@ -5709,19 +5910,30 @@ svg{flex-shrink:0}
 
       function renderInboxBanner() {
         ensureInboxArray();
-        const banner = document.getElementById('unsortedInboxBanner');
         const countEl = document.getElementById('inboxBannerCount');
+        const unitEl = document.getElementById('inboxBannerUnit');
+        const subEl = document.getElementById('inboxBannerSubtitle');
         const thumbsEl = document.getElementById('inboxBannerThumbs');
+        const openBtn = document.getElementById('openInboxBannerBtn');
         const qsCountEl = document.getElementById('qsInboxCount');
         const cnt = data.unsortedInbox.length;
         if (countEl) countEl.textContent = String(cnt);
+        if (unitEl) unitEl.textContent = cnt === 1 ? 'item' : 'items';
         if (qsCountEl) qsCountEl.textContent = String(cnt);
-        if (!banner) return;
-        banner.classList.toggle('hidden', cnt === 0);
+        if (subEl) {
+          subEl.textContent = cnt === 0
+            ? 'Empty right now — tap Quick Snap to capture items fast and sort them later.'
+            : 'Quick Snaps saved on device — sort & AI-name them anytime.';
+        }
+        if (openBtn) openBtn.textContent = cnt === 0 ? 'Open Inbox' : 'Sort Now';
         if (thumbsEl) {
-          thumbsEl.innerHTML = data.unsortedInbox.slice(0, 3).map(sn =>
-            `<img src="${esc(sn.thumbDataUrl)}" alt="" style="width:36px;height:36px;object-fit:cover;border-radius:8px;border:1.5px solid #f59e0b" />`
-          ).join('');
+          if (cnt === 0) {
+            thumbsEl.innerHTML = `<div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-sm"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M22 12h-6l-2 3h-4l-2-3H2"/><path stroke-linecap="round" stroke-linejoin="round" d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11Z"/></svg></div>`;
+          } else {
+            thumbsEl.innerHTML = data.unsortedInbox.slice(0, 3).map(sn =>
+              `<img src="${esc(sn.thumbDataUrl)}" alt="" style="width:36px;height:36px;object-fit:cover;border-radius:8px;border:1.5px solid #f59e0b" />`
+            ).join('');
+          }
         }
       }
 
@@ -5894,6 +6106,519 @@ svg{flex-shrink:0}
         } catch (e) {}
       }
 
+      // v14.4 Snap Notes (Chronological Notebook / Ledger — separate from inventory counts)
+      let snActivePageId = null;
+      let snMode = 'page'; // 'page' | 'list'
+      let snFilterTag = 'all';
+      let snSearchQuery = '';
+      let snBodyTimer = null;
+      let snRecorder = null;
+      let snRecStream = null;
+      let snRecChunks = [];
+      let snRecTimerHandle = null;
+      let snRecStartMs = 0;
+
+      function getSortedNotebookPages() {
+        ensureNotebookArray();
+        return data.notebookPages.slice().sort((a, b) => {
+          const ta = Date.parse(a.createdAt || '') || 0;
+          const tb = Date.parse(b.createdAt || '') || 0;
+          return ta - tb; // oldest = Page 1, newest = last page
+        });
+      }
+
+      function getFilteredNotebookPages() {
+        const sorted = getSortedNotebookPages();
+        const q = (snSearchQuery || '').trim().toLowerCase();
+        return sorted.filter(p => {
+          if (snFilterTag !== 'all' && !(Array.isArray(p.tags) && p.tags.includes(snFilterTag))) return false;
+          if (!q) return true;
+          const hay = [p.title || '', p.body || '', (p.tags || []).join(' ')].join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      function formatNoteDate(iso) {
+        try {
+          const d = new Date(iso);
+          return d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }) +
+            ' · ' + d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+        } catch (e) { return ''; }
+      }
+
+      function formatDurationSec(sec) {
+        const s = Math.max(0, Math.round(sec || 0));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return `${m}:${r < 10 ? '0' : ''}${r}`;
+      }
+
+      function renderSnapNotesCard() {
+        ensureNotebookArray();
+        const countEl = document.getElementById('snapNotesHomeCount');
+        const subEl = document.getElementById('snapNotesHomeSubtitle');
+        const cnt = data.notebookPages.length;
+        if (countEl) countEl.textContent = `${cnt} ${cnt === 1 ? 'page' : 'pages'}`;
+        if (subEl) {
+          if (cnt === 0) {
+            subEl.textContent = 'Ideas, Receipts & Voice Memos';
+          } else {
+            const sorted = getSortedNotebookPages();
+            const latest = sorted[sorted.length - 1];
+            const preview = (latest.title || latest.body || '').trim().replace(/\s+/g, ' ');
+            subEl.textContent = preview ? `Latest: ${preview.slice(0, 48)}` : 'Ideas, Receipts & Voice Memos';
+          }
+        }
+      }
+
+      function createNewNotebookPage(switchToPageView) {
+        ensureNotebookArray();
+        const now = new Date().toISOString();
+        const newPage = {
+          id: uid('np'),
+          title: '',
+          body: '',
+          tags: [],
+          photos: [],
+          audioMemos: [],
+          createdAt: now,
+          updatedAt: now
+        };
+        data.notebookPages.push(newPage);
+        snActivePageId = newPage.id;
+        snFilterTag = 'all';
+        snSearchQuery = '';
+        const sInp = document.getElementById('snSearchInput');
+        if (sInp) sInp.value = '';
+        document.querySelectorAll('.sn-filter-pill').forEach(b => b.setAttribute('data-active', b.dataset.filterTag === 'all' ? 'true' : 'false'));
+        if (switchToPageView !== false) snMode = 'page';
+        persistData();
+        renderSnapNotesCard();
+        renderSnapNotesModal();
+        setTimeout(() => {
+          const t = document.getElementById('snPageTitleInput');
+          if (t && snMode === 'page') t.focus();
+        }, 60);
+      }
+
+      function applyActiveSnapNoteInputs() {
+        if (!snActivePageId) return false;
+        const page = data.notebookPages.find(p => p.id === snActivePageId);
+        if (!page) return false;
+        const titleEl = document.getElementById('snPageTitleInput');
+        const bodyEl = document.getElementById('snPageBodyInput');
+        let changed = false;
+        if (titleEl && page.title !== titleEl.value) { page.title = titleEl.value; changed = true; }
+        if (bodyEl && page.body !== bodyEl.value) { page.body = bodyEl.value; changed = true; }
+        if (changed) page.updatedAt = new Date().toISOString();
+        return changed;
+      }
+
+      function scheduleSnapNoteSave() {
+        setSaveStatus('saving');
+        clearTimeout(snBodyTimer);
+        snBodyTimer = setTimeout(() => {
+          snBodyTimer = null;
+          if (applyActiveSnapNoteInputs()) {
+            persistData();
+            renderSnapNotesCard();
+          } else {
+            setSaveStatus('saved');
+          }
+        }, 350);
+      }
+
+      function renderSnapNotesModal() {
+        ensureNotebookArray();
+        const allSorted = getSortedNotebookPages();
+        const filtered = getFilteredNotebookPages();
+        const badge = document.getElementById('snModalCountBadge');
+        if (badge) badge.textContent = `${allSorted.length} ${allSorted.length === 1 ? 'page' : 'pages'}`;
+        const toggleBtn = document.getElementById('snToggleListBtn');
+        if (toggleBtn) toggleBtn.textContent = snMode === 'list' ? 'Page View' : 'All Pages';
+
+        const listEl = document.getElementById('snListView');
+        const pageEl = document.getElementById('snPageView');
+        const emptyEl = document.getElementById('snEmptyState');
+
+        if (filtered.length === 0) {
+          listEl.classList.add('hidden');
+          pageEl.classList.add('hidden');
+          emptyEl.classList.remove('hidden');
+          return;
+        }
+        emptyEl.classList.add('hidden');
+
+        if (snMode === 'list') {
+          pageEl.classList.add('hidden');
+          listEl.classList.remove('hidden');
+          // Show newest first in List View for quick browsing
+          listEl.innerHTML = filtered.slice().reverse().map(p => {
+            const pNum = allSorted.findIndex(x => x.id === p.id) + 1;
+            const titleText = (p.title || '').trim() || `Page ${pNum}`;
+            const snippet = (p.body || '').trim().replace(/\s+/g, ' ').slice(0, 90);
+            const photoCnt = Array.isArray(p.photos) ? p.photos.length : 0;
+            const audioCnt = Array.isArray(p.audioMemos) ? p.audioMemos.length : 0;
+            const tagsHtml = (p.tags || []).map(t => `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200">${esc(t)}</span>`).join('');
+            return `
+              <button type="button" class="sn-list-row w-full text-left p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 hover:border-indigo-400 transition-colors" data-npid="${esc(p.id)}">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <div class="text-sm font-bold truncate">${esc(titleText)}</div>
+                  <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 shrink-0 tabular-nums">#${pNum}</div>
+                </div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400 mb-1.5 tabular-nums">${esc(formatNoteDate(p.createdAt))}</div>
+                ${snippet ? `<div class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 mb-1.5">${esc(snippet)}</div>` : ''}
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  ${tagsHtml}
+                  ${photoCnt ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">${photoCnt} photo${photoCnt === 1 ? '' : 's'}</span>` : ''}
+                  ${audioCnt ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 dark:bg-rose-900/40 dark:text-rose-200">${audioCnt} voice</span>` : ''}
+                </div>
+              </button>
+            `;
+          }).join('');
+          listEl.querySelectorAll('.sn-list-row').forEach(btn => {
+            btn.addEventListener('click', () => {
+              snActivePageId = btn.dataset.npid;
+              snMode = 'page';
+              renderSnapNotesModal();
+            });
+          });
+          return;
+        }
+
+        // Book Page View
+        listEl.classList.add('hidden');
+        pageEl.classList.remove('hidden');
+        let idx = filtered.findIndex(p => p.id === snActivePageId);
+        if (idx === -1) {
+          idx = filtered.length - 1;
+          snActivePageId = filtered[idx].id;
+        }
+        const page = filtered[idx];
+        const overallNum = allSorted.findIndex(x => x.id === page.id) + 1;
+
+        document.getElementById('snPageIndicator').textContent = `Page ${idx + 1} of ${filtered.length}${filtered.length !== allSorted.length ? ` (#${overallNum})` : ''}`;
+        document.getElementById('snPrevPageBtn').disabled = idx <= 0;
+        document.getElementById('snNextPageBtn').disabled = idx >= filtered.length - 1;
+        document.getElementById('snPageDateStamp').textContent = formatNoteDate(page.createdAt);
+
+        const titleEl = document.getElementById('snPageTitleInput');
+        const bodyEl = document.getElementById('snPageBodyInput');
+        if (titleEl && document.activeElement !== titleEl) titleEl.value = page.title || '';
+        if (bodyEl && document.activeElement !== bodyEl) bodyEl.value = page.body || '';
+
+        const pTags = Array.isArray(page.tags) ? page.tags : [];
+        document.querySelectorAll('.sn-page-tag-pill').forEach(btn => {
+          btn.setAttribute('data-active', pTags.includes(btn.dataset.pageTag) ? 'true' : 'false');
+        });
+
+        // Photos
+        const photos = Array.isArray(page.photos) ? page.photos : [];
+        document.getElementById('snPhotoCount').textContent = String(photos.length);
+        const photosGrid = document.getElementById('snPhotosGrid');
+        if (photos.length === 0) {
+          photosGrid.innerHTML = `<div class="col-span-full text-xs text-slate-400 italic py-1">No photos on this page yet.</div>`;
+        } else {
+          photosGrid.innerHTML = photos.map(ph => `
+            <div class="relative rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-900" style="height:120px">
+              <img src="${esc(ph.dataUrl)}" alt="Note photo" class="sn-photo-zoom w-full h-full object-cover cursor-pointer" data-src="${esc(ph.dataUrl)}" />
+              <button type="button" class="sn-del-photo-btn absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-slate-900/80 hover:bg-rose-600 text-white text-xs font-bold flex items-center justify-center" data-phid="${esc(ph.id)}" aria-label="Delete photo">&times;</button>
+            </div>
+          `).join('');
+          photosGrid.querySelectorAll('.sn-photo-zoom').forEach(img => {
+            img.addEventListener('click', () => openLightbox(img.dataset.src, page.title || 'Snap Note photo'));
+          });
+          photosGrid.querySelectorAll('.sn-del-photo-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              page.photos = (page.photos || []).filter(x => x.id !== btn.dataset.phid);
+              page.updatedAt = new Date().toISOString();
+              persistData();
+              renderSnapNotesModal();
+              showToast('Photo removed from page.');
+            });
+          });
+        }
+
+        // Audio memos
+        const memos = Array.isArray(page.audioMemos) ? page.audioMemos : [];
+        document.getElementById('snAudioCount').textContent = String(memos.length);
+        const audioList = document.getElementById('snAudioList');
+        if (memos.length === 0) {
+          audioList.innerHTML = `<div class="text-xs text-slate-400 italic py-1">No voice memos on this page yet.</div>`;
+        } else {
+          audioList.innerHTML = memos.map((am, i) => `
+            <div class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <div class="flex-1 min-w-0 space-y-1">
+                <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                  <span class="font-semibold text-slate-700 dark:text-slate-200">Memo #${i + 1}${am.durationSec ? ' · ' + formatDurationSec(am.durationSec) : ''}</span>
+                  <span class="tabular-nums">${esc(formatInboxTime(am.createdAt))}</span>
+                </div>
+                <audio controls preload="metadata" src="${esc(am.dataUrl)}" class="w-full" style="height:34px"></audio>
+              </div>
+              <button type="button" class="sn-del-audio-btn w-8 h-8 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 font-bold shrink-0 flex items-center justify-center" data-amid="${esc(am.id)}" aria-label="Delete voice memo">&times;</button>
+            </div>
+          `).join('');
+          audioList.querySelectorAll('.sn-del-audio-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              page.audioMemos = (page.audioMemos || []).filter(x => x.id !== btn.dataset.amid);
+              page.updatedAt = new Date().toISOString();
+              persistData();
+              renderSnapNotesModal();
+              showToast('Voice memo deleted.');
+            });
+          });
+        }
+      }
+
+      function openSnapNotesModal(createIfEmpty) {
+        ensureNotebookArray();
+        if (createIfEmpty || data.notebookPages.length === 0) {
+          if (createIfEmpty === 'new' || data.notebookPages.length === 0) {
+            createNewNotebookPage(true);
+          }
+        }
+        document.getElementById('snAudioError').classList.add('hidden');
+        document.getElementById('snapNotesModal').classList.remove('hidden');
+        renderSnapNotesModal();
+      }
+
+      function stopSnRecordingUi() {
+        clearInterval(snRecTimerHandle);
+        snRecTimerHandle = null;
+        const btn = document.getElementById('snRecordBtn');
+        const lbl = document.getElementById('snRecordBtnLabel');
+        const tmr = document.getElementById('snRecTimer');
+        if (btn) btn.setAttribute('data-recording', 'false');
+        if (lbl) lbl.textContent = 'Record Memo';
+        if (tmr) tmr.classList.add('hidden');
+      }
+
+      function stopSnRecorderIfActive() {
+        if (snRecorder && snRecorder.state === 'recording') {
+          try { snRecorder.stop(); } catch (e) {}
+        } else {
+          if (snRecStream) {
+            try { snRecStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+            snRecStream = null;
+          }
+          stopSnRecordingUi();
+        }
+      }
+
+      function closeSnapNotesModal() {
+        stopSnRecorderIfActive();
+        clearTimeout(snBodyTimer);
+        snBodyTimer = null;
+        if (applyActiveSnapNoteInputs()) {
+          persistData();
+          renderSnapNotesCard();
+        }
+        document.getElementById('snapNotesModal').classList.add('hidden');
+      }
+
+      async function handleSnapNotePhotos(event) {
+        const files = event.target.files ? Array.from(event.target.files) : [];
+        event.target.value = '';
+        if (files.length === 0) return;
+        const page = data.notebookPages.find(p => p.id === snActivePageId);
+        if (!page) return;
+        if (!Array.isArray(page.photos)) page.photos = [];
+        setSaveStatus('saving', 'Saving photo…');
+        let added = 0;
+        for (const f of files) {
+          try {
+            const entry = await readImageFileToEntry(f, 'Snap Note');
+            page.photos.push({
+              id: uid('nph'),
+              dataUrl: entry.thumbDataUrl,
+              createdAt: new Date().toISOString()
+            });
+            page.updatedAt = new Date().toISOString();
+            added++;
+            await persistData();
+          } catch (e) {
+            console.error('Snap Note photo error:', e);
+          }
+        }
+        if (added > 0) {
+          renderSnapNotesModal();
+          renderSnapNotesCard();
+          showToast(`Added ${added} photo${added === 1 ? '' : 's'} to Snap Notes!`, 'success');
+        } else {
+          setSaveStatus('error');
+          showToast('Could not read photo.', 'error');
+        }
+      }
+
+      async function toggleSnapNoteRecording() {
+        const errEl = document.getElementById('snAudioError');
+        errEl.classList.add('hidden');
+
+        if (snRecorder && snRecorder.state === 'recording') {
+          try { snRecorder.stop(); } catch (e) {}
+          return;
+        }
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+          errEl.textContent = 'Voice recording is not supported in this browser. Try Chrome or Safari on HTTPS.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        const targetPageId = snActivePageId;
+        if (!targetPageId) return;
+
+        try {
+          snRecStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const mimeCandidates = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg'];
+          let chosenMime = '';
+          for (const m of mimeCandidates) {
+            try {
+              if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) {
+                chosenMime = m;
+                break;
+              }
+            } catch (e) {}
+          }
+          snRecChunks = [];
+          snRecorder = chosenMime ? new MediaRecorder(snRecStream, { mimeType: chosenMime }) : new MediaRecorder(snRecStream);
+          const actualMime = snRecorder.mimeType || chosenMime || 'audio/webm';
+          snRecStartMs = Date.now();
+
+          snRecorder.ondataavailable = (ev) => {
+            if (ev.data && ev.data.size > 0) snRecChunks.push(ev.data);
+          };
+
+          snRecorder.onstop = () => {
+            const durationSec = (Date.now() - snRecStartMs) / 1000;
+            const blob = new Blob(snRecChunks, { type: actualMime });
+            if (snRecStream) {
+              try { snRecStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+              snRecStream = null;
+            }
+            stopSnRecordingUi();
+            if (!blob.size) return;
+
+            setSaveStatus('saving', 'Saving memo…');
+            const reader = new FileReader();
+            reader.onload = async () => {
+              const page = data.notebookPages.find(p => p.id === targetPageId);
+              if (!page) return;
+              if (!Array.isArray(page.audioMemos)) page.audioMemos = [];
+              page.audioMemos.push({
+                id: uid('nam'),
+                dataUrl: reader.result,
+                mimeType: actualMime,
+                durationSec: Math.round(durationSec),
+                createdAt: new Date().toISOString()
+              });
+              if (!Array.isArray(page.tags)) page.tags = [];
+              if (!page.tags.includes('Voice')) page.tags.push('Voice');
+              page.updatedAt = new Date().toISOString();
+              await persistData();
+              renderSnapNotesModal();
+              renderSnapNotesCard();
+              showToast('Voice memo saved on device!', 'success');
+            };
+            reader.onerror = () => {
+              setSaveStatus('error');
+              errEl.textContent = 'Could not save voice recording.';
+              errEl.classList.remove('hidden');
+            };
+            reader.readAsDataURL(blob);
+          };
+
+          snRecorder.start(250);
+          document.getElementById('snRecordBtn').setAttribute('data-recording', 'true');
+          document.getElementById('snRecordBtnLabel').textContent = 'Stop';
+          const tmr = document.getElementById('snRecTimer');
+          tmr.textContent = '0:00';
+          tmr.classList.remove('hidden');
+          snRecTimerHandle = setInterval(() => {
+            tmr.textContent = formatDurationSec((Date.now() - snRecStartMs) / 1000);
+          }, 500);
+        } catch (err) {
+          stopSnRecordingUi();
+          if (snRecStream) {
+            try { snRecStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+            snRecStream = null;
+          }
+          errEl.textContent = 'Microphone access was blocked or unavailable. Allow mic permission in browser settings and try again.';
+          errEl.classList.remove('hidden');
+        }
+      }
+
+      // Snap Notes Event Listeners
+      document.getElementById('inboxBannerQuickSnapBtn').addEventListener('click', () => document.getElementById('inputQuickSnap').click());
+      document.getElementById('homeNewSnapNoteBtn').addEventListener('click', () => openSnapNotesModal('new'));
+      document.getElementById('homeOpenSnapNotesBtn').addEventListener('click', () => openSnapNotesModal(false));
+      document.getElementById('closeSnapNotesModalBtn').addEventListener('click', closeSnapNotesModal);
+      document.getElementById('snapNotesModal').addEventListener('click', e => { if (e.target.id === 'snapNotesModal') closeSnapNotesModal(); });
+      document.getElementById('snNewPageBtn').addEventListener('click', () => createNewNotebookPage(true));
+      document.getElementById('snEmptyNewPageBtn').addEventListener('click', () => createNewNotebookPage(true));
+      document.getElementById('snToggleListBtn').addEventListener('click', () => {
+        applyActiveSnapNoteInputs();
+        snMode = snMode === 'list' ? 'page' : 'list';
+        renderSnapNotesModal();
+      });
+      document.getElementById('snSearchInput').addEventListener('input', e => {
+        snSearchQuery = e.target.value;
+        renderSnapNotesModal();
+      });
+      document.querySelectorAll('.sn-filter-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          snFilterTag = btn.dataset.filterTag;
+          document.querySelectorAll('.sn-filter-pill').forEach(b => b.setAttribute('data-active', b === btn ? 'true' : 'false'));
+          renderSnapNotesModal();
+        });
+      });
+      document.querySelectorAll('.sn-page-tag-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const page = data.notebookPages.find(p => p.id === snActivePageId);
+          if (!page) return;
+          if (!Array.isArray(page.tags)) page.tags = [];
+          const tag = btn.dataset.pageTag;
+          if (page.tags.includes(tag)) page.tags = page.tags.filter(t => t !== tag);
+          else page.tags.push(tag);
+          page.updatedAt = new Date().toISOString();
+          persistData();
+          renderSnapNotesModal();
+        });
+      });
+      document.getElementById('snPageTitleInput').addEventListener('input', scheduleSnapNoteSave);
+      document.getElementById('snPageBodyInput').addEventListener('input', scheduleSnapNoteSave);
+      document.getElementById('snPageTitleInput').addEventListener('blur', () => { if (applyActiveSnapNoteInputs()) { persistData(); renderSnapNotesCard(); } });
+      document.getElementById('snPageBodyInput').addEventListener('blur', () => { if (applyActiveSnapNoteInputs()) { persistData(); renderSnapNotesCard(); } });
+      document.getElementById('snPrevPageBtn').addEventListener('click', () => {
+        applyActiveSnapNoteInputs();
+        const filtered = getFilteredNotebookPages();
+        const idx = filtered.findIndex(p => p.id === snActivePageId);
+        if (idx > 0) { snActivePageId = filtered[idx - 1].id; renderSnapNotesModal(); }
+      });
+      document.getElementById('snNextPageBtn').addEventListener('click', () => {
+        applyActiveSnapNoteInputs();
+        const filtered = getFilteredNotebookPages();
+        const idx = filtered.findIndex(p => p.id === snActivePageId);
+        if (idx >= 0 && idx < filtered.length - 1) { snActivePageId = filtered[idx + 1].id; renderSnapNotesModal(); }
+      });
+      document.getElementById('snDeletePageBtn').addEventListener('click', () => {
+        const page = data.notebookPages.find(p => p.id === snActivePageId);
+        if (!page) return;
+        openConfirm('Delete Notebook Page?', `Remove "${(page.title || '').trim() || 'this Snap Note page'}" and its photos/voice memos?`, 'Delete', () => {
+          data.notebookPages = data.notebookPages.filter(p => p.id !== page.id);
+          snActivePageId = null;
+          persistData();
+          renderSnapNotesCard();
+          renderSnapNotesModal();
+          showToast('Notebook page deleted.');
+        });
+      });
+      document.getElementById('snSnapPhotoBtn').addEventListener('click', () => document.getElementById('inputSnapNoteCamera').click());
+      document.getElementById('snUploadPhotoBtn').addEventListener('click', () => document.getElementById('inputSnapNoteGallery').click());
+      document.getElementById('inputSnapNoteCamera').addEventListener('change', handleSnapNotePhotos);
+      document.getElementById('inputSnapNoteGallery').addEventListener('change', handleSnapNotePhotos);
+      document.getElementById('snRecordBtn').addEventListener('click', toggleSnapNoteRecording);
+
       document.getElementById('homeQuickSnapBtn').addEventListener('click', () => document.getElementById('inputQuickSnap').click());
       document.getElementById('inputQuickSnap').addEventListener('change', handleQuickSnapFile);
       document.getElementById('openInboxBannerBtn').addEventListener('click', openInboxModal);
@@ -5932,6 +6657,7 @@ svg{flex-shrink:0}
       bindEvents();
       if (!checkHashRoute()) setView('boxes');
       renderInboxBanner();
+      renderSnapNotesCard();
       updateStorageReadout();
       checkQuickSnapShortcut();
 
@@ -5948,6 +6674,7 @@ svg{flex-shrink:0}
               data.boxes = mergeById(data.boxes, idbData.boxes);
               data.items = mergeById(data.items, idbData.items);
               data.unsortedInbox = mergeById(data.unsortedInbox, idbData.unsortedInbox || []);
+              data.notebookPages = mergeById(data.notebookPages, idbData.notebookPages || []);
               idbHydrated = true;
               await idbSetState(cloneSnapshotForSave(data));
             } else {
@@ -5958,6 +6685,7 @@ svg{flex-shrink:0}
             ensureBoxCodes();
             backfillSampleThumbs();
             renderInboxBanner();
+            renderSnapNotesCard();
             renderStats();
             if (ui.view === 'boxes') renderBoxesView();
             else if (ui.view === 'boxDetail') renderBoxDetailView();
