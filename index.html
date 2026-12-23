@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- PackSnap v14.2 -->
+  <!-- PackSnap v14.3 -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v14)</title>
+  <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v14.3)</title>
   <meta name="theme-color" content="#4f46e5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -519,6 +519,25 @@ svg{flex-shrink:0}
 .space-y-2\.5 > :not([hidden]) ~ :not([hidden]){margin-top:0.625rem}
 @media (min-width:768px){.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
+/* PackSnap v14.3 Live Auto-Save indicator */
+@keyframes psSavePulse{0%,100%{opacity:1}50%{opacity:.4}}
+.ps-save-pulse{animation:psSavePulse 1s ease-in-out infinite}
+#headerSavePill{display:inline-flex;align-items:center;gap:0.35rem;padding:0.2rem 0.55rem;border-radius:9999px;font-size:11px;font-weight:600;line-height:1.2;border:1px solid rgba(148,163,184,0.35);background:rgba(248,250,252,0.9);color:#475569;white-space:nowrap;transition:all 0.18s ease}
+.dark #headerSavePill{background:rgba(30,41,59,0.85);border-color:rgba(71,85,105,0.6);color:#cbd5e1}
+#headerSavePill[data-state="saving"]{background:#fffbeb;border-color:#fcd34d;color:#92400e}
+.dark #headerSavePill[data-state="saving"]{background:rgba(120,53,15,0.35);border-color:rgba(245,158,11,0.5);color:#fde68a}
+#headerSavePill[data-state="saved"]{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
+.dark #headerSavePill[data-state="saved"]{background:rgba(6,78,59,0.35);border-color:rgba(16,185,129,0.45);color:#6ee7b7}
+#headerSavePill[data-state="error"]{background:#fff1f2;border-color:#fecdd3;color:#9f1239}
+.dark #headerSavePill[data-state="error"]{background:rgba(136,19,55,0.35);border-color:rgba(244,63,94,0.5);color:#fda4af}
+#headerSaveDot{width:7px;height:7px;border-radius:9999px;background:#94a3b8;flex-shrink:0}
+#headerSavePill[data-state="saving"] #headerSaveDot{background:#f59e0b}
+#headerSavePill[data-state="saved"] #headerSaveDot{background:#10b981}
+#headerSavePill[data-state="error"] #headerSaveDot{background:#f43f5e}
+.ps-modal-save-hint{font-size:11px;font-weight:600;color:#059669}
+.dark .ps-modal-save-hint{color:#34d399}
+.ps-modal-save-hint[data-state="saving"]{color:#d97706}
+.dark .ps-modal-save-hint[data-state="saving"]{color:#fbbf24}
 /* PackSnap v14.1 Backup & Restore CSS fixes (Safari dark & light mode) */
 .dark .dark\:bg-indigo-500\/20{background-color:rgba(99,102,241,0.2)}
 .dark .dark\:hover\:bg-indigo-500\/30:hover{background-color:rgba(99,102,241,0.3)}
@@ -552,7 +571,7 @@ svg{flex-shrink:0}
           </svg>
         </div>
         <div class="leading-tight">
-          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v14.2</span></div>
+          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v14.3</span></div>
           <div class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Storage Inventory &amp; Declutter</div>
         </div>
       </button>
@@ -574,6 +593,10 @@ svg{flex-shrink:0}
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
           </svg>
         </button>
+        <div id="headerSavePill" data-state="saved" role="status" aria-live="polite" title="Auto-save status on this device">
+          <span id="headerSaveDot"></span>
+          <span id="headerSaveText" class="hidden sm:inline">Saved on device</span>
+        </div>
         <button id="headerSyncPill" type="button" class="tap-target flex items-center gap-1.5 px-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold transition-colors" title="Cloud Sync status (tap to configure)" aria-label="Cloud Sync status">
           <span id="headerSyncDot" class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
           <span id="headerSyncText" class="hidden sm:inline">Local Only</span>
@@ -1279,10 +1302,13 @@ svg{flex-shrink:0}
         </div>
       </div>
       <div class="flex items-center justify-between px-5 py-3.5 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-800">
-        <button id="deleteItemInModalBtn" type="button" class="h-10 px-3 rounded-xl text-sm font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40">Delete</button>
+        <div class="flex items-center gap-2">
+          <button id="deleteItemInModalBtn" type="button" class="h-10 px-3 rounded-xl text-sm font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40">Delete</button>
+          <span id="itemModalSaveHint" class="ps-modal-save-hint" data-state="saved">Saved</span>
+        </div>
         <div class="flex gap-2">
-          <button id="cancelItemModalBtn" type="button" class="h-10 px-4 rounded-xl text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-700">Cancel</button>
-          <button type="submit" class="h-10 px-5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold">Save</button>
+          <button id="cancelItemModalBtn" type="button" class="h-10 px-4 rounded-xl text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-700">Close</button>
+          <button type="submit" class="h-10 px-5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold">Done</button>
         </div>
       </div>
     </form>
@@ -1478,7 +1504,8 @@ svg{flex-shrink:0}
         <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z" /></svg>
       </div>
       <h2 class="text-xl font-bold mb-1">Quick Snap</h2>
-      <p class="text-xs text-slate-500 dark:text-slate-400 mb-5">Snap now, sort later. Photos save instantly offline to your Unsorted Inbox.</p>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Snap now, sort later. Photos &amp; notes auto-save instantly on this device.</p>
+      <div id="qsSaveHint" class="ps-modal-save-hint mb-3" data-state="saved">Auto-save ready</div>
       <input id="quickSnapNoteInput" type="text" placeholder="Optional quick note (e.g., top shelf)" class="w-full h-11 px-3.5 mb-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40" />
       <button id="quickSnapBigBtn" type="button" class="w-full h-14 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-base flex items-center justify-center gap-2 shadow-md mb-4 transition-colors">
         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /><circle cx="12" cy="13" r="3" /></svg>
@@ -1666,12 +1693,69 @@ svg{flex-shrink:0}
         }
       }
 
-      // v13 IndexedDB Storage Engine (hundreds of MB local capacity + graceful localStorage fallback)
+      // v14.3 Hardened IndexedDB Storage Engine (tx.oncomplete + drafts + persistent storage)
       const IDB_NAME = 'packsnap_db';
       const IDB_STORE = 'app_state';
       const IDB_KEY = 'state_v1';
+      const IDB_DRAFT_KEY = 'draft_v1';
+      const QS_NOTE_DRAFT_KEY = 'packsnap_qs_note_draft_v1';
       let idbInstance = null;
       let storageEngine = 'localStorage';
+      let idbHydrated = false;
+      let mutatedBeforeHydrate = false;
+      let persistentStorageGranted = null;
+      let saveInFlight = Promise.resolve(true);
+      let saveSequence = 0;
+      let lastSaveState = 'saved';
+      let lastSavedTimeStr = '';
+
+      function setSaveStatus(state, labelOverride) {
+        lastSaveState = state;
+        if (state === 'saved') {
+          try {
+            lastSavedTimeStr = new Date().toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+          } catch (e) { lastSavedTimeStr = ''; }
+        }
+        const pill = document.getElementById('headerSavePill');
+        const dot = document.getElementById('headerSaveDot');
+        const textEl = document.getElementById('headerSaveText');
+        const label = labelOverride || (
+          state === 'saving' ? 'Saving…' :
+          state === 'error' ? 'Save error' :
+          'Saved on device'
+        );
+        if (pill) {
+          pill.setAttribute('data-state', state);
+          pill.setAttribute('title', state === 'saved' && lastSavedTimeStr ? `Saved on device at ${lastSavedTimeStr}` : label);
+        }
+        if (dot) dot.classList.toggle('ps-save-pulse', state === 'saving');
+        if (textEl) textEl.textContent = label;
+        const itemHint = document.getElementById('itemModalSaveHint');
+        if (itemHint) {
+          itemHint.setAttribute('data-state', state === 'saving' ? 'saving' : 'saved');
+          itemHint.textContent = state === 'saving' ? 'Saving…' : (state === 'error' ? 'Save error' : 'Saved');
+        }
+        const qsHint = document.getElementById('qsSaveHint');
+        if (qsHint) {
+          qsHint.setAttribute('data-state', state === 'saving' ? 'saving' : 'saved');
+          qsHint.textContent = state === 'saving' ? 'Saving on device…' : (state === 'error' ? 'Storage warning — check space' : (lastSavedTimeStr ? `Saved on device · ${lastSavedTimeStr}` : 'Auto-save ready'));
+        }
+      }
+
+      async function requestPersistentStorage() {
+        try {
+          if (navigator.storage && typeof navigator.storage.persisted === 'function') {
+            const already = await navigator.storage.persisted();
+            if (already) { persistentStorageGranted = true; return true; }
+          }
+          if (navigator.storage && typeof navigator.storage.persist === 'function') {
+            const granted = await navigator.storage.persist();
+            persistentStorageGranted = !!granted;
+            return persistentStorageGranted;
+          }
+        } catch (e) {}
+        return false;
+      }
 
       function idbOpen() {
         if (idbInstance) return Promise.resolve(idbInstance);
@@ -1690,6 +1774,10 @@ svg{flex-shrink:0}
             req.onsuccess = () => {
               idbInstance = req.result;
               idbInstance.onclose = () => { idbInstance = null; };
+              idbInstance.onversionchange = () => {
+                try { idbInstance.close(); } catch (e) {}
+                idbInstance = null;
+              };
               resolve(idbInstance);
             };
             req.onerror = () => reject(req.error || new Error('IndexedDB open failed'));
@@ -1700,11 +1788,11 @@ svg{flex-shrink:0}
         });
       }
 
-      function idbGetState() {
+      function idbGetKey(key) {
         return idbOpen().then(db => new Promise((resolve, reject) => {
           try {
             const tx = db.transaction(IDB_STORE, 'readonly');
-            const req = tx.objectStore(IDB_STORE).get(IDB_KEY);
+            const req = tx.objectStore(IDB_STORE).get(key);
             req.onsuccess = () => resolve(req.result || null);
             req.onerror = () => reject(req.error);
           } catch (e) {
@@ -1713,17 +1801,43 @@ svg{flex-shrink:0}
         }));
       }
 
-      function idbSetState(val) {
+      function idbSetKey(key, val) {
         return idbOpen().then(db => new Promise((resolve, reject) => {
           try {
             const tx = db.transaction(IDB_STORE, 'readwrite');
-            const req = tx.objectStore(IDB_STORE).put(val, IDB_KEY);
-            req.onsuccess = () => resolve(true);
-            req.onerror = () => reject(req.error);
+            const store = tx.objectStore(IDB_STORE);
+            if (val === null || val === undefined) {
+              store.delete(key);
+            } else {
+              store.put(val, key);
+            }
+            // Wait for transaction COMMIT, not just req.onsuccess, so iOS/Android flushes to disk
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => reject(tx.error || new Error('IndexedDB tx error'));
+            tx.onabort = () => reject(tx.error || new Error('IndexedDB tx aborted'));
           } catch (e) {
             reject(e);
           }
         }));
+      }
+
+      function idbGetState() {
+        return idbGetKey(IDB_KEY);
+      }
+
+      function idbSetState(val) {
+        return idbSetKey(IDB_KEY, val);
+      }
+
+      function mergeById(primaryArr, secondaryArr) {
+        const map = new Map();
+        (Array.isArray(primaryArr) ? primaryArr : []).forEach(el => {
+          if (el && el.id) map.set(el.id, el);
+        });
+        (Array.isArray(secondaryArr) ? secondaryArr : []).forEach(el => {
+          if (el && el.id && !map.has(el.id)) map.set(el.id, el);
+        });
+        return Array.from(map.values());
       }
 
       function formatBytesHuman(bytes) {
@@ -2833,21 +2947,53 @@ svg{flex-shrink:0}
         }
       }
 
-      function persistData() {
-        if (storageEngine === 'IndexedDB') {
-          idbSetState(data).then(() => {
-            updateStorageReadout();
-          }).catch(() => {
-            safeWriteStorage(STORAGE_KEY, data);
-            updateStorageReadout();
-          });
-          // Best-effort small mirror to localStorage (ignore quota silently when IndexedDB succeeds)
-          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
-        } else {
-          safeWriteStorage(STORAGE_KEY, data);
-          updateStorageReadout();
+      let persistDebounceTimer = null;
+      let scanDraftTimer = null;
+      let itemEditDebounceTimer = null;
+      let boxEditDebounceTimer = null;
+      let inboxNoteTimer = null;
+      let qsNoteTimer = null;
+
+      function cloneSnapshotForSave(obj) {
+        try {
+          if (typeof structuredClone === 'function') return structuredClone(obj);
+          return JSON.parse(JSON.stringify(obj));
+        } catch (e) {
+          return obj;
         }
-        if (isCloudConfigured()) {
+      }
+
+      function persistData(options) {
+        const opts = options || {};
+        if (!idbHydrated) mutatedBeforeHydrate = true;
+        if (data && typeof data === 'object') data.updatedAt = new Date().toISOString();
+        const seq = ++saveSequence;
+        setSaveStatus('saving');
+
+        // Always do a fast synchronous localStorage mirror as an emergency fallback
+        let lsOk = false;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+          lsOk = true;
+        } catch (e) {}
+
+        const snapshot = cloneSnapshotForSave(data);
+        const runWrite = () => idbSetState(snapshot).then(() => {
+          storageEngine = 'IndexedDB';
+          if (seq === saveSequence) setSaveStatus('saved');
+          updateStorageReadout();
+          return true;
+        }).catch(() => {
+          if (!lsOk) lsOk = safeWriteStorage(STORAGE_KEY, snapshot);
+          if (seq === saveSequence) setSaveStatus(lsOk ? 'saved' : 'error');
+          updateStorageReadout();
+          return lsOk;
+        });
+
+        // Serialize writes so older saves can never overwrite newer ones
+        saveInFlight = saveInFlight.then(runWrite, runWrite);
+
+        if (!opts.skipCloud && isCloudConfigured()) {
           ui.syncStatus = 'dirty';
           updateSyncIndicators();
           if (settings.cloud.autoSync) {
@@ -2855,6 +3001,181 @@ svg{flex-shrink:0}
             autoSyncTimer = setTimeout(() => pushToCloud(true), 1500);
           }
         }
+        return saveInFlight;
+      }
+
+      function schedulePersistData(delayMs) {
+        setSaveStatus('saving');
+        clearTimeout(persistDebounceTimer);
+        persistDebounceTimer = setTimeout(() => {
+          persistDebounceTimer = null;
+          persistData();
+        }, typeof delayMs === 'number' ? delayMs : 300);
+      }
+
+      function saveQsNoteDraft(immediate) {
+        const noteEl = document.getElementById('quickSnapNoteInput');
+        if (!noteEl) return;
+        const doSave = () => {
+          try {
+            const val = noteEl.value;
+            if (val) localStorage.setItem(QS_NOTE_DRAFT_KEY, val);
+            else localStorage.removeItem(QS_NOTE_DRAFT_KEY);
+          } catch (e) {}
+        };
+        if (immediate) {
+          clearTimeout(qsNoteTimer);
+          qsNoteTimer = null;
+          doSave();
+        } else {
+          clearTimeout(qsNoteTimer);
+          qsNoteTimer = setTimeout(doSave, 200);
+        }
+      }
+
+      function restoreQsNoteDraft() {
+        const noteEl = document.getElementById('quickSnapNoteInput');
+        if (!noteEl || noteEl.value) return;
+        try {
+          const saved = localStorage.getItem(QS_NOTE_DRAFT_KEY);
+          if (saved) noteEl.value = saved;
+        } catch (e) {}
+      }
+
+      function clearQsNoteDraft() {
+        clearTimeout(qsNoteTimer);
+        qsNoteTimer = null;
+        try { localStorage.removeItem(QS_NOTE_DRAFT_KEY); } catch (e) {}
+      }
+
+      function buildScanDraftPayload() {
+        const hasPending = Array.isArray(ui.pendingItems) && ui.pendingItems.length > 0;
+        const hasMedia = !!(ui.media && (ui.media.thumbDataUrl || (Array.isArray(ui.media.photos) && ui.media.photos.length > 0)));
+        if (!hasPending && !hasMedia) return null;
+        return {
+          pendingItems: ui.pendingItems || [],
+          media: ui.media || null,
+          activePhotoIdx: ui.activePhotoIdx || 0,
+          updatedAt: new Date().toISOString()
+        };
+      }
+
+      function persistScanDraft(immediate) {
+        const doWrite = () => {
+          const payload = buildScanDraftPayload();
+          idbSetKey(IDB_DRAFT_KEY, payload).catch(() => {});
+          // Lightweight mirror without huge photos for instant fallback
+          try {
+            if (payload && payload.pendingItems && payload.pendingItems.length > 0) {
+              localStorage.setItem('packsnap_scan_draft_v1', JSON.stringify({
+                pendingItems: payload.pendingItems.map(p => ({
+                  id: p.id, name: p.name, qty: p.qty, category: p.category, notes: p.notes || '', source: p.source || 'manual', exampleIcon: p.exampleIcon || null
+                })),
+                updatedAt: payload.updatedAt
+              }));
+            } else {
+              localStorage.removeItem('packsnap_scan_draft_v1');
+            }
+          } catch (e) {}
+        };
+        if (immediate) {
+          clearTimeout(scanDraftTimer);
+          scanDraftTimer = null;
+          doWrite();
+        } else {
+          setSaveStatus('saving');
+          clearTimeout(scanDraftTimer);
+          scanDraftTimer = setTimeout(() => {
+            scanDraftTimer = null;
+            doWrite();
+            setSaveStatus('saved');
+          }, 350);
+        }
+      }
+
+      function applyOpenItemModalDraft(shouldPersist) {
+        const modal = document.getElementById('itemModal');
+        if (!modal || modal.classList.contains('hidden') || !ui.editingItemId) return false;
+        const item = data.items.find(i => i.id === ui.editingItemId);
+        if (!item) return false;
+        const newName = document.getElementById('editItemName').value.trim();
+        if (newName) item.name = newName;
+        item.qty = Math.max(1, parseInt(document.getElementById('editItemQty').value, 10) || 1);
+        item.category = document.getElementById('editItemCat').value;
+        item.boxId = document.getElementById('editItemBox').value || item.boxId;
+        const rawVal = document.getElementById('editItemValue').value.trim();
+        item.value = rawVal === '' ? null : Math.max(0, parseFloat(rawVal) || 0);
+        item.lastUsed = document.getElementById('editItemLastUsed').value || '';
+        item.notes = document.getElementById('editItemNotes').value.trim();
+        item.status = document.getElementById('editItemStatus').value || 'keep';
+        item.packed = item.status === 'keep';
+        item.thumb = editingItemTempThumb || null;
+        item.exampleIcon = editingItemTempIcon || null;
+        if (shouldPersist) {
+          persistData();
+          renderStats();
+        }
+        return true;
+      }
+
+      function applyOpenBoxModalDraft(shouldPersist) {
+        const modal = document.getElementById('boxModal');
+        if (!modal || modal.classList.contains('hidden') || !ui.editingBoxId) return false;
+        const box = getBoxById(ui.editingBoxId);
+        if (!box) return false;
+        const newName = document.getElementById('boxNameInput').value.trim();
+        if (newName) box.name = newName;
+        box.type = document.getElementById('boxTypeSelect').value || 'Box';
+        box.spot = document.getElementById('boxSpotInput').value.trim();
+        box.room = document.getElementById('boxRoomInput').value.trim();
+        box.notes = document.getElementById('boxNotesInput').value.trim();
+        if (shouldPersist) {
+          persistData();
+          renderStats();
+        }
+        return true;
+      }
+
+      function flushAllPendingWrites() {
+        let dirty = false;
+        if (persistDebounceTimer) {
+          clearTimeout(persistDebounceTimer);
+          persistDebounceTimer = null;
+          dirty = true;
+        }
+        if (itemEditDebounceTimer) {
+          clearTimeout(itemEditDebounceTimer);
+          itemEditDebounceTimer = null;
+          if (applyOpenItemModalDraft(false)) dirty = true;
+        } else if (!document.getElementById('itemModal').classList.contains('hidden') && ui.editingItemId) {
+          if (applyOpenItemModalDraft(false)) dirty = true;
+        }
+        if (boxEditDebounceTimer) {
+          clearTimeout(boxEditDebounceTimer);
+          boxEditDebounceTimer = null;
+          if (applyOpenBoxModalDraft(false)) dirty = true;
+        }
+        if (inboxNoteTimer) {
+          clearTimeout(inboxNoteTimer);
+          inboxNoteTimer = null;
+          document.querySelectorAll('.inbox-note-input').forEach(inp => {
+            const target = data.unsortedInbox.find(x => x.id === inp.dataset.snid);
+            if (target && target.note !== inp.value.trim()) {
+              target.note = inp.value.trim();
+              dirty = true;
+            }
+          });
+        }
+        saveQsNoteDraft(true);
+        if (scanDraftTimer) {
+          clearTimeout(scanDraftTimer);
+          scanDraftTimer = null;
+          persistScanDraft(true);
+        }
+        if (dirty) {
+          return persistData();
+        }
+        return saveInFlight;
       }
 
       function persistSettings() {
@@ -3514,9 +3835,9 @@ svg{flex-shrink:0}
           const id = row.dataset.pid;
           const item = ui.pendingItems.find(x => x.id === id);
           if (!item) return;
-          row.querySelector('.pending-name-input').addEventListener('input', e => { item.name = e.target.value; });
-          row.querySelector('.pending-qty-input').addEventListener('input', e => { item.qty = Math.max(1, parseInt(e.target.value, 10) || 1); });
-          row.querySelector('.pending-cat-select').addEventListener('change', e => { item.category = e.target.value; });
+          row.querySelector('.pending-name-input').addEventListener('input', e => { item.name = e.target.value; persistScanDraft(false); });
+          row.querySelector('.pending-qty-input').addEventListener('input', e => { item.qty = Math.max(1, parseInt(e.target.value, 10) || 1); persistScanDraft(false); });
+          row.querySelector('.pending-cat-select').addEventListener('change', e => { item.category = e.target.value; persistScanDraft(true); });
           const highlightOnPhoto = () => {
             ui.activeHighlightPid = item.id;
             if (typeof item.sourcePhotoIndex === 'number' && ui.media && Array.isArray(ui.media.photos) && ui.media.photos[item.sourcePhotoIndex]) {
@@ -3540,11 +3861,13 @@ svg{flex-shrink:0}
               const keys = Object.keys(EXAMPLE_ICONS);
               const idx = item.exampleIcon ? keys.indexOf(item.exampleIcon) : -1;
               item.exampleIcon = idx + 1 < keys.length ? keys[idx + 1] : null;
+              persistScanDraft(true);
               renderPendingItems();
             });
           }
           row.querySelector('.pending-remove-btn').addEventListener('click', () => {
             ui.pendingItems = ui.pendingItems.filter(x => x.id !== id);
+            persistScanDraft(true);
             renderPendingItems();
           });
         });
@@ -4347,7 +4670,7 @@ svg{flex-shrink:0}
           if (navigator.storage && typeof navigator.storage.estimate === 'function') {
             navigator.storage.estimate().then(est => {
               const used = (est && typeof est.usage === 'number' && est.usage > 0) ? est.usage : approxBytes;
-              el.textContent = `Using IndexedDB — ~${formatBytesHuman(used)} stored locally`;
+              el.textContent = `Using IndexedDB — ~${formatBytesHuman(used)} stored locally${persistentStorageGranted ? ' (persistent)' : ''}`;
             }).catch(() => {
               el.textContent = `Using IndexedDB — ~${formatBytesHuman(approxBytes)} stored locally`;
             });
@@ -4745,6 +5068,7 @@ svg{flex-shrink:0}
           nameEl.value = '';
           qtyEl.value = '1';
           nameEl.focus();
+          persistScanDraft(true);
           renderPendingItems();
         });
 
@@ -4760,12 +5084,14 @@ svg{flex-shrink:0}
           }
           ui.pendingItems.push(...parsed);
           ta.value = '';
+          persistScanDraft(true);
           renderPendingItems();
           showToast(`Added ${parsed.length} item${parsed.length === 1 ? '' : 's'} to review list.`, 'success');
         });
 
         document.getElementById('clearPendingBtn').addEventListener('click', () => {
           ui.pendingItems = [];
+          persistScanDraft(true);
           renderPendingItems();
         });
 
@@ -4819,6 +5145,7 @@ svg{flex-shrink:0}
             ui.isRescanMode = false;
             ui.deepRescan = false;
             document.getElementById('newItemsDisposition').value = 'keep';
+            persistScanDraft(true);
             persistData();
             setView('boxDetail', { boxId: box.id });
             const msg = mode === 'replace'
@@ -4909,8 +5236,9 @@ svg{flex-shrink:0}
           if (parentBox && parentBox.coverThumb) {
             editingItemTempThumb = parentBox.coverThumb;
             editingItemTempIcon = null;
+            applyOpenItemModalDraft(true);
             renderEditItemThumbPicker();
-            showToast('Using the actual box photograph.', 'success');
+            showToast('Using the actual box photograph (saved).', 'success');
           }
         });
         document.getElementById('editItemThumbPreview').addEventListener('click', () => {
@@ -4942,15 +5270,62 @@ svg{flex-shrink:0}
               }
               editingItemTempThumb = newThumb;
               editingItemTempIcon = null;
+              applyOpenItemModalDraft(true);
               renderEditItemThumbPicker();
-              showToast('Item photo updated.', 'success');
+              showToast('Item photo saved.', 'success');
             };
             img.src = reader.result;
           };
           reader.readAsDataURL(file);
         });
-        document.getElementById('closeItemModalBtn').addEventListener('click', closeItemModal);
-        document.getElementById('cancelItemModalBtn').addEventListener('click', closeItemModal);
+        const closeItemWithFlush = () => {
+          clearTimeout(itemEditDebounceTimer);
+          itemEditDebounceTimer = null;
+          applyOpenItemModalDraft(true);
+          closeItemModal();
+          renderAll();
+        };
+        document.getElementById('closeItemModalBtn').addEventListener('click', closeItemWithFlush);
+        document.getElementById('cancelItemModalBtn').addEventListener('click', closeItemWithFlush);
+        ['editItemName', 'editItemQty', 'editItemValue', 'editItemNotes'].forEach(fid => {
+          document.getElementById(fid).addEventListener('input', () => {
+            setSaveStatus('saving');
+            clearTimeout(itemEditDebounceTimer);
+            itemEditDebounceTimer = setTimeout(() => {
+              itemEditDebounceTimer = null;
+              applyOpenItemModalDraft(true);
+            }, 350);
+          });
+        });
+        ['editItemCat', 'editItemBox', 'editItemLastUsed', 'editItemStatus'].forEach(fid => {
+          document.getElementById(fid).addEventListener('change', () => {
+            clearTimeout(itemEditDebounceTimer);
+            itemEditDebounceTimer = null;
+            applyOpenItemModalDraft(true);
+            if (fid === 'editItemBox') {
+              const parentBox = getBoxById(document.getElementById('editItemBox').value);
+              document.getElementById('editItemUseBoxPhotoBtn').classList.toggle('hidden', !(parentBox && parentBox.coverThumb));
+            }
+          });
+        });
+        // Auto-save edits for existing boxes
+        ['boxNameInput', 'boxSpotInput', 'boxRoomInput', 'boxNotesInput'].forEach(fid => {
+          document.getElementById(fid).addEventListener('input', () => {
+            if (!ui.editingBoxId) return;
+            setSaveStatus('saving');
+            clearTimeout(boxEditDebounceTimer);
+            boxEditDebounceTimer = setTimeout(() => {
+              boxEditDebounceTimer = null;
+              applyOpenBoxModalDraft(true);
+            }, 350);
+          });
+        });
+        document.getElementById('boxTypeSelect').addEventListener('change', () => {
+          if (!ui.editingBoxId) return;
+          clearTimeout(boxEditDebounceTimer);
+          boxEditDebounceTimer = null;
+          applyOpenBoxModalDraft(true);
+        });
         document.getElementById('itemForm').addEventListener('submit', e => {
           e.preventDefault();
           const item = data.items.find(i => i.id === ui.editingItemId);
@@ -5397,10 +5772,26 @@ svg{flex-shrink:0}
           });
         });
         grid.querySelectorAll('.inbox-note-input').forEach(inp => {
-          inp.addEventListener('change', () => {
+          const saveInboxNote = (immediate) => {
             const target = data.unsortedInbox.find(x => x.id === inp.dataset.snid);
-            if (target) { target.note = inp.value.trim(); persistData(); }
-          });
+            if (!target) return;
+            target.note = inp.value.trim();
+            if (immediate) {
+              clearTimeout(inboxNoteTimer);
+              inboxNoteTimer = null;
+              persistData();
+            } else {
+              setSaveStatus('saving');
+              clearTimeout(inboxNoteTimer);
+              inboxNoteTimer = setTimeout(() => {
+                inboxNoteTimer = null;
+                persistData();
+              }, 300);
+            }
+          };
+          inp.addEventListener('input', () => saveInboxNote(false));
+          inp.addEventListener('change', () => saveInboxNote(true));
+          inp.addEventListener('blur', () => saveInboxNote(true));
         });
         grid.querySelectorAll('.inbox-del-btn').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -5427,6 +5818,8 @@ svg{flex-shrink:0}
         chosen.forEach((sn, idx) => {
           appendPhotoToBatch(sn.thumbDataUrl, sn.apiDataUrl || sn.thumbDataUrl, sn.note ? sn.note : `Quick Snap #${idx + 1}`, formatInboxTime(sn.createdAt));
         });
+        // Persist the Scan & Add draft FIRST so snaps are never lost between Inbox and Box
+        persistScanDraft(true);
         data.unsortedInbox = data.unsortedInbox.filter(x => !ids.includes(x.id));
         selectedInboxIds.clear();
         persistData();
@@ -5444,6 +5837,7 @@ svg{flex-shrink:0}
         document.getElementById('inboxModal').classList.add('hidden');
       }
       function openQuickSnapModal() {
+        restoreQsNoteDraft();
         renderInboxBanner();
         document.getElementById('quickSnapModal').classList.remove('hidden');
       }
@@ -5458,6 +5852,7 @@ svg{flex-shrink:0}
         ensureInboxArray();
         const noteEl = document.getElementById('quickSnapNoteInput');
         const noteVal = noteEl ? noteEl.value.trim() : '';
+        setSaveStatus('saving', 'Saving photo…');
         let added = 0;
         for (const f of files) {
           try {
@@ -5470,15 +5865,22 @@ svg{flex-shrink:0}
               createdAt: new Date().toISOString()
             });
             added++;
-          } catch (e) {}
+            // Immediately commit each photo to IndexedDB before proceeding to the next one
+            renderInboxBanner();
+            if (!document.getElementById('inboxModal').classList.contains('hidden')) renderInboxModal();
+            await persistData();
+          } catch (e) {
+            console.error('Quick Snap error:', e);
+          }
         }
         if (added > 0) {
           if (noteEl) noteEl.value = '';
-          persistData();
+          clearQsNoteDraft();
           renderInboxBanner();
           if (!document.getElementById('inboxModal').classList.contains('hidden')) renderInboxModal();
-          showToast(`Saved ${added} Quick Snap${added === 1 ? '' : 's'} to Unsorted Inbox!`, 'success');
+          showToast(`Saved ${added} Quick Snap${added === 1 ? '' : 's'} on device!`, 'success');
         } else {
+          setSaveStatus('error');
           showToast('Could not read photo — please try again.', 'error');
         }
       }
@@ -5502,8 +5904,24 @@ svg{flex-shrink:0}
       document.getElementById('quickSnapBigBtn').addEventListener('click', () => document.getElementById('inputQuickSnap').click());
       document.getElementById('quickSnapOpenInboxBtn').addEventListener('click', () => { closeQuickSnapModal(); openInboxModal(); });
       document.getElementById('closeQuickSnapModalBtn').addEventListener('click', closeQuickSnapModal);
+      document.getElementById('quickSnapNoteInput').addEventListener('input', () => saveQsNoteDraft(false));
+      document.getElementById('quickSnapNoteInput').addEventListener('change', () => saveQsNoteDraft(true));
+      document.getElementById('quickSnapNoteInput').addEventListener('blur', () => saveQsNoteDraft(true));
 
-      // Initialize App (instant paint from localStorage, then hydrate/migrate IndexedDB seamlessly)
+      // Flush all pending edits immediately whenever user leaves tab, locks phone, or closes app
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') {
+          flushAllPendingWrites();
+        }
+      });
+      window.addEventListener('pagehide', () => {
+        flushAllPendingWrites();
+      });
+      window.addEventListener('beforeunload', () => {
+        flushAllPendingWrites();
+      });
+
+      // Initialize App (instant paint from localStorage, then safely merge/hydrate IndexedDB)
       ensureInboxArray();
       ensureBoxCodes();
       updateSpeechButtons();
@@ -5518,11 +5936,24 @@ svg{flex-shrink:0}
       checkQuickSnapShortcut();
 
       (async function hydrateIndexedDb() {
+        requestPersistentStorage().then(() => updateStorageReadout());
+        restoreQsNoteDraft();
         try {
           const idbData = await idbGetState();
           storageEngine = 'IndexedDB';
           if (idbData && Array.isArray(idbData.boxes) && Array.isArray(idbData.items)) {
-            data = idbData;
+            if (mutatedBeforeHydrate) {
+              // Merge instead of overwriting so a fast Quick Snap taken during boot is NEVER lost
+              ensureInboxArray();
+              data.boxes = mergeById(data.boxes, idbData.boxes);
+              data.items = mergeById(data.items, idbData.items);
+              data.unsortedInbox = mergeById(data.unsortedInbox, idbData.unsortedInbox || []);
+              idbHydrated = true;
+              await idbSetState(cloneSnapshotForSave(data));
+            } else {
+              data = idbData;
+              idbHydrated = true;
+            }
             ensureInboxArray();
             ensureBoxCodes();
             backfillSampleThumbs();
@@ -5533,21 +5964,38 @@ svg{flex-shrink:0}
             else if (ui.view === 'search') renderSearchView();
             else if (ui.view === 'scan') renderScanView();
           } else {
+            idbHydrated = true;
             // Migrate existing localStorage data into IndexedDB with zero data loss
-            await idbSetState(data);
+            await idbSetState(cloneSnapshotForSave(data));
             const hasLocalUserData = (data.boxes.length > 0 || data.items.length > 0);
             if (hasLocalUserData) {
               try {
                 if (localStorage.getItem(STORAGE_KEY)) {
-                  console.log('PackSnap v13: Migrated localStorage inventory to IndexedDB.');
+                  console.log('PackSnap v14.3: Migrated localStorage inventory to IndexedDB.');
                 }
               } catch (e) {}
             }
           }
+          // Restore any unsaved Scan & Add draft (pendingItems / photos)
+          try {
+            const draft = await idbGetKey(IDB_DRAFT_KEY);
+            if (draft && ((!ui.pendingItems || ui.pendingItems.length === 0) && !ui.media)) {
+              if (Array.isArray(draft.pendingItems)) ui.pendingItems = draft.pendingItems;
+              if (draft.media) ui.media = draft.media;
+              if (typeof draft.activePhotoIdx === 'number') ui.activePhotoIdx = draft.activePhotoIdx;
+              if (ui.pendingItems.length > 0 || ui.media) {
+                if (ui.view === 'scan') renderScanView();
+                showToast(`Restored ${ui.pendingItems.length || 'your'} unsaved scan draft item${ui.pendingItems.length === 1 ? '' : 's'}.`, 'info');
+              }
+            }
+          } catch (e) {}
+          setSaveStatus('saved');
           updateStorageReadout();
         } catch (err) {
+          idbHydrated = true;
           // Graceful fallback to localStorage if IndexedDB is blocked (e.g., strict private mode)
           storageEngine = 'localStorage';
+          setSaveStatus('saved', 'Saved locally');
           updateStorageReadout();
         }
       })();
