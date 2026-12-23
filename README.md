@@ -1,6 +1,6 @@
-# PackSnap v15.5 (4-Tab Edition) — User Manual & Quick-Reference Cheat Sheet
+# PackSnap v15.6 (4-Tab Edition) — User Manual & Quick-Reference Cheat Sheet
 
-PackSnap v15.5 is a clean, thumb-friendly **4-tab redesign** of your private, single-file storage inventory, declutter organizer, and notebook app (`index.html`). All of your boxes, items, photos, Snap Notes, and voice memos save directly on your device using the **exact same database and JSON backup format as v14.6**, so you can try v15.5 alongside your working v14.6 fallback anytime.
+PackSnap v15.6 is a clean, thumb-friendly **4-tab redesign** of your private, single-file storage inventory, declutter organizer, and notebook app (`index.html`). All of your boxes, items, photos, Snap Notes, and voice memos save directly on your device using the **exact same database and JSON backup format as v14.6**, so you can try v15.6 alongside your working v14.6 fallback anytime.
 
 ---
 
@@ -10,7 +10,7 @@ PackSnap v15.5 is a clean, thumb-friendly **4-tab redesign** of your private, si
 | --- | --- |
 | **Boxes** | Search bar, permanent pinned **Unsorted Inbox** strip (always visible even at `0 items`), location filters, and all your box cards. |
 | **Capture** | Calm, focused screen with 3 big cards: **Quick Snap**, **Scan Box**, and **Tripod Mode**. |
-| **Notes** | Full-screen **Snap Notes** (*Ideas, Receipts & Voice Memos*) journal/ledger with pages, tags, typed notes, photos, voice memos, and **Dictate**. |
+| **Notes** | Full-screen **Snap Notes** (*Ideas, Receipts & Voice Memos*) journal/ledger with pages, tags, typed notes, **✍️ Handwrite** sketch pad (finger, Apple Pencil, or S Pen with blank/lined paper, Black/Blue/Red ink, sizes, eraser & undo), **Dictate**, **Record Memo**, and clear **Snap Photo** / **Add Photo** buttons. |
 | **Tools** | Declutter lists (**Keep / Sell / Donate / Dump / Untouched 6+ mo**), **QR & Barcode Labels** (`Scan Label`, `Labels`), **CSV Exports**, **Backup (JSON)**, **Import / Merge Backup (JSON)**, **AI / Cloud Settings**, **Light / Dark**, live on-device storage readout, and **Open PackSnap Quick Guide**. |
 
 **Minimal Top Bar & Universal `🏠 Home` Button:** Tap the **PackSnap** title or the **`🏠 Home`** button—available in the top bar **and inside every screen/modal** (Rename/Edit Box, Edit Item, Unsorted Inbox, Quick Snap, Tripod Mode, Snap Notes, Labels, Settings, and Quick Guide)—to safely auto-save your changes, stop any open camera/mic, and jump straight back to the main **Boxes** screen anytime.
@@ -19,9 +19,9 @@ PackSnap v15.5 is a clean, thumb-friendly **4-tab redesign** of your private, si
 
 ## 2. Android vs. iPhone Build Summary
 
-| Feature | **`v15.5 Android`** (`packsnap-android-v15.5-4tab.zip`) | **`v15.5 iPhone`** (`packsnap-iphone-v15.5-4tab.zip`) |
+| Feature | **`v15.6 Android`** (`packsnap-android-v15.6-4tab.zip`) | **`v15.6 iPhone`** (`packsnap-iphone-v15.6-4tab.zip`) |
 | --- | --- | --- |
-| **Header badge** | `v15.5 Android` | `v15.5 iPhone` |
+| **Header badge** | `v15.6 Android` | `v15.6 iPhone` |
 | **Best browser** | Android Chrome (great for a dedicated tripod phone) | iPhone Safari |
 | **Tripod Mode mic** | Continuous auto-restart after pauses & transient errors | `webkitSpeechRecognition` with one gentle auto-restart + big **Tap to Speak / Resume** bar |
 | **Screen awake** | Screen Wake Lock enabled automatically while Tripod Mode is open | Wake Lock where supported + `playsinline muted` inline camera previews |
@@ -57,7 +57,7 @@ Tap **`🔊 Test Voice`** inside Tripod Mode first to confirm your phone speaker
 
 ---
 
-## 5. Auto-Save, Backups & Switching Between v14.6 ↔ v15.5 / Android ↔ iPhone
+## 5. Auto-Save, Backups & Switching Between v14.6 ↔ v15.6 / Android ↔ iPhone
 
 - **Same format as v14.6:** IndexedDB (`packsnap_db`), `localStorage` fallback, `notebookPages`, and JSON Backup / Safe Merge are **100% identical**.
 - **Moving or merging data:** Open **Tools → Backup (JSON)** on one phone/site, open that `.json` file on the other, and tap **Tools → Import / Merge Backup (JSON)** → **Merge with Current Data (Recommended)**.
@@ -67,7 +67,7 @@ Tap **`🔊 Test Voice`** inside Tripod Mode first to confirm your phone speaker
 
 ## 6. Uploading to GitHub / Cloudflare Pages
 
-1. Unzip **`packsnap-android-v15.5-4tab.zip`** or **`packsnap-iphone-v15.5-4tab.zip`**.
+1. Unzip **`packsnap-android-v15.6-4tab.zip`** or **`packsnap-iphone-v15.6-4tab.zip`**.
 2. Upload lowercase **`index.html`** and **`README.md`** right at the root of your repo (no subfolders).
-3. Wait **~30 seconds** for Cloudflare Pages to deploy, then refresh your phone and confirm **`v15.5 Android`** or **`v15.5 iPhone`** in the top bar.
+3. Wait **~30 seconds** for Cloudflare Pages to deploy, then refresh your phone and confirm **`v15.6 Android`** or **`v15.6 iPhone`** in the top bar.
 4. Keep **one consistent URL per phone** so saved data stays in one place.

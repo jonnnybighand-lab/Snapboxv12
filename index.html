@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- PackSnap v15.5 Android -->
+  <!-- PackSnap v15.6 iPhone -->
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v15.5 Android)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v15.6 iPhone)</title>
   <meta name="theme-color" content="#4f46e5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -519,6 +519,11 @@ svg{flex-shrink:0}
 .space-y-2\.5 > :not([hidden]) ~ :not([hidden]){margin-top:0.625rem}
 @media (min-width:768px){.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
+
+/* iPhone Safari safe-area padding */
+body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+header.sticky{padding-top:env(safe-area-inset-top)}
+#tripodModal{padding-top:calc(env(safe-area-inset-top) + 8px);padding-bottom:calc(env(safe-area-inset-bottom) + 12px)}
 /* PackSnap v14.5 Hands-Free Tripod Mode & Quick Dictation */
 @keyframes psTripodFlash{0%{opacity:0.75}100%{opacity:0}}
 .tp-flash{position:absolute;inset:0;background:#ffffff;pointer-events:none;opacity:0}
@@ -729,6 +734,30 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 }
 .ps-home-btn-dark:hover{background:rgba(51,65,85,1)}
 
+
+/* PackSnap v15.6 Handwriting / Sketch Pad inside Snap Notes */
+.sn-handwrite-btn{
+  height:32px;padding:0 11px;border-radius:9999px;font-size:11px;font-weight:700;
+  display:inline-flex;align-items:center;gap:5px;
+  background:#fef3c7;color:#92400e;border:1px solid #fcd34d;transition:all 0.15s ease;cursor:pointer;
+}
+.sn-handwrite-btn:hover{background:#fde68a}
+.dark .sn-handwrite-btn{background:rgba(245,158,11,0.2);color:#fde68a;border-color:rgba(251,191,36,0.45)}
+#psHandwriteModal{z-index:112 !important}
+#psHwCanvasWrap{
+  position:relative;width:100%;height:min(54vh, 420px);border-radius:16px;overflow:hidden;
+  border:2px solid #cbd5e1;background:#ffffff;touch-action:none;
+}
+#psHwCanvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+.ps-hw-chip{
+  height:32px;padding:0 10px;border-radius:9999px;font-size:11.5px;font-weight:700;
+  border:1px solid #cbd5e1;background:#f8fafc;color:#334155;cursor:pointer;display:inline-flex;align-items:center;gap:5px;
+}
+.dark .ps-hw-chip{border-color:#334155;background:#1e293b;color:#e2e8f0}
+.ps-hw-chip.active{background:#4f46e5;color:#ffffff;border-color:#4f46e5}
+.ps-hw-swatch{width:26px;height:26px;border-radius:9999px;border:2px solid #cbd5e1;cursor:pointer;padding:0}
+.ps-hw-swatch.active{border-color:#4f46e5;transform:scale(1.12);box-shadow:0 0 0 2px rgba(79,70,229,0.3)}
+
 </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
@@ -754,7 +783,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
           </svg>
         </div>
         <div class="leading-tight">
-          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v15.5 Android</span></div>
+          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v15.6 iPhone</span></div>
           <div class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Storage Inventory &amp; Declutter</div>
         </div>
       </button>
@@ -1833,7 +1862,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 
         <!-- Big Safari / iOS Resume Listening Button (shown when paused/blocked while running) -->
         <div id="tpResumeWrap" class="hidden space-y-1.5 text-center">
-          <button id="tpResumeMicBtn" type="button" class="w-full h-14 rounded-2xl bg-indigo-600 hover:bg-indigo-500 border border-indigo-400 text-white font-bold text-lg shadow-lg">Tap to Resume Listening</button>
+          <button id="tpResumeMicBtn" type="button" class="w-full h-16 rounded-2xl bg-indigo-600 hover:bg-indigo-500 border-2 border-indigo-300 text-white font-bold text-xl shadow-lg">Tap to Speak / Resume</button>
           <div id="tpSafariTip" class="text-xs text-amber-300">iPhone Safari pauses continuous listening — tap the button above to resume anytime.</div>
         </div>
 
@@ -1942,11 +1971,11 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 
           <div class="space-y-1.5">
             <div class="flex items-center justify-between gap-2 flex-wrap">
-              <span id="snDictateStatus" class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Type below or tap Dictate to speak notes</span>
-              <button id="snDictateBtn" type="button" class="sn-dictate-btn" data-active="false">
+              <span id="snDictateStatus" class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Type below, tap ✍️ Handwrite, or tap Dictate</span>
+              <div class="flex items-center gap-1.5 flex-wrap"><button id="snHandwriteBtn" type="button" class="sn-handwrite-btn" title="Open handwriting / sketch pad">✍️ Handwrite</button><button id="snDictateBtn" type="button" class="sn-dictate-btn" data-active="false">
                 <span class="sn-dictate-dot"></span>
                 <span id="snDictateBtnLabel">Dictate</span>
-              </button>
+              </button></div>
             </div>
             <textarea id="snPageBodyInput" class="sn-notebook-area" placeholder="Write ideas, receipt totals, checklists, or notes from today... (auto-saves as you type)"></textarea>
           </div>
@@ -1954,10 +1983,10 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
           <!-- Attached Photos -->
           <div class="space-y-2 pt-1 border-t border-slate-200 dark:border-slate-800">
             <div class="flex items-center justify-between gap-2 flex-wrap">
-              <div class="text-xs font-bold text-slate-700 dark:text-slate-200">Photos (<span id="snPhotoCount">0</span>)</div>
+              <div class="text-xs font-bold text-slate-700 dark:text-slate-200">Photos &amp; Sketches (<span id="snPhotoCount">0</span>)</div>
               <div class="flex items-center gap-1.5">
                 <button id="snSnapPhotoBtn" type="button" class="h-8 px-3 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">Snap Photo</button>
-                <button id="snUploadPhotoBtn" type="button" class="h-8 px-3 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold">Add from Gallery</button>
+                <button id="snUploadPhotoBtn" type="button" class="h-8 px-3 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold">Add Photo</button>
               </div>
             </div>
             <div id="snPhotosGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
@@ -6549,6 +6578,26 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         }, 350);
       }
 
+            window.psSaveHandwritingToActiveNote = async function(dataUrl) {
+        if (!dataUrl) return;
+        const page = (typeof getActiveSnapNotePage === 'function' ? getActiveSnapNotePage() : null) || getOrCreateTodayNotePage();
+        if (!page) return;
+        if (!Array.isArray(page.photos)) page.photos = [];
+        page.photos.push({
+          id: uid('nph'),
+          dataUrl,
+          kind: 'handwriting',
+          createdAt: new Date().toISOString()
+        });
+        if (!Array.isArray(page.tags)) page.tags = [];
+        if (!page.tags.includes('Handwriting')) page.tags.push('Handwriting');
+        page.updatedAt = new Date().toISOString();
+        await persistData();
+        renderSnapNotesModal();
+        renderSnapNotesCard();
+        showToast('Saved handwriting sketch to this page!', 'success');
+      };
+
       function renderSnapNotesModal() {
         ensureNotebookArray();
         const allSorted = getSortedNotebookPages();
@@ -6791,7 +6840,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 
         try {
           snRecStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          const mimeCandidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'];
+          const mimeCandidates = ['audio/mp4', 'audio/aac', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg'];
           let chosenMime = '';
           for (const m of mimeCandidates) {
             try {
@@ -6970,13 +7019,14 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
       });
 
       // v14.5 Hands-Free Tripod Mode & Snap Notes Dictation
-      const SpeechRecCtor = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+      const SpeechRecCtor = window.webkitSpeechRecognition || window.SpeechRecognition || null;
       let tpRunning = false;
       let tpFacing = 'environment';
       let tpStream = null;
       let tpRec = null;
       let tpWakeLock = null;
       let tpRestartTimer = null;
+      let tpAutoRetryUsed = false;
       let tpActiveBoxId = '__inbox__';
       let tpSpeakOn = true;
       let tpChimeOn = true;
@@ -7926,6 +7976,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
             document.getElementById('tpTranscriptBox').textContent = `Listening: "${interim.trim()}"`;
           }
           if (finalStr.trim()) {
+            tpAutoRetryUsed = false;
             parseTripodCommand(finalStr.trim());
           }
         };
@@ -7933,13 +7984,10 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
           if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
             updateTpMicBadge('Mic Blocked', false);
             if (resumeWrap) resumeWrap.classList.remove('hidden');
-            document.getElementById('tpFeedbackLine').textContent = 'Microphone permission blocked. Allow mic access and tap Resume.';
-          } else if (tpRunning && ev.error !== 'aborted') {
-            // Android Chrome continuous loop: quietly retry on transient errors (no-speech, network)
-            clearTimeout(tpRestartTimer);
-            tpRestartTimer = setTimeout(() => {
-              if (tpRunning) startTpRecognition();
-            }, 320);
+            document.getElementById('tpFeedbackLine').textContent = 'Microphone permission blocked. Allow mic access in Safari Settings and tap Speak / Resume.';
+          } else if (tpRunning) {
+            updateTpMicBadge('Tap to Resume', false);
+            if (resumeWrap) resumeWrap.classList.remove('hidden');
           }
         };
         rec.onend = () => {
@@ -7947,11 +7995,22 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
             updateTpMicBadge('Mic Off', false);
             return;
           }
-          // Auto-restart seamlessly for hands-free Android Chrome tripod operation
-          clearTimeout(tpRestartTimer);
-          tpRestartTimer = setTimeout(() => {
-            if (tpRunning) startTpRecognition();
-          }, 260);
+          if (!tpAutoRetryUsed) {
+            tpAutoRetryUsed = true;
+            clearTimeout(tpRestartTimer);
+            tpRestartTimer = setTimeout(() => {
+              if (!tpRunning) return;
+              try {
+                startTpRecognition();
+              } catch (e) {
+                updateTpMicBadge('Tap to Resume', false);
+                if (resumeWrap) resumeWrap.classList.remove('hidden');
+              }
+            }, 350);
+          } else {
+            updateTpMicBadge('Tap to Resume', false);
+            if (resumeWrap) resumeWrap.classList.remove('hidden');
+          }
         };
         try {
           rec.start();
@@ -8028,7 +8087,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         const st = document.getElementById('snDictateStatus');
         if (btn) btn.setAttribute('data-active', 'false');
         if (lbl) lbl.textContent = 'Dictate';
-        if (st) st.textContent = 'Type below or tap Dictate to speak notes';
+        if (st) st.textContent = 'Type below, tap ✍️ Handwrite, or tap Dictate';
       }
 
       function toggleSnDictation() {
@@ -8229,21 +8288,21 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         <div>
           <div class="flex items-center gap-2">
             <h2 class="text-base font-extrabold text-slate-900 dark:text-white">PackSnap Quick Guide</h2>
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-50 dark:bg-indigo-500/20 text-brand-700 dark:text-indigo-200">v15.5 Android</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-50 dark:bg-indigo-500/20 text-brand-700 dark:text-indigo-200">v15.6 iPhone</span>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400">100% offline plain-English instructions &amp; cheat sheet</p>
         </div>
         <button type="button" data-go-home="1" class="ps-home-btn" title="Back to Home screen" aria-label="Go to Home screen">🏠 Home</button> <button id="closePsHelpModalBtn" type="button" class="h-9 px-3.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200">Close</button>
       </div>
       <div class="p-4 overflow-y-auto space-y-2.5">
-        <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 text-xs text-emerald-900 dark:text-emerald-100">
-          <strong>Your Build: v15.5 Android (Chrome)</strong> — Tuned for dedicated tripod packing with nonstop auto-restart voice listening, automatic <strong>Screen Wake Lock</strong>, rear camera default, and <code>audio/webm</code> voice memos.
+        <div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800/70 text-xs text-indigo-900 dark:text-indigo-100">
+          <strong>Your Build: v15.6 iPhone (Safari)</strong> — Tuned with <code>webkitSpeechRecognition</code>, a large <strong>Tap to Speak / Resume</strong> bar if Safari pauses listening, <code>audio/mp4</code> voice memos, inline camera safety (<code>playsinline muted</code>), and iOS notch/home-bar safe-area padding.
         </div>
 
         <details data-help-sec="home">
           <summary>Home Screen Map</summary>
           <div class="ps-help-body space-y-1.5">
-            <p>• Use the 4-tab bottom bar (<strong>Boxes</strong>, <strong>Capture</strong>, <strong>Notes</strong>, <strong>Tools</strong>). Check the top badge (<strong>v15.5 Android</strong>) and the save pill: <strong>Saving…</strong> / <strong>Saved on device</strong>.</p>
+            <p>• Use the 4-tab bottom bar (<strong>Boxes</strong>, <strong>Capture</strong>, <strong>Notes</strong>, <strong>Tools</strong>). Check the top badge (<strong>v15.6 iPhone</strong>) and the save pill: <strong>Saving…</strong> / <strong>Saved on device</strong>.</p>
             <p>• Use <strong>Quick Snap</strong> for instant camera capture, <strong>Tripod Mode</strong> for hands-free voice packing, <strong>Scan Items</strong> for multi-photo/video scanning, and <strong>New Box</strong> to create storage bins.</p>
             <p>• Tap <strong>Backup</strong> in the top header anytime to download a JSON backup file.</p>
           </div>
@@ -8263,14 +8322,14 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
           <div class="ps-help-body space-y-1.5">
             <p>• Kept <strong>completely separate</strong> from physical inventory counts, box totals, Est. Value sums, and CSV exports.</p>
             <p>• Tap <strong>+ New Page</strong> or <strong>Open Notebook</strong> to flip pages (<strong>&larr; Older</strong> / <strong>Newer &rarr;</strong> / <strong>All Pages</strong>), filter by tag (Idea, Receipt, Handwriting, Note, Voice), or delete with confirmation.</p>
-            <p>• Mix typed notes (auto-saved as you type), <strong>Dictate</strong> (speak straight onto the page), <strong>Snap Photo</strong> / <strong>Add from Gallery</strong>, and offline <strong>Record Memo</strong> audio.</p>
+            <p>• Mix typed notes (auto-saved as you type), <strong>✍️ Handwrite</strong> (finger, Apple Pencil, or S Pen sketch pad with blank/lined paper, colors, eraser &amp; undo), <strong>Dictate</strong>, <strong>Snap Photo</strong> / <strong>Add Photo</strong>, and offline <strong>Record Memo</strong> audio.</p>
           </div>
         </details>
 
         <details data-help-sec="tripod">
           <summary>Tripod Mode &amp; Voice Command Cheat Sheet</summary>
           <div class="ps-help-body space-y-2">
-            <p>On <strong>Android Chrome</strong>, voice listening restarts automatically for nonstop hands-free packing and Screen Wake Lock keeps your phone awake while Tripod Mode is open.</p>
+            <p>On <strong>iPhone Safari</strong>, if the browser pauses listening, tap the large <strong>Tap to Speak / Resume</strong> bar anytime. Allow Camera &amp; Mic under iPhone Settings → Safari if blocked.</p>
             <div class="space-y-1 bg-white dark:bg-slate-950 p-2.5 rounded-lg border border-slate-200 dark:border-slate-800">
               <p><strong>Snap &amp; name:</strong> <em>&ldquo;Capture phone to Box 1&rdquo;</em>, <em>&ldquo;Save toothpaste to Box one&rdquo;</em>, <em>&ldquo;Add blue screwdriver to Box 1&rdquo;</em>, <em>&ldquo;Save ceramic mug&rdquo;</em>, <em>&ldquo;Put extension cord in Garage&rdquo;</em>, <em>&ldquo;This is a tape measure&rdquo;</em></p>
               <p><strong>Bare snap:</strong> <em>&ldquo;Snap&rdquo;</em>, <em>&ldquo;Save&rdquo;</em>, <em>&ldquo;Photo&rdquo;</em>, <em>&ldquo;Take picture&rdquo;</em></p>
@@ -8703,6 +8762,252 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
       // Bottom Boxes tab always acts as Home even if already on Boxes with a modal open
       const bottomBoxesBtn = document.querySelector('#v15BottomNav [data-v15-tab="boxes"]');
       if (bottomBoxesBtn) bottomBoxesBtn.addEventListener('click', () => psGoHome());
+
+    })();
+  </script>
+
+  <!-- PackSnap v15.6 Offline Handwriting / Sketch Pad Modal -->
+  <div id="psHandwriteModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="w-full max-w-2xl bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden max-h-[94vh]">
+      <div class="flex items-center justify-between gap-2 px-4 py-3 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <h2 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">✍️ Handwrite / Sketch</h2>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Draw with finger, Apple Pencil, or S Pen — saves right onto this page</p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" data-go-home="1" class="ps-home-btn" title="Back to Home screen">🏠 Home</button>
+          <button id="closePsHandwriteBtn" type="button" class="h-8 px-3 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold">Cancel</button>
+        </div>
+      </div>
+
+      <div class="p-3 sm:p-4 space-y-3 overflow-y-auto">
+        <!-- Toolbar -->
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-1.5">
+            <button type="button" class="ps-hw-swatch active" data-hw-color="#0f172a" style="background:#0f172a" title="Black ink" aria-label="Black ink"></button>
+            <button type="button" class="ps-hw-swatch" data-hw-color="#1d4ed8" style="background:#1d4ed8" title="Blue ink" aria-label="Blue ink"></button>
+            <button type="button" class="ps-hw-swatch" data-hw-color="#dc2626" style="background:#dc2626" title="Red ink" aria-label="Red ink"></button>
+            <button id="psHwEraserBtn" type="button" class="ps-hw-chip" data-active="false">Eraser</button>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" class="ps-hw-chip" data-hw-size="2">Fine</button>
+            <button type="button" class="ps-hw-chip active" data-hw-size="4.5">Medium</button>
+            <button type="button" class="ps-hw-chip" data-hw-size="8.5">Thick</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-1.5">
+            <button id="psHwPaperBlankBtn" type="button" class="ps-hw-chip">Blank</button>
+            <button id="psHwPaperLinedBtn" type="button" class="ps-hw-chip active">Lined</button>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="psHwUndoBtn" type="button" class="ps-hw-chip">Undo</button>
+            <button id="psHwClearBtn" type="button" class="ps-hw-chip">Clear</button>
+          </div>
+        </div>
+
+        <!-- Drawing Canvas -->
+        <div id="psHwCanvasWrap">
+          <canvas id="psHwCanvas"></canvas>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button id="psHwCancelFooterBtn" type="button" class="h-10 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold">Cancel</button>
+          <button id="psHwSaveBtn" type="button" class="h-10 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm">Save to Page</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+
+      // PackSnap v15.6 Offline Handwriting / Sketch Pad Controller
+      let hwColor = '#0f172a';
+      let hwSize = 4.5;
+      let hwEraser = false;
+      let hwLined = true;
+      let hwStrokes = []; // array of { color, size, eraser, pts: [{x,y}] }
+      let hwCurrentStroke = null;
+      let hwDrawing = false;
+
+      function hwGetCtx() {
+        const c = document.getElementById('psHwCanvas');
+        return c ? { canvas: c, ctx: c.getContext('2d') } : null;
+      }
+
+      function hwResizeCanvas() {
+        const wrap = document.getElementById('psHwCanvasWrap');
+        const info = hwGetCtx();
+        if (!wrap || !info) return;
+        const rect = wrap.getBoundingClientRect();
+        const w = Math.max(280, Math.round(rect.width));
+        const h = Math.max(220, Math.round(rect.height));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        info.canvas.width = w * dpr;
+        info.canvas.height = h * dpr;
+        info.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        hwRedraw();
+      }
+
+      function hwDrawPaperBg(ctx, w, h) {
+        ctx.save();
+        ctx.fillStyle = '#fffdf7';
+        ctx.fillRect(0, 0, w, h);
+        if (hwLined) {
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 1;
+          for (let y = 38; y < h - 12; y += 32) {
+            ctx.beginPath();
+            ctx.moveTo(0, y + 0.5);
+            ctx.lineTo(w, y + 0.5);
+            ctx.stroke();
+          }
+          // Subtle margin line
+          ctx.strokeStyle = '#fca5a5';
+          ctx.beginPath();
+          ctx.moveTo(36.5, 0);
+          ctx.lineTo(36.5, h);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function hwRedraw() {
+        const info = hwGetCtx();
+        if (!info) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = info.canvas.width / dpr;
+        const h = info.canvas.height / dpr;
+        const ctx = info.ctx;
+        hwDrawPaperBg(ctx, w, h);
+        hwStrokes.forEach(st => {
+          if (!st.pts || st.pts.length === 0) return;
+          ctx.save();
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.lineWidth = st.eraser ? Math.max(16, st.size * 3.2) : st.size;
+          ctx.strokeStyle = st.eraser ? '#fffdf7' : st.color;
+          ctx.beginPath();
+          ctx.moveTo(st.pts[0].x, st.pts[0].y);
+          if (st.pts.length === 1) {
+            ctx.lineTo(st.pts[0].x + 0.1, st.pts[0].y + 0.1);
+          } else {
+            for (let i = 1; i < st.pts.length; i++) {
+              ctx.lineTo(st.pts[i].x, st.pts[i].y);
+            }
+          }
+          ctx.stroke();
+          ctx.restore();
+        });
+      }
+
+      function hwOpenModal() {
+        const m = document.getElementById('psHandwriteModal');
+        if (!m) return;
+        hwStrokes = [];
+        hwCurrentStroke = null;
+        hwDrawing = false;
+        m.classList.remove('hidden');
+        setTimeout(hwResizeCanvas, 40);
+      }
+
+      function hwCloseModal() {
+        const m = document.getElementById('psHandwriteModal');
+        if (m) m.classList.add('hidden');
+        hwDrawing = false;
+        hwCurrentStroke = null;
+      }
+
+      function hwPoint(ev, canvas) {
+        const r = canvas.getBoundingClientRect();
+        return { x: ev.clientX - r.left, y: ev.clientY - r.top };
+      }
+
+      const hwCanvas = document.getElementById('psHwCanvas');
+      if (hwCanvas) {
+        hwCanvas.addEventListener('pointerdown', (ev) => {
+          ev.preventDefault();
+          try { hwCanvas.setPointerCapture(ev.pointerId); } catch (e) {}
+          hwDrawing = true;
+          const pt = hwPoint(ev, hwCanvas);
+          hwCurrentStroke = { color: hwColor, size: hwSize, eraser: hwEraser, pts: [pt] };
+          hwStrokes.push(hwCurrentStroke);
+          hwRedraw();
+        });
+        hwCanvas.addEventListener('pointermove', (ev) => {
+          if (!hwDrawing || !hwCurrentStroke) return;
+          ev.preventDefault();
+          hwCurrentStroke.pts.push(hwPoint(ev, hwCanvas));
+          hwRedraw();
+        });
+        const stopDraw = () => { hwDrawing = false; hwCurrentStroke = null; };
+        hwCanvas.addEventListener('pointerup', stopDraw);
+        hwCanvas.addEventListener('pointercancel', stopDraw);
+        hwCanvas.addEventListener('pointerleave', stopDraw);
+      }
+
+      document.querySelectorAll('[data-hw-color]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          hwColor = btn.getAttribute('data-hw-color');
+          hwEraser = false;
+          document.querySelectorAll('[data-hw-color]').forEach(b => b.classList.toggle('active', b === btn));
+          const er = document.getElementById('psHwEraserBtn');
+          if (er) er.classList.remove('active');
+        });
+      });
+      document.querySelectorAll('[data-hw-size]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          hwSize = parseFloat(btn.getAttribute('data-hw-size')) || 4.5;
+          document.querySelectorAll('[data-hw-size]').forEach(b => b.classList.toggle('active', b === btn));
+        });
+      });
+      const hwEraserBtn = document.getElementById('psHwEraserBtn');
+      if (hwEraserBtn) hwEraserBtn.addEventListener('click', () => {
+        hwEraser = !hwEraser;
+        hwEraserBtn.classList.toggle('active', hwEraser);
+      });
+      const hwBlankBtn = document.getElementById('psHwPaperBlankBtn');
+      const hwLinedBtn = document.getElementById('psHwPaperLinedBtn');
+      if (hwBlankBtn && hwLinedBtn) {
+        hwBlankBtn.addEventListener('click', () => { hwLined = false; hwBlankBtn.classList.add('active'); hwLinedBtn.classList.remove('active'); hwRedraw(); });
+        hwLinedBtn.addEventListener('click', () => { hwLined = true; hwLinedBtn.classList.add('active'); hwBlankBtn.classList.remove('active'); hwRedraw(); });
+      }
+      const hwUndoBtn = document.getElementById('psHwUndoBtn');
+      if (hwUndoBtn) hwUndoBtn.addEventListener('click', () => { hwStrokes.pop(); hwRedraw(); });
+      const hwClearBtn = document.getElementById('psHwClearBtn');
+      if (hwClearBtn) hwClearBtn.addEventListener('click', () => { hwStrokes = []; hwRedraw(); });
+
+      const hwOpenBtn = document.getElementById('snHandwriteBtn');
+      if (hwOpenBtn) hwOpenBtn.addEventListener('click', hwOpenModal);
+      const hwCloseTop = document.getElementById('closePsHandwriteBtn');
+      if (hwCloseTop) hwCloseTop.addEventListener('click', hwCloseModal);
+      const hwCloseFoot = document.getElementById('psHwCancelFooterBtn');
+      if (hwCloseFoot) hwCloseFoot.addEventListener('click', hwCloseModal);
+
+      // Save drawing directly into the active Snap Notes page's photos array (with kind: 'handwriting')
+      const hwSaveBtn = document.getElementById('psHwSaveBtn');
+      if (hwSaveBtn) hwSaveBtn.addEventListener('click', () => {
+        const info = hwGetCtx();
+        if (!info) return;
+        if (hwStrokes.length === 0) {
+          hwCloseModal();
+          return;
+        }
+        const dataUrl = info.canvas.toDataURL('image/png');
+        if (typeof window.psSaveHandwritingToActiveNote === 'function') {
+          window.psSaveHandwritingToActiveNote(dataUrl);
+        }
+        hwCloseModal();
+      });
+
+      // Expose clean close for universal psGoHome()
+      const origGoHome = window.psGoHome;
+      window.psGoHome = function() {
+        hwCloseModal();
+        if (typeof origGoHome === 'function') origGoHome();
+      };
 
     })();
   </script>
