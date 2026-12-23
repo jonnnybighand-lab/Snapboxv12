@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- PackSnap v15.2 iPhone -->
+  <!-- PackSnap v15.3 iPhone -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v15.2 iPhone)</title>
+  <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v15.3 iPhone)</title>
   <meta name="theme-color" content="#4f46e5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -691,6 +691,21 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 #tpConfirmBanner.undo{background:rgba(217,119,6,0.97) !important;border-color:#fde68a !important}
 #tpConfirmBanner.info{background:rgba(67,56,202,0.96) !important;border-color:#a5b4fc !important}
 
+
+/* PackSnap v15.3 Early-Frame Lock Pill & Full-Screen Shutter Flash */
+@keyframes psFullShutter{0%{opacity:0.92}35%{opacity:0.65}100%{opacity:0}}
+#tpFullScreenFlash{position:fixed;inset:0;z-index:120;background:#ffffff;pointer-events:none;opacity:0}
+#tpFullScreenFlash.run{animation:psFullShutter 0.32s ease-out}
+#tpFrameLockBadge{
+  position:absolute;top:10px;right:10px;z-index:11;
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 9px;border-radius:9999px;font-size:11px;font-weight:800;
+  background:rgba(15,23,42,0.82);color:#e2e8f0;border:1px solid rgba(148,163,184,0.45);
+  opacity:0;transform:scale(0.95);pointer-events:none;transition:opacity 0.14s ease, transform 0.14s ease;
+}
+#tpFrameLockBadge.show{opacity:1;transform:scale(1);background:rgba(5,150,105,0.92);border-color:#6ee7b7;color:#ffffff}
+#tpFrameLockDot{width:7px;height:7px;border-radius:9999px;background:#6ee7b7}
+
 </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
@@ -716,7 +731,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
           </svg>
         </div>
         <div class="leading-tight">
-          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v15.2 iPhone</span></div>
+          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v15.3 iPhone</span></div>
           <div class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Storage Inventory &amp; Declutter</div>
         </div>
       </button>
@@ -1774,6 +1789,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
           <video id="tpVideo" playsinline muted autoplay class="w-full h-full object-cover" style="max-height:42vh"></video>
           <div id="tpFlash" class="tp-flash"></div>
           <div id="tpConfirmBanner" aria-live="assertive"></div>
+          <div id="tpFrameLockBadge"><span id="tpFrameLockDot"></span><span>Frame locked</span></div>
           <div id="tpCamPlaceholder" class="text-center p-6 text-slate-400 text-sm">
             Camera preview appears here when you tap <strong>Start Tripod Mode</strong>.
           </div>
@@ -1811,6 +1827,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
             <button id="tpToggleChimeBtn" type="button" class="tp-toggle-chip" data-on="true">Chime: ON</button>
             <button id="tpToggleAiBtn" type="button" class="tp-toggle-chip" data-on="false">AI Auto-Label: OFF</button>
             <button id="tpTestVoiceBtn" type="button" class="tp-toggle-chip" data-on="false">🔊 Test Voice</button>
+            <button id="tpToggleFlashBtn" type="button" class="tp-toggle-chip" data-on="true">⚡ Flash: ON</button>
           </div>
         </div>
 
@@ -6852,7 +6869,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
       document.getElementById('inboxModal').addEventListener('click', e => { if (e.target.id === 'inboxModal') closeInboxModal(); });
       document.getElementById('inboxSnapAnotherBtn').addEventListener('click', () => document.getElementById('inputQuickSnap').click());
       document.getElementById('inboxScanSelectedBtn').addEventListener('click', () => sendInboxSnapsToScan(Array.from(selectedInboxIds)));
-      document.getElementById('quickSnapBigBtn').addEventListener('click', () => document.getElementById('inputQuickSnap').click());
+      document.getElementById('quickSnapBigBtn').addEventListener('click', () => { flashTpShutter(); document.getElementById('inputQuickSnap').click(); });
       document.getElementById('quickSnapOpenInboxBtn').addEventListener('click', () => { closeQuickSnapModal(); openInboxModal(); });
       document.getElementById('closeQuickSnapModalBtn').addEventListener('click', closeQuickSnapModal);
       document.getElementById('quickSnapNoteInput').addEventListener('input', () => saveQsNoteDraft(false));
@@ -7019,23 +7036,96 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         return b ? b.name : 'Unsorted Inbox';
       }
 
-      function flashTpShutter() {
-        const fl = document.getElementById('tpFlash');
-        if (!fl) return;
-        fl.classList.remove('run');
-        void fl.offsetWidth;
-        fl.classList.add('run');
+            let tpFlashOn = true;
+      let tpBackupFrameDataUrl = null;
+      let tpSpeechLockedFrame = null;
+      let tpFrameBufferTimer = null;
+
+      function setTpFrameLockVisible(show) {
+        const el = document.getElementById('tpFrameLockBadge');
+        if (!el) return;
+        el.classList.toggle('show', Boolean(show));
       }
 
-      function captureTpFrameDataUrl() {
+      function grabTpLiveFrameOnly() {
         const video = document.getElementById('tpVideo');
         if (!video || !video.videoWidth || !video.videoHeight) return null;
         try {
-          flashTpShutter();
           return resizeImageToDataUrl(video, 640, 0.78);
         } catch (e) {
           return null;
         }
+      }
+
+      function startTpFrameBuffer() {
+        stopTpFrameBuffer();
+        tpFrameBufferTimer = setInterval(() => {
+          if (!tpRunning || tpIsSpeaking) return;
+          const fr = grabTpLiveFrameOnly();
+          if (fr) tpBackupFrameDataUrl = fr;
+        }, 600);
+      }
+
+      function stopTpFrameBuffer() {
+        if (tpFrameBufferTimer) {
+          clearInterval(tpFrameBufferTimer);
+          tpFrameBufferTimer = null;
+        }
+      }
+
+      function lockTpSpeechFrame() {
+        if (tpSpeechLockedFrame) return;
+        const fr = grabTpLiveFrameOnly() || tpBackupFrameDataUrl;
+        if (fr) {
+          tpSpeechLockedFrame = fr;
+          setTpFrameLockVisible(true);
+        }
+      }
+
+      function resetTpSpeechFrame() {
+        tpSpeechLockedFrame = null;
+        setTpFrameLockVisible(false);
+      }
+
+      function pulseTpRearTorch() {
+        if (!tpFlashOn || !tpStream) return;
+        try {
+          const track = tpStream.getVideoTracks && tpStream.getVideoTracks()[0];
+          if (!track || typeof track.getCapabilities !== 'function' || typeof track.applyConstraints !== 'function') return;
+          const caps = track.getCapabilities() || {};
+          if (!caps.torch) return;
+          track.applyConstraints({ advanced: [{ torch: true }] }).then(() => {
+            setTimeout(() => {
+              try {
+                track.applyConstraints({ advanced: [{ torch: false }] }).catch(() => {});
+              } catch (e) {}
+            }, 210);
+          }).catch(() => {});
+        } catch (e) {}
+      }
+
+      function flashTpShutter() {
+        if (!tpFlashOn) return;
+        const fl = document.getElementById('tpFlash');
+        if (fl) {
+          fl.classList.remove('run');
+          void fl.offsetWidth;
+          fl.classList.add('run');
+        }
+        const full = document.getElementById('tpFullScreenFlash');
+        if (full) {
+          full.classList.remove('run');
+          void full.offsetWidth;
+          full.classList.add('run');
+        }
+        pulseTpRearTorch();
+      }
+
+      function captureTpFrameDataUrl() {
+        flashTpShutter();
+        const chosen = tpSpeechLockedFrame || tpBackupFrameDataUrl || grabTpLiveFrameOnly();
+        resetTpSpeechFrame();
+        return chosen || null;
       }
 
       function getOrCreateTodayNotePage() {
@@ -7624,6 +7714,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         }
 
         // Gentle yellow hint so the user ALWAYS knows the mic heard them
+        resetTpSpeechFrame();
         if (txBox) txBox.textContent = `Heard: "${raw}" — try "Capture <item> to Box 1, used, sell"`;
         if (fb) {
           fb.textContent = 'Not matched — say "Capture <item> to Box 1", "Undo last", or "What\'s in Box 1"';
@@ -7721,8 +7812,12 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
           updateTpMicBadge('Listening…', true);
           if (resumeWrap) resumeWrap.classList.add('hidden');
         };
+        rec.onspeechstart = () => {
+          if (!tpIsSpeaking) lockTpSpeechFrame();
+        };
         rec.onresult = (ev) => {
           if (tpIsSpeaking) return;
+          lockTpSpeechFrame();
           let interim = '';
           let finalStr = '';
           for (let i = ev.resultIndex; i < ev.results.length; i++) {
@@ -7802,11 +7897,14 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         document.getElementById('tpTranscriptBox').textContent = 'Ready — listening for commands…';
         await requestTpWakeLock();
         await startTpCamera();
+        startTpFrameBuffer();
         startTpRecognition();
       }
 
       function stopTripodMode() {
         tpRunning = false;
+        stopTpFrameBuffer();
+        resetTpSpeechFrame();
         const btn = document.getElementById('tpStartStopBtn');
         const lbl = document.getElementById('tpStartStopLabel');
         btn.setAttribute('data-running', 'false');
@@ -8043,7 +8141,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         <div>
           <div class="flex items-center gap-2">
             <h2 class="text-base font-extrabold text-slate-900 dark:text-white">PackSnap Quick Guide</h2>
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-50 dark:bg-indigo-500/20 text-brand-700 dark:text-indigo-200">v15.2 iPhone</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-50 dark:bg-indigo-500/20 text-brand-700 dark:text-indigo-200">v15.3 iPhone</span>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400">100% offline plain-English instructions &amp; cheat sheet</p>
         </div>
@@ -8051,13 +8149,13 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
       </div>
       <div class="p-4 overflow-y-auto space-y-2.5">
         <div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800/70 text-xs text-indigo-900 dark:text-indigo-100">
-          <strong>Your Build: v15.2 iPhone (Safari)</strong> — Tuned with <code>webkitSpeechRecognition</code>, a large <strong>Tap to Speak / Resume</strong> bar if Safari pauses listening, <code>audio/mp4</code> voice memos, inline camera safety (<code>playsinline muted</code>), and iOS notch/home-bar safe-area padding.
+          <strong>Your Build: v15.3 iPhone (Safari)</strong> — Tuned with <code>webkitSpeechRecognition</code>, a large <strong>Tap to Speak / Resume</strong> bar if Safari pauses listening, <code>audio/mp4</code> voice memos, inline camera safety (<code>playsinline muted</code>), and iOS notch/home-bar safe-area padding.
         </div>
 
         <details data-help-sec="home">
           <summary>Home Screen Map</summary>
           <div class="ps-help-body space-y-1.5">
-            <p>• Use the 4-tab bottom bar (<strong>Boxes</strong>, <strong>Capture</strong>, <strong>Notes</strong>, <strong>Tools</strong>). Check the top badge (<strong>v15.2 iPhone</strong>) and the save pill: <strong>Saving…</strong> / <strong>Saved on device</strong>.</p>
+            <p>• Use the 4-tab bottom bar (<strong>Boxes</strong>, <strong>Capture</strong>, <strong>Notes</strong>, <strong>Tools</strong>). Check the top badge (<strong>v15.3 iPhone</strong>) and the save pill: <strong>Saving…</strong> / <strong>Saved on device</strong>.</p>
             <p>• Use <strong>Quick Snap</strong> for instant camera capture, <strong>Tripod Mode</strong> for hands-free voice packing, <strong>Scan Items</strong> for multi-photo/video scanning, and <strong>New Box</strong> to create storage bins.</p>
             <p>• Tap <strong>Backup</strong> in the top header anytime to download a JSON backup file.</p>
           </div>
@@ -8093,6 +8191,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
               <p><strong>Undo &amp; check box:</strong> <em>&ldquo;Undo last&rdquo;</em>, <em>&ldquo;What&rsquo;s in Box 1?&rdquo;</em></p>
               <p><strong>Add to Snap Notes:</strong> <em>&ldquo;Add to my notes buy label tape&rdquo;</em>, <em>&ldquo;Note to self check batteries&rdquo;</em>, <em>&ldquo;Remember to measure shelf&rdquo;</em></p>
             </div>
+            <p>• <strong>Early-Frame Capture &amp; Flash:</strong> PackSnap locks your camera photo the moment you start speaking (look for <strong>Frame locked</strong>) so you don&rsquo;t have to freeze while it finishes listening. Toggle <strong>Flash: ON</strong> for a bright white full-screen shutter flash + chime on every snap (Android Chrome also pulses the real back LED flash when supported; iPhone Safari restricts web apps from firing the real back LED flash, so iPhone uses the screen flash + chime).</p>
             <p>• Use <strong>Flip Cam</strong> to switch cameras, <strong>Voice Confirm</strong> / <strong>Chime</strong> to toggle feedback, and keep <strong>AI Auto-Label</strong> OFF for instant zero-wait local saves (turn ON only if you saved a Gemini API key).</p>
           </div>
         </details>
@@ -8440,5 +8539,6 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 
     })();
   </script>
+  <div id="tpFullScreenFlash" aria-hidden="true"></div>
 </body>
 </html>

@@ -1,6 +1,6 @@
-# PackSnap v15.2 (4-Tab Edition) — User Manual & Quick-Reference Cheat Sheet
+# PackSnap v15.3 (4-Tab Edition) — User Manual & Quick-Reference Cheat Sheet
 
-PackSnap v15.2 is a clean, thumb-friendly **4-tab redesign** of your private, single-file storage inventory, declutter organizer, and notebook app (`index.html`). All of your boxes, items, photos, Snap Notes, and voice memos save directly on your device using the **exact same database and JSON backup format as v14.6**, so you can try v15.2 alongside your working v14.6 fallback anytime.
+PackSnap v15.3 is a clean, thumb-friendly **4-tab redesign** of your private, single-file storage inventory, declutter organizer, and notebook app (`index.html`). All of your boxes, items, photos, Snap Notes, and voice memos save directly on your device using the **exact same database and JSON backup format as v14.6**, so you can try v15.3 alongside your working v14.6 fallback anytime.
 
 ---
 
@@ -13,15 +13,15 @@ PackSnap v15.2 is a clean, thumb-friendly **4-tab redesign** of your private, si
 | **Notes** | Full-screen **Snap Notes** (*Ideas, Receipts & Voice Memos*) journal/ledger with pages, tags, typed notes, photos, voice memos, and **Dictate**. |
 | **Tools** | Declutter lists (**Keep / Sell / Donate / Dump / Untouched 6+ mo**), **QR & Barcode Labels** (`Scan Label`, `Labels`), **CSV Exports**, **Backup (JSON)**, **Import / Merge Backup (JSON)**, **AI / Cloud Settings**, **Light / Dark**, live on-device storage readout, and **Open PackSnap Quick Guide**. |
 
-**Minimal Top Bar:** Just **PackSnap**, your build badge (**`v15.2 Android`** or **`v15.2 iPhone`**), the live **`Saving…` / `Saved on device`** pill, and the built-in offline **`?`** Help button.
+**Minimal Top Bar:** Just **PackSnap**, your build badge (**`v15.3 Android`** or **`v15.3 iPhone`**), the live **`Saving…` / `Saved on device`** pill, and the built-in offline **`?`** Help button.
 
 ---
 
 ## 2. Android vs. iPhone Build Summary
 
-| Feature | **`v15.2 Android`** (`packsnap-android-v15.2-4tab.zip`) | **`v15.2 iPhone`** (`packsnap-iphone-v15.2-4tab.zip`) |
+| Feature | **`v15.3 Android`** (`packsnap-android-v15.3-4tab.zip`) | **`v15.3 iPhone`** (`packsnap-iphone-v15.3-4tab.zip`) |
 | --- | --- | --- |
-| **Header badge** | `v15.2 Android` | `v15.2 iPhone` |
+| **Header badge** | `v15.3 Android` | `v15.3 iPhone` |
 | **Best browser** | Android Chrome (great for a dedicated tripod phone) | iPhone Safari |
 | **Tripod Mode mic** | Continuous auto-restart after pauses & transient errors | `webkitSpeechRecognition` with one gentle auto-restart + big **Tap to Speak / Resume** bar |
 | **Screen awake** | Screen Wake Lock enabled automatically while Tripod Mode is open | Wake Lock where supported + `playsinline muted` inline camera previews |
@@ -38,7 +38,9 @@ Tap **`?`** in the top header to open the **PackSnap Quick Guide** anytime offli
 
 ## 4. Voice Command Cheat Sheet (Capture → Tripod Mode)
 
-Tap **`🔊 Test Voice`** inside Tripod Mode first to confirm your phone speaker volume and voice readback! Every saved item triggers a **green confirmation banner** over the camera, a crisp chime, and **spoken readback** (*"Saved phone to Box 1"*).
+Tap **`🔊 Test Voice`** inside Tripod Mode first to confirm your phone speaker volume and voice readback! Every saved item triggers a **bright full-screen white shutter flash** (plus a real rear LED torch pulse on supported **Android Chrome** devices; iPhone Safari restricts web apps from firing the real back LED flash, so iPhone uses the screen flash + chime), a **green confirmation banner**, a crisp chime, and **spoken readback** (*"Saved phone to Box 1"*).
+
+**Early-Frame Capture (no need to freeze!):** As soon as you start speaking, Tripod Mode grabs and locks your camera frame in memory (look for the **`Frame locked`** pill). When your voice command finishes 1–1.5 seconds later, PackSnap saves that locked early frame so the item is always in the photo even if you already started setting it down! Toggle **`⚡ Flash: ON`** anytime inside Tripod Mode.
 
 | Action | Phrases to Say | Examples |
 | --- | --- | --- |
@@ -53,7 +55,7 @@ Tap **`🔊 Test Voice`** inside Tripod Mode first to confirm your phone speaker
 
 ---
 
-## 5. Auto-Save, Backups & Switching Between v14.6 ↔ v15.2 / Android ↔ iPhone
+## 5. Auto-Save, Backups & Switching Between v14.6 ↔ v15.3 / Android ↔ iPhone
 
 - **Same format as v14.6:** IndexedDB (`packsnap_db`), `localStorage` fallback, `notebookPages`, and JSON Backup / Safe Merge are **100% identical**.
 - **Moving or merging data:** Open **Tools → Backup (JSON)** on one phone/site, open that `.json` file on the other, and tap **Tools → Import / Merge Backup (JSON)** → **Merge with Current Data (Recommended)**.
@@ -63,7 +65,7 @@ Tap **`🔊 Test Voice`** inside Tripod Mode first to confirm your phone speaker
 
 ## 6. Uploading to GitHub / Cloudflare Pages
 
-1. Unzip **`packsnap-android-v15.2-4tab.zip`** or **`packsnap-iphone-v15.2-4tab.zip`**.
+1. Unzip **`packsnap-android-v15.3-4tab.zip`** or **`packsnap-iphone-v15.3-4tab.zip`**.
 2. Upload lowercase **`index.html`** and **`README.md`** right at the root of your repo (no subfolders).
-3. Wait **~30 seconds** for Cloudflare Pages to deploy, then refresh your phone and confirm **`v15.2 Android`** or **`v15.2 iPhone`** in the top bar.
+3. Wait **~30 seconds** for Cloudflare Pages to deploy, then refresh your phone and confirm **`v15.3 Android`** or **`v15.3 iPhone`** in the top bar.
 4. Keep **one consistent URL per phone** so saved data stays in one place.
