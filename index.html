@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- PackSnap v14.4 -->
+  <!-- PackSnap v14.5 iPhone -->
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v14.4)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v14.5 iPhone)</title>
   <meta name="theme-color" content="#4f46e5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -519,6 +519,22 @@ svg{flex-shrink:0}
 .space-y-2\.5 > :not([hidden]) ~ :not([hidden]){margin-top:0.625rem}
 @media (min-width:768px){.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
+
+/* iPhone Safari safe-area padding */
+body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+header.sticky{padding-top:env(safe-area-inset-top)}
+#tripodModal{padding-top:calc(env(safe-area-inset-top) + 8px);padding-bottom:calc(env(safe-area-inset-bottom) + 12px)}
+/* PackSnap v14.5 Hands-Free Tripod Mode & Quick Dictation */
+@keyframes psTripodFlash{0%{opacity:0.75}100%{opacity:0}}
+.tp-flash{position:absolute;inset:0;background:#ffffff;pointer-events:none;opacity:0}
+.tp-flash.run{animation:psTripodFlash 0.28s ease-out}
+.tp-toggle-chip{height:34px;padding:0 11px;border-radius:9999px;font-size:12px;font-weight:700;border:1px solid rgba(148,163,184,0.45);background:rgba(30,41,59,0.9);color:#cbd5e1;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.tp-toggle-chip[data-on="true"]{background:#0d9488;border-color:#2dd4bf;color:#ffffff}
+.sn-dictate-btn{height:32px;padding:0 11px;border-radius:9999px;font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:5px;background:#eef2ff;color:#4338ca;border:1px solid #c7d2fe;transition:all 0.15s ease}
+.dark .sn-dictate-btn{background:rgba(79,70,229,0.2);color:#c7d2fe;border-color:rgba(99,102,241,0.5)}
+.sn-dictate-btn[data-active="true"]{background:#e11d48;border-color:#fb7185;color:#ffffff}
+.sn-dictate-dot{width:7px;height:7px;border-radius:9999px;background:currentColor}
+.sn-dictate-btn[data-active="true"] .sn-dictate-dot{animation:psSavePulse 0.85s ease-in-out infinite}
 /* PackSnap v14.4 Pinned Snap Notes Notebook / Ledger */
 .sn-notebook-area{width:100%;min-height:190px;padding:0.9rem 1rem;border-radius:0.9rem;border:1px solid #cbd5e1;background:#fffdf7;color:#0f172a;font-size:15px;line-height:1.7;resize:vertical;font-family:inherit}
 .dark .sn-notebook-area{background:#0f172a;border-color:#334155;color:#f1f5f9}
@@ -586,7 +602,7 @@ svg{flex-shrink:0}
           </svg>
         </div>
         <div class="leading-tight">
-          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v14.4</span></div>
+          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v14.5 iPhone</span></div>
           <div class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Storage Inventory &amp; Declutter</div>
         </div>
       </button>
@@ -736,6 +752,10 @@ svg{flex-shrink:0}
           <button id="homeQuickSnapBtn" type="button" class="flex-1 sm:flex-none h-12 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition-colors" title="Snap a photo instantly to Unsorted Inbox (sort later)">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z" /></svg>
             Quick Snap
+          </button>
+          <button id="homeTripodModeBtn" type="button" class="flex-1 sm:flex-none h-12 px-4 rounded-xl text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition-colors" style="background:#0f766e" title="Hands-Free Tripod Mode (voice snap &amp; notes)">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3" /></svg>
+            Tripod Mode
           </button>
           <button id="homeScanBtn" type="button" class="flex-1 sm:flex-none h-12 px-5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-sm shadow-brand-600/25 transition-colors">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -1614,6 +1634,84 @@ svg{flex-shrink:0}
   </div>
 
   <!-- MODAL: Image Lightbox -->
+  <!-- MODAL: Hands-Free Tripod Mode (v14.5) -->
+  <div id="tripodModal" class="hidden fixed inset-0 flex flex-col text-white" style="z-index:90;background:#020617">
+    <!-- Top Header -->
+    <div class="flex items-center justify-between gap-2 px-4 py-3 border-b border-slate-800 shrink-0" style="background:#0f172a">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 flex-wrap">
+          <h2 class="text-base sm:text-lg font-bold tracking-tight">Hands-Free Tripod Mode</h2>
+          <span id="tpWakeBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">Wake Lock: off</span>
+        </div>
+        <div id="tpSubStatus" class="text-xs text-slate-400">Tap Start to turn on camera &amp; voice commands</div>
+      </div>
+      <button id="closeTripodModalBtn" type="button" class="h-10 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-bold text-white shrink-0">Close</button>
+    </div>
+
+    <!-- Main Scrollable High-Contrast Body -->
+    <div class="flex-1 overflow-y-auto p-3 sm:p-5">
+      <div class="max-w-3xl mx-auto space-y-4">
+        <!-- Camera Preview -->
+        <div class="relative rounded-2xl overflow-hidden border border-slate-700 bg-black flex items-center justify-center" style="min-height:220px;max-height:42vh">
+          <video id="tpVideo" playsinline muted autoplay class="w-full h-full object-cover" style="max-height:42vh"></video>
+          <div id="tpFlash" class="tp-flash"></div>
+          <div id="tpCamPlaceholder" class="text-center p-6 text-slate-400 text-sm">
+            Camera preview appears here when you tap <strong>Start Tripod Mode</strong>.
+          </div>
+          <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5 flex-wrap">
+            <span id="tpListeningBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-900/85 text-slate-300 border border-slate-700">Mic Off</span>
+          </div>
+          <button id="tpFlipCamBtn" type="button" class="absolute top-2.5 right-2.5 h-9 px-3 rounded-xl bg-slate-900/85 hover:bg-slate-800 text-xs font-bold border border-slate-600 text-white">Flip Cam</button>
+        </div>
+
+        <!-- Primary One-Tap Controls -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <button id="tpStartStopBtn" type="button" class="flex-1 h-14 px-5 rounded-2xl font-bold text-lg text-white shadow-lg transition-colors flex items-center justify-center gap-2" style="background:#059669" data-running="false">
+            <span id="tpStartStopLabel">Start Tripod Mode</span>
+          </button>
+          <button id="tpManualSnapBtn" type="button" class="h-14 px-5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-base shrink-0">Snap Now</button>
+        </div>
+
+        <!-- Big Safari / iOS Resume Listening Button (shown when paused/blocked while running) -->
+        <div id="tpResumeWrap" class="hidden space-y-1.5 text-center">
+          <button id="tpResumeMicBtn" type="button" class="w-full h-16 rounded-2xl bg-indigo-600 hover:bg-indigo-500 border-2 border-indigo-300 text-white font-bold text-xl shadow-lg">Tap to Speak / Resume</button>
+          <div id="tpSafariTip" class="text-xs text-amber-300">iPhone Safari pauses continuous listening — tap the button above to resume anytime.</div>
+        </div>
+
+        <!-- Active Target Box + Inline Quick Create + Toggles -->
+        <div class="p-3.5 rounded-2xl border border-slate-700 space-y-3" style="background:#0f172a">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-xs font-semibold uppercase tracking-wide text-slate-400">Active Box:</span>
+              <select id="tpTargetBoxSelect" class="h-10 px-3 rounded-xl bg-slate-800 border border-slate-600 text-sm font-bold text-white focus:outline-none"></select>
+            </div>
+            <button id="tpCreateMissingBoxBtn" type="button" class="hidden h-9 px-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold"></button>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button id="tpToggleSpeakBtn" type="button" class="tp-toggle-chip" data-on="true">Voice Confirm: ON</button>
+            <button id="tpToggleChimeBtn" type="button" class="tp-toggle-chip" data-on="true">Chime: ON</button>
+            <button id="tpToggleAiBtn" type="button" class="tp-toggle-chip" data-on="false">AI Auto-Label: OFF</button>
+          </div>
+        </div>
+
+        <!-- Big Live Transcript Box -->
+        <div class="p-4 rounded-2xl border border-slate-700" style="background:#0f172a">
+          <div class="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-1">Live Transcript</div>
+          <div id="tpTranscriptBox" class="text-xl sm:text-2xl font-bold text-white leading-snug" style="min-height:2.5rem">Waiting to start…</div>
+          <div id="tpFeedbackLine" class="text-sm font-semibold text-emerald-400 mt-1.5"></div>
+        </div>
+
+        <!-- Recent Saved Log (last 5 actions) -->
+        <div class="p-4 rounded-2xl border border-slate-700" style="background:#0f172a">
+          <div class="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-2">Recent Saved Log</div>
+          <ul id="tpRecentLog" class="space-y-1.5 text-sm text-slate-200">
+            <li class="text-slate-500 italic">No captures yet this session.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL: Snap Notes (Chronological Notebook / Ledger) -->
   <div id="snapNotesModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4" style="z-index:72">
     <div class="modal-pop bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
@@ -1680,7 +1778,14 @@ svg{flex-shrink:0}
             </div>
           </div>
 
-          <div>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span id="snDictateStatus" class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Type below or tap Dictate to speak notes</span>
+              <button id="snDictateBtn" type="button" class="sn-dictate-btn" data-active="false">
+                <span class="sn-dictate-dot"></span>
+                <span id="snDictateBtnLabel">Dictate</span>
+              </button>
+            </div>
             <textarea id="snPageBodyInput" class="sn-notebook-area" placeholder="Write ideas, receipt totals, checklists, or notes from today... (auto-saves as you type)"></textarea>
           </div>
 
@@ -6470,7 +6575,7 @@ svg{flex-shrink:0}
 
         try {
           snRecStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          const mimeCandidates = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg'];
+          const mimeCandidates = ['audio/mp4', 'audio/aac', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg'];
           let chosenMime = '';
           for (const m of mimeCandidates) {
             try {
@@ -6637,6 +6742,8 @@ svg{flex-shrink:0}
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'hidden') {
           flushAllPendingWrites();
+        } else if (typeof tpRunning !== 'undefined' && tpRunning) {
+          requestTpWakeLock();
         }
       });
       window.addEventListener('pagehide', () => {
@@ -6645,6 +6752,669 @@ svg{flex-shrink:0}
       window.addEventListener('beforeunload', () => {
         flushAllPendingWrites();
       });
+
+      // v14.5 Hands-Free Tripod Mode & Snap Notes Dictation
+      const SpeechRecCtor = window.webkitSpeechRecognition || window.SpeechRecognition || null;
+      let tpRunning = false;
+      let tpFacing = 'environment';
+      let tpStream = null;
+      let tpRec = null;
+      let tpWakeLock = null;
+      let tpRestartTimer = null;
+      let tpAutoRetryUsed = false;
+      let tpActiveBoxId = '__inbox__';
+      let tpSpeakOn = true;
+      let tpChimeOn = true;
+      let tpAiOn = false;
+      let tpPendingCreateBoxName = '';
+      let tpLogEntries = [];
+      let snDictRec = null;
+      let snDictActive = false;
+
+      function playTpChime() {
+        if (!tpChimeOn) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(1174, ctx.currentTime + 0.08);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.18);
+          setTimeout(() => { try { ctx.close(); } catch (e) {} }, 250);
+        } catch (e) {}
+      }
+
+      function tpSpeak(msg) {
+        const fb = document.getElementById('tpFeedbackLine');
+        if (fb) fb.textContent = msg;
+        if (!tpSpeakOn) return;
+        try {
+          if (typeof speakText === 'function') speakText(msg, true);
+        } catch (e) {}
+      }
+
+      function addTpLog(text) {
+        const timeStr = new Date().toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+        tpLogEntries.unshift({ text, timeStr });
+        if (tpLogEntries.length > 5) tpLogEntries = tpLogEntries.slice(0, 5);
+        const ul = document.getElementById('tpRecentLog');
+        if (!ul) return;
+        ul.innerHTML = tpLogEntries.map(row =>
+          `<li class="flex items-center justify-between gap-2 py-1 border-b border-slate-800 last:border-0"><span class="font-semibold text-white">${esc(row.text)}</span><span class="text-xs text-slate-400 tabular-nums shrink-0">${esc(row.timeStr)}</span></li>`
+        ).join('');
+      }
+
+      function renderTpBoxSelect() {
+        const sel = document.getElementById('tpTargetBoxSelect');
+        if (!sel) return;
+        const exists = tpActiveBoxId === '__inbox__' || data.boxes.some(b => b.id === tpActiveBoxId);
+        if (!exists) tpActiveBoxId = '__inbox__';
+        sel.innerHTML = `<option value="__inbox__">Unsorted Inbox</option>` +
+          data.boxes.map(b => `<option value="${esc(b.id)}">${esc(b.name)}${b.code ? ' (' + esc(b.code) + ')' : ''}</option>`).join('');
+        sel.value = tpActiveBoxId;
+      }
+
+      function getTpActiveBoxLabel() {
+        if (tpActiveBoxId === '__inbox__') return 'Unsorted Inbox';
+        const b = getBoxById(tpActiveBoxId);
+        return b ? b.name : 'Unsorted Inbox';
+      }
+
+      function flashTpShutter() {
+        const fl = document.getElementById('tpFlash');
+        if (!fl) return;
+        fl.classList.remove('run');
+        void fl.offsetWidth;
+        fl.classList.add('run');
+      }
+
+      function captureTpFrameDataUrl() {
+        const video = document.getElementById('tpVideo');
+        if (!video || !video.videoWidth || !video.videoHeight) return null;
+        try {
+          flashTpShutter();
+          return resizeImageToDataUrl(video, 640, 0.78);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function getOrCreateTodayNotePage() {
+        ensureNotebookArray();
+        const todayKey = new Date().toISOString().slice(0, 10);
+        let page = data.notebookPages.find(p => (p.createdAt || '').slice(0, 10) === todayKey);
+        if (!page) {
+          const now = new Date().toISOString();
+          const dateLabel = new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+          page = {
+            id: uid('np'),
+            title: `Notes — ${dateLabel}`,
+            body: '',
+            tags: ['Note', 'Voice'],
+            photos: [],
+            audioMemos: [],
+            createdAt: now,
+            updatedAt: now
+          };
+          data.notebookPages.push(page);
+        }
+        return page;
+      }
+
+      function findBoxBySpoken(rawName) {
+        const needle = (rawName || '').trim().toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+        if (!needle) return null;
+        if (needle === 'inbox' || needle === 'unsorted' || needle === 'unsorted inbox') return '__inbox__';
+        // Exact match on name or code
+        let match = data.boxes.find(b =>
+          (b.name || '').toLowerCase() === needle ||
+          (b.code || '').toLowerCase() === needle
+        );
+        if (match) return match.id;
+        // Partial match (e.g., "box 1" matches "Kitchen Box 1")
+        match = data.boxes.find(b => (b.name || '').toLowerCase().includes(needle));
+        if (match) return match.id;
+        return null;
+      }
+
+      function hideMissingBoxPrompt() {
+        tpPendingCreateBoxName = '';
+        const btn = document.getElementById('tpCreateMissingBoxBtn');
+        if (btn) btn.classList.add('hidden');
+      }
+
+      function showMissingBoxPrompt(boxName) {
+        tpPendingCreateBoxName = boxName;
+        const btn = document.getElementById('tpCreateMissingBoxBtn');
+        if (btn) {
+          btn.textContent = `+ Create "${boxName}"`;
+          btn.classList.remove('hidden');
+        }
+      }
+
+      async function enrichItemWithAiBackground(itemId, imgDataUrl) {
+        if (!tpAiOn || !settings.apiKey || !settings.apiKey.trim() || !imgDataUrl) return;
+        try {
+          const base64 = imgDataUrl.split(',')[1];
+          if (!base64) return;
+          const model = settings.model || 'gemini-3.5-flash-lite';
+          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(settings.apiKey.trim())}`;
+          const resp = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{
+                parts: [
+                  { text: 'Return ONLY a JSON object with keys "category" (one of General, Kitchen, Clothing, Electronics, Books & Media, Tools, Decor, Fragile, Documents) and "notes" (brief 5-10 word description of the object in the photo).' },
+                  { inline_data: { mime_type: 'image/jpeg', data: base64 } }
+                ]
+              }]
+            })
+          });
+          if (!resp.ok) return;
+          const json = await resp.json();
+          const txt = json && json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts && json.candidates[0].content.parts[0] && json.candidates[0].content.parts[0].text;
+          if (!txt) return;
+          const m = txt.match(/\{[\s\S]*\}/);
+          if (!m) return;
+          const parsed = JSON.parse(m[0]);
+          const target = data.items.find(i => i.id === itemId);
+          if (!target) return;
+          if (parsed.category && CATEGORIES.includes(parsed.category)) target.category = parsed.category;
+          if (parsed.notes && !target.notes) target.notes = String(parsed.notes).trim();
+          await persistData();
+          renderStats();
+        } catch (e) {}
+      }
+
+      async function saveTpItem(itemName, targetBoxOverride) {
+        const cleanName = (itemName || '').trim();
+        const thumbDataUrl = captureTpFrameDataUrl();
+        const targetId = targetBoxOverride || tpActiveBoxId || '__inbox__';
+        const now = new Date().toISOString();
+
+        if (targetId === '__inbox__') {
+          ensureInboxArray();
+          data.unsortedInbox.unshift({
+            id: uid('sn'),
+            thumbDataUrl: thumbDataUrl || '',
+            apiDataUrl: thumbDataUrl || '',
+            note: cleanName || 'Tripod Quick Snap',
+            createdAt: now
+          });
+          await persistData();
+          renderInboxBanner();
+          playTpChime();
+          const logMsg = cleanName ? `Saved ${cleanName} → Unsorted Inbox` : 'Snapped photo → Unsorted Inbox';
+          addTpLog(logMsg);
+          tpSpeak(cleanName ? `Saved ${cleanName} to Unsorted Inbox.` : 'Snapped to Unsorted Inbox.');
+          return;
+        }
+
+        const box = getBoxById(targetId);
+        const boxLabel = box ? box.name : 'Unsorted Inbox';
+        if (!box) {
+          return saveTpItem(cleanName, '__inbox__');
+        }
+        const finalName = cleanName || 'Quick Snap Item';
+        const newItem = {
+          id: uid('it'),
+          boxId: box.id,
+          name: finalName,
+          qty: 1,
+          category: 'General',
+          status: 'keep',
+          packed: true,
+          notes: 'Captured in Tripod Mode',
+          thumb: thumbDataUrl || null,
+          createdAt: now
+        };
+        data.items.unshift(newItem);
+        if (!box.coverThumb && thumbDataUrl) box.coverThumb = thumbDataUrl;
+        await persistData();
+        renderStats();
+        playTpChime();
+        addTpLog(`Saved ${finalName} → ${boxLabel}`);
+        tpSpeak(cleanName ? `Saved ${finalName} to ${boxLabel}.` : `Snapped to ${boxLabel}.`);
+        if (tpAiOn && thumbDataUrl) {
+          enrichItemWithAiBackground(newItem.id, thumbDataUrl);
+        }
+      }
+
+      async function saveTpNote(noteText) {
+        const cleanText = (noteText || '').trim();
+        if (!cleanText) return;
+        const page = getOrCreateTodayNotePage();
+        const t = new Date().toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+        const line = `• [${t}] ${cleanText}`;
+        page.body = page.body ? `${page.body.trimEnd()}
+${line}` : line;
+        if (!Array.isArray(page.tags)) page.tags = [];
+        if (!page.tags.includes('Voice')) page.tags.push('Voice');
+        page.updatedAt = new Date().toISOString();
+        await persistData();
+        renderSnapNotesCard();
+        if (!document.getElementById('snapNotesModal').classList.contains('hidden')) renderSnapNotesModal();
+        playTpChime();
+        addTpLog(`Added note → ${cleanText.slice(0, 48)}`);
+        tpSpeak(`Added to Snap Notes: ${cleanText}.`);
+      }
+
+      function parseTripodCommand(rawTranscript) {
+        const raw = (rawTranscript || '').trim();
+        if (!raw) return;
+        const lower = raw.toLowerCase().replace(/[.!?]+$/, '').trim();
+        const txBox = document.getElementById('tpTranscriptBox');
+        if (txBox) txBox.textContent = `You said: "${raw}"`;
+
+        // 1. Voice-to-Snap-Notes
+        const notePrefixes = [
+          'add to my notes',
+          'add to snap notes',
+          'add to notes',
+          'note to self',
+          'take a note',
+          'remember to'
+        ];
+        for (const pfx of notePrefixes) {
+          if (lower.startsWith(pfx)) {
+            let body = raw.slice(pfx.length).replace(/^[\s:,-]+/, '').trim();
+            if (pfx === 'remember to' && body) body = 'Remember to ' + body;
+            if (body) {
+              hideMissingBoxPrompt();
+              saveTpNote(body);
+              return;
+            }
+          }
+        }
+
+        // 2. Switch active box
+        const switchMatch = lower.match(/^(?:switch to|go to|active box|open box|select)\s+(.+)$/) ||
+                            lower.match(/^((?:box|bin|tote|crate|shelf)\s+\w+)$/);
+        if (switchMatch && !lower.startsWith('add ') && !lower.startsWith('put ')) {
+          const targetPhrase = switchMatch[1].trim();
+          const foundId = findBoxBySpoken(targetPhrase);
+          if (foundId) {
+            tpActiveBoxId = foundId;
+            renderTpBoxSelect();
+            hideMissingBoxPrompt();
+            playTpChime();
+            const lbl = getTpActiveBoxLabel();
+            addTpLog(`Active box → ${lbl}`);
+            tpSpeak(`Switched to ${lbl}.`);
+          } else {
+            const niceName = targetPhrase.replace(/\w/g, c => c.toUpperCase());
+            showMissingBoxPrompt(niceName);
+            tpSpeak(`${niceName} doesn't exist yet. Tap Create ${niceName} to add it.`);
+          }
+          return;
+        }
+
+        // 3. Snap & name item with destination ("add <item> to <box>", "put <item> in <box>")
+        const addToMatch = raw.match(/^(?:add|put)\s+(.+?)\s+(?:to|in|into)\s+(.+?)[.!?]*$/i);
+        if (addToMatch) {
+          const itemName = addToMatch[1].trim();
+          const boxPhrase = addToMatch[2].trim();
+          const foundId = findBoxBySpoken(boxPhrase);
+          if (foundId) {
+            tpActiveBoxId = foundId;
+            renderTpBoxSelect();
+            hideMissingBoxPrompt();
+            saveTpItem(itemName, foundId);
+          } else {
+            const niceName = boxPhrase.replace(/\w/g, c => c.toUpperCase());
+            showMissingBoxPrompt(niceName);
+            saveTpItem(itemName, tpActiveBoxId);
+          }
+          return;
+        }
+
+        // 4. Bare snap commands
+        if (/^(?:snap|save|photo|take picture|take a picture|capture)$/.test(lower)) {
+          hideMissingBoxPrompt();
+          saveTpItem('', tpActiveBoxId);
+          return;
+        }
+
+        // 5. Snap & name item into active box
+        const namedMatch = raw.match(/^(?:save|snap|this is a|this is an|this is|add)\s+(.+?)[.!?]*$/i);
+        if (namedMatch && namedMatch[1].trim()) {
+          hideMissingBoxPrompt();
+          saveTpItem(namedMatch[1].trim(), tpActiveBoxId);
+          return;
+        }
+
+        // Gentle hint if unrecognized
+        const fb = document.getElementById('tpFeedbackLine');
+        if (fb) fb.textContent = 'Try: "snap coffee mug", "box 1", or "add to notes ..."';
+      }
+
+      async function requestTpWakeLock() {
+        const badge = document.getElementById('tpWakeBadge');
+        try {
+          if ('wakeLock' in navigator && navigator.wakeLock.request) {
+            tpWakeLock = await navigator.wakeLock.request('screen');
+            if (badge) badge.textContent = 'Wake Lock: ON';
+            tpWakeLock.addEventListener('release', () => {
+              if (badge) badge.textContent = 'Wake Lock: off';
+            });
+          } else {
+            if (badge) badge.textContent = 'Wake Lock: unsupported';
+          }
+        } catch (e) {
+          if (badge) badge.textContent = 'Wake Lock: unavailable';
+        }
+      }
+
+      function releaseTpWakeLock() {
+        if (tpWakeLock) {
+          try { tpWakeLock.release(); } catch (e) {}
+          tpWakeLock = null;
+        }
+        const badge = document.getElementById('tpWakeBadge');
+        if (badge) badge.textContent = 'Wake Lock: off';
+      }
+
+      async function startTpCamera() {
+        if (tpStream) {
+          try { tpStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+          tpStream = null;
+        }
+        const video = document.getElementById('tpVideo');
+        const ph = document.getElementById('tpCamPlaceholder');
+        try {
+          tpStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: tpFacing }, width: { ideal: 1280 }, height: { ideal: 720 } },
+            audio: false
+          });
+          video.srcObject = tpStream;
+          await video.play().catch(() => {});
+          if (ph) ph.classList.add('hidden');
+        } catch (e) {
+          if (ph) {
+            ph.textContent = 'Camera unavailable — voice commands & Snap Notes still work.';
+            ph.classList.remove('hidden');
+          }
+        }
+      }
+
+      function stopTpCamera() {
+        if (tpStream) {
+          try { tpStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+          tpStream = null;
+        }
+        const video = document.getElementById('tpVideo');
+        if (video) video.srcObject = null;
+        const ph = document.getElementById('tpCamPlaceholder');
+        if (ph) ph.classList.remove('hidden');
+      }
+
+      function updateTpMicBadge(stateText, active) {
+        const b = document.getElementById('tpListeningBadge');
+        if (!b) return;
+        b.textContent = stateText;
+        b.style.background = active ? '#059669' : 'rgba(15,23,42,0.85)';
+        b.style.color = active ? '#ffffff' : '#cbd5e1';
+      }
+
+      function startTpRecognition() {
+        const resumeWrap = document.getElementById('tpResumeWrap');
+        if (!SpeechRecCtor) {
+          updateTpMicBadge('Mic Unsupported', false);
+          document.getElementById('tpFeedbackLine').textContent = 'Voice recognition is unavailable in this browser. Use Snap Now instead.';
+          return;
+        }
+        if (tpRec) {
+          try { tpRec.onend = null; tpRec.stop(); } catch (e) {}
+          tpRec = null;
+        }
+        const rec = new SpeechRecCtor();
+        tpRec = rec;
+        rec.lang = 'en-US';
+        rec.continuous = true;
+        rec.interimResults = true;
+        const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent || '');
+
+        rec.onstart = () => {
+          updateTpMicBadge('Listening…', true);
+          if (resumeWrap) resumeWrap.classList.add('hidden');
+        };
+        rec.onresult = (ev) => {
+          let interim = '';
+          let finalStr = '';
+          for (let i = ev.resultIndex; i < ev.results.length; i++) {
+            const tr = ev.results[i][0].transcript;
+            if (ev.results[i].isFinal) finalStr += tr + ' ';
+            else interim += tr;
+          }
+          if (interim.trim()) {
+            document.getElementById('tpTranscriptBox').textContent = `Listening: "${interim.trim()}"`;
+          }
+          if (finalStr.trim()) {
+            tpAutoRetryUsed = false;
+            parseTripodCommand(finalStr.trim());
+          }
+        };
+        rec.onerror = (ev) => {
+          if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
+            updateTpMicBadge('Mic Blocked', false);
+            if (resumeWrap) resumeWrap.classList.remove('hidden');
+            document.getElementById('tpFeedbackLine').textContent = 'Microphone permission blocked. Allow mic access in Safari Settings and tap Speak / Resume.';
+          } else if (tpRunning) {
+            updateTpMicBadge('Tap to Resume', false);
+            if (resumeWrap) resumeWrap.classList.remove('hidden');
+          }
+        };
+        rec.onend = () => {
+          if (!tpRunning) {
+            updateTpMicBadge('Mic Off', false);
+            return;
+          }
+          if (!tpAutoRetryUsed) {
+            tpAutoRetryUsed = true;
+            clearTimeout(tpRestartTimer);
+            tpRestartTimer = setTimeout(() => {
+              if (!tpRunning) return;
+              try {
+                startTpRecognition();
+              } catch (e) {
+                updateTpMicBadge('Tap to Resume', false);
+                if (resumeWrap) resumeWrap.classList.remove('hidden');
+              }
+            }, 350);
+          } else {
+            updateTpMicBadge('Tap to Resume', false);
+            if (resumeWrap) resumeWrap.classList.remove('hidden');
+          }
+        };
+        try {
+          rec.start();
+        } catch (e) {
+          updateTpMicBadge('Paused', false);
+          if (resumeWrap) resumeWrap.classList.remove('hidden');
+        }
+      }
+
+      function stopTpRecognition() {
+        clearTimeout(tpRestartTimer);
+        tpRestartTimer = null;
+        if (tpRec) {
+          try { tpRec.onend = null; tpRec.stop(); } catch (e) {}
+          tpRec = null;
+        }
+        updateTpMicBadge('Mic Off', false);
+        const resumeWrap = document.getElementById('tpResumeWrap');
+        if (resumeWrap) resumeWrap.classList.add('hidden');
+      }
+
+      async function startTripodMode() {
+        tpRunning = true;
+        const btn = document.getElementById('tpStartStopBtn');
+        const lbl = document.getElementById('tpStartStopLabel');
+        btn.setAttribute('data-running', 'true');
+        btn.style.background = '#e11d48';
+        lbl.textContent = 'Stop Tripod Mode';
+        document.getElementById('tpSubStatus').textContent = 'Hands-free active — speak a command anytime';
+        document.getElementById('tpTranscriptBox').textContent = 'Ready — listening for commands…';
+        await requestTpWakeLock();
+        await startTpCamera();
+        startTpRecognition();
+      }
+
+      function stopTripodMode() {
+        tpRunning = false;
+        const btn = document.getElementById('tpStartStopBtn');
+        const lbl = document.getElementById('tpStartStopLabel');
+        btn.setAttribute('data-running', 'false');
+        btn.style.background = '#059669';
+        lbl.textContent = 'Start Tripod Mode';
+        document.getElementById('tpSubStatus').textContent = 'Stopped — tap Start to resume';
+        stopTpRecognition();
+        stopTpCamera();
+        releaseTpWakeLock();
+      }
+
+      function openTripodModal() {
+        renderTpBoxSelect();
+        hideMissingBoxPrompt();
+        document.getElementById('tpAiBtn' in document ? 'tpAiBtn' : 'tpToggleAiBtn').setAttribute('data-on', tpAiOn ? 'true' : 'false');
+        document.getElementById('tripodModal').classList.remove('hidden');
+      }
+
+      function closeTripodModal() {
+        stopTripodMode();
+        document.getElementById('tripodModal').classList.add('hidden');
+      }
+
+      // Snap Notes Quick Dictate
+      function stopSnDictation() {
+        snDictActive = false;
+        if (snDictRec) {
+          try { snDictRec.onend = null; snDictRec.stop(); } catch (e) {}
+          snDictRec = null;
+        }
+        const btn = document.getElementById('snDictateBtn');
+        const lbl = document.getElementById('snDictateBtnLabel');
+        const st = document.getElementById('snDictateStatus');
+        if (btn) btn.setAttribute('data-active', 'false');
+        if (lbl) lbl.textContent = 'Dictate';
+        if (st) st.textContent = 'Type below or tap Dictate to speak notes';
+      }
+
+      function toggleSnDictation() {
+        if (snDictActive) {
+          stopSnDictation();
+          return;
+        }
+        const st = document.getElementById('snDictateStatus');
+        if (!SpeechRecCtor) {
+          if (st) st.textContent = 'Voice dictation is not supported in this browser.';
+          showToast('Voice dictation is not supported here.', 'error');
+          return;
+        }
+        const rec = new SpeechRecCtor();
+        snDictRec = rec;
+        snDictActive = true;
+        rec.lang = 'en-US';
+        rec.continuous = true;
+        rec.interimResults = false;
+        document.getElementById('snDictateBtn').setAttribute('data-active', 'true');
+        document.getElementById('snDictateBtnLabel').textContent = 'Stop';
+        if (st) st.textContent = 'Listening… speak to add text to this page';
+
+        rec.onresult = (ev) => {
+          let added = '';
+          for (let i = ev.resultIndex; i < ev.results.length; i++) {
+            if (ev.results[i].isFinal) added += ev.results[i][0].transcript + ' ';
+          }
+          if (added.trim()) {
+            const bodyEl = document.getElementById('snPageBodyInput');
+            if (bodyEl) {
+              bodyEl.value = bodyEl.value ? `${bodyEl.value.trimEnd()} ${added.trim()}` : added.trim();
+              scheduleSnapNoteSave();
+            }
+          }
+        };
+        rec.onerror = () => {
+          stopSnDictation();
+          if (st) st.textContent = 'Mic blocked or stopped — tap Dictate to try again.';
+        };
+        rec.onend = () => {
+          if (snDictActive) stopSnDictation();
+        };
+        try {
+          rec.start();
+        } catch (e) {
+          stopSnDictation();
+        }
+      }
+
+      // Wire Tripod & Dictate listeners
+      document.getElementById('homeTripodModeBtn').addEventListener('click', openTripodModal);
+      document.getElementById('closeTripodModalBtn').addEventListener('click', closeTripodModal);
+      document.getElementById('tpStartStopBtn').addEventListener('click', () => {
+        if (tpRunning) stopTripodMode();
+        else startTripodMode();
+      });
+      document.getElementById('tpManualSnapBtn').addEventListener('click', () => saveTpItem('', tpActiveBoxId));
+      document.getElementById('tpResumeMicBtn').addEventListener('click', () => startTpRecognition());
+      document.getElementById('tpFlipCamBtn').addEventListener('click', async () => {
+        tpFacing = tpFacing === 'environment' ? 'user' : 'environment';
+        if (tpRunning) await startTpCamera();
+      });
+      document.getElementById('tpTargetBoxSelect').addEventListener('change', e => {
+        tpActiveBoxId = e.target.value;
+        hideMissingBoxPrompt();
+      });
+      document.getElementById('tpCreateMissingBoxBtn').addEventListener('click', async () => {
+        if (!tpPendingCreateBoxName) return;
+        const newBox = {
+          id: uid('box'),
+          code: nextBoxCode(),
+          type: 'Box',
+          spot: '',
+          name: tpPendingCreateBoxName,
+          room: 'Storage',
+          notes: 'Created in Tripod Mode',
+          createdAt: new Date().toISOString()
+        };
+        data.boxes.unshift(newBox);
+        tpActiveBoxId = newBox.id;
+        renderTpBoxSelect();
+        hideMissingBoxPrompt();
+        await persistData();
+        renderStats();
+        addTpLog(`Created box → ${newBox.name}`);
+        tpSpeak(`Created and switched to ${newBox.name}.`);
+      });
+      document.getElementById('tpToggleSpeakBtn').addEventListener('click', e => {
+        tpSpeakOn = !tpSpeakOn;
+        e.currentTarget.setAttribute('data-on', tpSpeakOn ? 'true' : 'false');
+        e.currentTarget.textContent = `Voice Confirm: ${tpSpeakOn ? 'ON' : 'OFF'}`;
+      });
+      document.getElementById('tpToggleChimeBtn').addEventListener('click', e => {
+        tpChimeOn = !tpChimeOn;
+        e.currentTarget.setAttribute('data-on', tpChimeOn ? 'true' : 'false');
+        e.currentTarget.textContent = `Chime: ${tpChimeOn ? 'ON' : 'OFF'}`;
+      });
+      document.getElementById('tpToggleAiBtn').addEventListener('click', e => {
+        tpAiOn = !tpAiOn;
+        e.currentTarget.setAttribute('data-on', tpAiOn ? 'true' : 'false');
+        e.currentTarget.textContent = `AI Auto-Label: ${tpAiOn ? 'ON' : 'OFF'}`;
+        if (tpAiOn && (!settings.apiKey || !settings.apiKey.trim())) {
+          showToast('Add a Gemini API key in Settings to use AI Auto-Label.', 'info');
+        }
+      });
+      document.getElementById('snDictateBtn').addEventListener('click', toggleSnDictation);
+      document.getElementById('closeSnapNotesModalBtn').addEventListener('click', stopSnDictation);
 
       // Initialize App (instant paint from localStorage, then safely merge/hydrate IndexedDB)
       ensureInboxArray();
