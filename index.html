@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- PackSnap v15.6 iPhone -->
+  <!-- PackSnap v16.2-TEST iPhone -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v15.6 iPhone)</title>
+  <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v16.2-TEST iPhone)</title>
   <meta name="theme-color" content="#4f46e5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -758,6 +758,41 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 .ps-hw-swatch{width:26px;height:26px;border-radius:9999px;border:2px solid #cbd5e1;cursor:pointer;padding:0}
 .ps-hw-swatch.active{border-color:#4f46e5;transform:scale(1.12);box-shadow:0 0 0 2px rgba(79,70,229,0.3)}
 
+
+/* PackSnap v16.0-TEST Offline Photo Match (Zero AI, 100% On-Device) */
+#psOfflineMatchModal{z-index:113 !important}
+.om-bar-bg{height:7px;border-radius:9999px;background:#e2e8f0;overflow:hidden}
+.dark .om-bar-bg{background:#334155}
+.om-bar-fill{height:100%;border-radius:9999px;background:linear-gradient(90deg,#10b981,#4f46e5);transition:width 0.25s ease}
+.om-match-card{border:1px solid #e2e8f0;border-radius:16px;padding:10px;background:#f8fafc;display:flex;gap:10px;align-items:center}
+.dark .om-match-card{border-color:#334155;background:#0f172a}
+.inbox-match-btn{height:34px;padding:0 9px;border-radius:10px;background:#7c3aed;color:#ffffff;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.inbox-match-btn:hover{background:#6d28d9}
+
+
+/* PackSnap v16.1-TEST Teach This Item (Multi-Angle Offline Training) */
+#psTeachItemModal{z-index:114 !important}
+.teach-angle-slot{
+  border:1.5px dashed #cbd5e1;border-radius:14px;padding:8px;background:#f8fafc;
+  display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;
+}
+.dark .teach-angle-slot{border-color:#475569;background:#0f172a}
+.teach-angle-slot.filled{border-style:solid;border-color:#10b981;background:#ecfdf5}
+.dark .teach-angle-slot.filled{border-color:#059669;background:rgba(16,185,129,0.12)}
+
+
+/* PackSnap v16.2-TEST Super-Simple 2-Step Teach Item Wizard */
+.v162-two-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.v162-big-btn{
+  border-radius:20px;padding:16px 12px;text-align:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  border:1px solid #e2e8f0;background:#ffffff;box-shadow:0 4px 14px rgba(15,23,42,0.05);
+  transition:transform 0.14s ease;cursor:pointer;
+}
+.dark .v162-big-btn{background:#0f172a;border-color:#1e293b}
+.v162-big-btn:active{transform:scale(0.97)}
+#psTeachWizModal{z-index:116 !important}
+
 </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
@@ -783,7 +818,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
           </svg>
         </div>
         <div class="leading-tight">
-          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v15.6 iPhone</span></div>
+          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v16.2-TEST iPhone</span></div>
           <div class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Storage Inventory &amp; Declutter</div>
         </div>
       </button>
@@ -1505,6 +1540,11 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
           <label for="editItemNotes" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Notes / Borrowed By / Moved</label>
           <input id="editItemNotes" type="text" placeholder="e.g., Borrowed by Sam, minor scratch, serial..." class="w-full h-11 px-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/40" />
         </div>
+        <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-800/50 cursor-pointer">
+          <input id="editItemKnownCheck" type="checkbox" class="w-4 h-4 accent-amber-500" />
+          <span class="text-xs font-bold text-amber-900 dark:text-amber-200 flex-1">⭐ Known Item — prioritize offline</span>
+          <button id="editItemTeachBtn" type="button" class="h-7 px-2.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-extrabold shrink-0">🎯 Teach Angles</button>
+        </label>
         <!-- AI Marketplace Listing Helper -->
         <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
           <div class="flex items-center justify-between gap-2">
@@ -3562,6 +3602,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         item.value = rawVal === '' ? null : Math.max(0, parseFloat(rawVal) || 0);
         item.lastUsed = document.getElementById('editItemLastUsed').value || '';
         item.notes = document.getElementById('editItemNotes').value.trim();
+        const kElSave = document.getElementById('editItemKnownCheck'); if (kElSave) item.knownItem = Boolean(kElSave.checked);
         item.status = document.getElementById('editItemStatus').value || 'keep';
         item.packed = item.status === 'keep';
         item.thumb = editingItemTempThumb || null;
@@ -5071,6 +5112,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         document.getElementById('editItemValue').value = (item.value !== undefined && item.value !== null && item.value !== '') ? item.value : '';
         document.getElementById('editItemLastUsed').value = item.lastUsed || '';
         document.getElementById('editItemNotes').value = item.notes || '';
+        const kEl = document.getElementById('editItemKnownCheck'); if (kEl) kEl.checked = Boolean(item.knownItem);
         document.getElementById('listingOutputWrap').classList.add('hidden');
         document.getElementById('listingOutputText').value = '';
         document.getElementById('editItemStatus').value = getItemStatus(item);
@@ -5837,6 +5879,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
           item.value = rawVal === '' ? null : Math.max(0, parseFloat(rawVal) || 0);
           item.lastUsed = document.getElementById('editItemLastUsed').value || '';
           item.notes = document.getElementById('editItemNotes').value.trim();
+        const kElSave = document.getElementById('editItemKnownCheck'); if (kElSave) item.knownItem = Boolean(kElSave.checked);
           item.status = document.getElementById('editItemStatus').value || 'keep'; item.packed = item.status === 'keep';
           item.thumb = editingItemTempThumb || null;
           item.exampleIcon = editingItemTempIcon || null;
@@ -6268,7 +6311,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
               <div class="p-3 space-y-2 flex-1 flex flex-col">
                 <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">${esc(formatInboxTime(sn.createdAt))}</div>
                 <input type="text" class="inbox-note-input w-full h-9 px-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs" placeholder="Quick note (optional)..." value="${esc(sn.note || '')}" data-snid="${esc(sn.id)}" />
-                <button type="button" class="inbox-save-direct-btn" data-snid="${esc(sn.id)}" title="Save straight to box without AI scan">Save to Box</button><button type="button" class="inbox-scan-one-btn mt-auto w-full h-9 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold" data-snid="${esc(sn.id)}">Scan &amp; Assign</button>
+                <button type="button" class="inbox-match-btn" data-snid="${esc(sn.id)}" title="Match against saved items offline (no AI)">Match Offline</button><button type="button" class="inbox-save-direct-btn" data-snid="${esc(sn.id)}" title="Save straight to box without AI scan">Save to Box</button><button type="button" class="inbox-scan-one-btn mt-auto w-full h-9 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold" data-snid="${esc(sn.id)}">Scan &amp; Assign</button>
               </div>
             </div>
           `;
@@ -6312,6 +6355,12 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
             renderInboxBanner();
             renderInboxModal();
             showToast('Snap deleted.');
+          });
+        });
+        grid.querySelectorAll('.inbox-match-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const sn = data.unsortedInbox.find(x => x.id === btn.dataset.snid);
+            if (sn && window.psOpenOfflineMatch) window.psOpenOfflineMatch(sn.thumbDataUrl || sn.apiDataUrl, sn.id);
           });
         });
         grid.querySelectorAll('.inbox-save-direct-btn').forEach(btn => {
@@ -6597,6 +6646,757 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         renderSnapNotesCard();
         showToast('Saved handwriting sketch to this page!', 'success');
       };
+
+            // PackSnap v16.0-TEST Pure On-Device Visual Fingerprint Engine (Zero AI / Zero Network)
+      const offlineFpCache = new Map();
+      let omCandidateDataUrl = '';
+      let omSourceInboxId = null;
+
+      function computeDHashAndHistFromPixels(gray9x8, rgba32x32) {
+        // 1. 64-bit dHash from 9x8 grayscale array (72 numbers)
+        let bits = '';
+        for (let y = 0; y < 8; y++) {
+          for (let x = 0; x < 8; x++) {
+            const left = gray9x8[y * 9 + x];
+            const right = gray9x8[y * 9 + (x + 1)];
+            bits += left > right ? '1' : '0';
+          }
+        }
+        // Pack 64 bits to 16-char hex string
+        let hex = '';
+        for (let i = 0; i < 64; i += 4) {
+          hex += parseInt(bits.slice(i, i + 4), 2).toString(16);
+        }
+
+        // 2. 48-bin normalized RGB color histogram (16 bins per channel)
+        const hist = new Array(48).fill(0);
+        const pxCount = rgba32x32.length / 4;
+        for (let i = 0; i < rgba32x32.length; i += 4) {
+          const rBin = Math.min(15, rgba32x32[i] >> 4);
+          const gBin = Math.min(15, rgba32x32[i + 1] >> 4);
+          const bBin = Math.min(15, rgba32x32[i + 2] >> 4);
+          hist[rBin]++;
+          hist[16 + gBin]++;
+          hist[32 + bBin]++;
+        }
+        const denom = pxCount || 1;
+        for (let j = 0; j < 48; j++) hist[j] = Number((hist[j] / denom).toFixed(4));
+        return { dhash: hex, hist };
+      }
+
+      function hexHammingDistance(hexA, hexB) {
+        if (!hexA || !hexB || hexA.length !== hexB.length) return 64;
+        let dist = 0;
+        for (let i = 0; i < hexA.length; i++) {
+          let x = parseInt(hexA[i], 16) ^ parseInt(hexB[i], 16);
+          while (x) { dist += x & 1; x >>= 1; }
+        }
+        return dist;
+      }
+
+      function histIntersectionScore(histA, histB) {
+        if (!Array.isArray(histA) || !Array.isArray(histB) || histA.length !== 48 || histB.length !== 48) return 0;
+        let sum = 0;
+        for (let i = 0; i < 48; i++) sum += Math.min(histA[i], histB[i]);
+        // Each channel sums to 1.0, so 3 channels sum to 3.0
+        return Math.max(0, Math.min(1, sum / 3));
+      }
+
+            function findBestMultiAngleScore(candFp, item, fallbackMainFp) {
+        let bestScore = 0;
+        let bestLabel = 'Main';
+        if (fallbackMainFp) {
+          const s = compareFingerprints(candFp, fallbackMainFp, Boolean(item.knownItem || item.isKnown));
+          if (s > bestScore) { bestScore = s; bestLabel = 'Main'; }
+        }
+        const refs = Array.isArray(item.refHashes) ? item.refHashes : [];
+        for (const r of refs) {
+          if (!r || !r.dhash || !Array.isArray(r.hist)) continue;
+          const s = compareFingerprints(candFp, r, Boolean(item.knownItem || item.isKnown));
+          if (s > bestScore) {
+            bestScore = s;
+            bestLabel = r.label || 'Angle';
+          }
+        }
+        return { score: bestScore, bestLabel, angleCount: refs.length };
+      }
+
+      function compareFingerprints(fpA, fpB, isKnownItem) {
+        if (!fpA || !fpB) return 0;
+        const hashSim = 1 - (hexHammingDistance(fpA.dhash, fpB.dhash) / 64);
+        const colorSim = histIntersectionScore(fpA.hist, fpB.hist);
+        let pct = (hashSim * 55) + (colorSim * 45);
+        if (isKnownItem) pct = Math.min(100, pct + 6);
+        return Math.round(Math.max(0, Math.min(100, pct)));
+      }
+
+      function computeFingerprintFromDataUrl(dataUrl) {
+        return new Promise((resolve) => {
+          if (!dataUrl) return resolve(null);
+          if (offlineFpCache.has(dataUrl)) return resolve(offlineFpCache.get(dataUrl));
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const c9 = document.createElement('canvas');
+              c9.width = 9; c9.height = 8;
+              const g9 = c9.getContext('2d');
+              g9.drawImage(img, 0, 0, 9, 8);
+              const d9 = g9.getImageData(0, 0, 9, 8).data;
+              const gray = [];
+              for (let i = 0; i < d9.length; i += 4) {
+                gray.push(Math.round(d9[i] * 0.299 + d9[i + 1] * 0.587 + d9[i + 2] * 0.114));
+              }
+
+              const c32 = document.createElement('canvas');
+              c32.width = 32; c32.height = 32;
+              const g32 = c32.getContext('2d');
+              g32.drawImage(img, 0, 0, 32, 32);
+              const d32 = g32.getImageData(0, 0, 32, 32).data;
+
+              const fp = computeDHashAndHistFromPixels(gray, d32);
+              offlineFpCache.set(dataUrl, fp);
+              resolve(fp);
+            } catch (e) {
+              resolve(null);
+            }
+          };
+          img.onerror = () => resolve(null);
+          img.src = dataUrl;
+        });
+      }
+
+      function omPopulateBoxSelect() {
+        const sel = document.getElementById('omDestBoxSelect');
+        if (!sel) return;
+        sel.innerHTML = data.boxes.length
+          ? data.boxes.map(b => `<option value="${esc(b.id)}">${esc(b.name)}${b.code ? ' (' + esc(b.code) + ')' : ''}</option>`).join('')
+          : `<option value="__create__">+ Auto-create Box 1</option>`;
+      }
+
+      async function runOfflineMatchForDataUrl(dataUrl, sourceInboxId) {
+        omCandidateDataUrl = dataUrl;
+        omSourceInboxId = sourceInboxId || null;
+        const modal = document.getElementById('psOfflineMatchModal');
+        const prevRow = document.getElementById('omPreviewRow');
+        const candImg = document.getElementById('omCandidateImg');
+        const statusEl = document.getElementById('omStatusLine');
+        const listEl = document.getElementById('omResultsList');
+        const fbRow = document.getElementById('omFallbackRow');
+        if (!modal) return;
+        modal.classList.remove('hidden');
+        omPopulateBoxSelect();
+        if (candImg) candImg.src = dataUrl;
+        if (prevRow) prevRow.classList.remove('hidden');
+        if (statusEl) statusEl.textContent = 'Comparing locally against saved items…';
+        if (listEl) listEl.innerHTML = '';
+        if (fbRow) fbRow.classList.add('hidden');
+
+        const candFp = await computeFingerprintFromDataUrl(dataUrl);
+        if (!candFp) {
+          if (statusEl) statusEl.textContent = 'Could not read that image. Try another photo.';
+          if (fbRow) fbRow.classList.remove('hidden');
+          return;
+        }
+
+        const withPhotos = data.items.filter(it => Boolean(it.thumb || it.fullPhoto || (Array.isArray(it.refHashes) && it.refHashes.length > 0)));
+        if (withPhotos.length === 0) {
+          if (statusEl) statusEl.textContent = 'No saved items with photos yet. Tap Teach Item or add a few items first!';
+          if (fbRow) fbRow.classList.remove('hidden');
+          return;
+        }
+
+        const scored = [];
+        for (const it of withPhotos) {
+          let fp = it.imgHash && it.imgHash.dhash && Array.isArray(it.imgHash.hist) ? it.imgHash : null;
+          if (!fp && (it.thumb || it.fullPhoto)) {
+            fp = await computeFingerprintFromDataUrl(it.thumb || it.fullPhoto);
+            if (fp) it.imgHash = fp;
+          }
+          const best = findBestMultiAngleScore(candFp, it, fp);
+          if (best.score === 0 && !fp && best.angleCount === 0) continue;
+          scored.push({ item: it, score: best.score, bestLabel: best.bestLabel, angleCount: best.angleCount });
+        }
+        scored.sort((a, b) => {
+          if (b.score !== a.score) return b.score - a.score;
+          return (b.item.knownItem ? 1 : 0) - (a.item.knownItem ? 1 : 0);
+        });
+        const top3 = scored.slice(0, 3);
+        if (statusEl) statusEl.textContent = `Checked ${scored.length} saved item${scored.length === 1 ? '' : 's'} offline. Top matches:`;
+        if (fbRow) fbRow.classList.remove('hidden');
+        if (!listEl) return;
+
+        listEl.innerHTML = top3.map(({ item, score, bestLabel, angleCount }, idx) => {
+          const box = getBoxById(item.boxId);
+          const noteBadge = item.notes && item.notes !== 'Captured in Tripod Mode'
+            ? `<span class="ps-note-pill${/\b(not working|broken|as is|for parts|needs repair|needs batter|missing|damaged|cracked|scratched|untested)\b/i.test(item.notes) ? ' warn' : ''}">${esc(item.notes)}</span>`
+            : '';
+          const isK = Boolean(item.knownItem || item.isKnown);
+          const starBadge = isK
+            ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800">⭐ Known${angleCount ? ' · ' + angleCount + ' angle' + (angleCount === 1 ? '' : 's') : ''}</span>`
+            : (angleCount ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">${angleCount} angle${angleCount === 1 ? '' : 's'}</span>` : '');
+          const bestAngleBadge = angleCount > 0 ? `<span class="text-[10px] text-emerald-700 dark:text-emerald-300 font-semibold">Best angle: ${esc(bestLabel)}</span>` : '';
+          return `
+            <div class="om-match-card">
+              <img src="${esc(item.thumb || item.fullPhoto)}" alt="${esc(item.name)}" class="w-16 h-16 rounded-xl object-cover border border-slate-200 dark:border-slate-700 shrink-0" />
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-sm font-extrabold text-slate-900 dark:text-white truncate">${esc(item.name)}</span>
+                  ${starBadge}
+                </div>
+                <div class="flex items-center gap-1.5 flex-wrap text-[11px] text-slate-500 dark:text-slate-400">
+                  <span>${esc(box ? box.name : 'Unknown Box')}</span>
+                  ${noteBadge}
+                  ${bestAngleBadge}
+                </div>
+                <div class="flex items-center gap-2">
+                  <div class="om-bar-bg flex-1"><div class="om-bar-fill" style="width:${score}%"></div></div>
+                  <span class="text-xs font-extrabold tabular-nums text-indigo-700 dark:text-indigo-300">${score}%</span>
+                </div>
+              </div>
+              <button type="button" class="om-use-btn h-9 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0" data-om-idx="${idx}">Use This Name</button>
+            </div>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('.om-use-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const pick = top3[parseInt(btn.getAttribute('data-om-idx'), 10)];
+            if (!pick) return;
+            const sel = document.getElementById('omDestBoxSelect');
+            let targetBox = (sel && sel.value !== '__create__') ? getBoxById(sel.value) : null;
+            if (!targetBox) {
+              targetBox = { id: uid('box'), name: 'Box 1', code: 'B1', location: 'Unsorted', notes: 'Created by Offline Photo Match', photos: [], createdAt: new Date().toISOString() };
+              data.boxes.push(targetBox);
+            }
+            const srcNote = omSourceInboxId ? ((data.unsortedInbox.find(x => x.id === omSourceInboxId) || {}).note || '') : '';
+            const newItem = {
+              id: uid('it'),
+              boxId: targetBox.id,
+              name: pick.item.name,
+              qty: 1,
+              category: pick.item.category || 'General',
+              status: pick.item.status || 'keep',
+              packed: true,
+              notes: [pick.item.notes || '', srcNote || ''].filter(Boolean).filter((v, i, arr) => arr.indexOf(v) === i).join(' · '),
+              thumb: omCandidateDataUrl,
+              knownItem: false,
+              imgHash: candFp,
+              createdAt: new Date().toISOString()
+            };
+            data.items.unshift(newItem);
+            if (!targetBox.coverThumb) targetBox.coverThumb = omCandidateDataUrl;
+            if (omSourceInboxId) {
+              data.unsortedInbox = data.unsortedInbox.filter(x => x.id !== omSourceInboxId);
+              selectedInboxIds.delete(omSourceInboxId);
+              renderInboxBanner();
+              renderInboxModal();
+            }
+            persistData();
+            renderStats();
+            if (typeof renderBoxes === 'function') renderBoxes();
+            document.getElementById('psOfflineMatchModal').classList.add('hidden');
+            showToast(`Matched & saved "${newItem.name}" to ${targetBox.name}!`, 'success');
+          });
+        });
+      }
+
+      window.psOpenOfflineMatch = function(dataUrl, sourceInboxId) {
+        if (dataUrl) {
+          runOfflineMatchForDataUrl(dataUrl, sourceInboxId || null);
+        } else {
+          const m = document.getElementById('psOfflineMatchModal');
+          if (!m) return;
+          omCandidateDataUrl = '';
+          omSourceInboxId = null;
+          omPopulateBoxSelect();
+          document.getElementById('omPreviewRow').classList.add('hidden');
+          document.getElementById('omResultsList').innerHTML = '';
+          document.getElementById('omFallbackRow').classList.add('hidden');
+          document.getElementById('omStatusLine').textContent = 'Snap or choose a photo to compare it against your saved items locally.';
+          m.classList.remove('hidden');
+        }
+      };
+
+      function handleOmFile(ev) {
+        const f = ev.target && ev.target.files && ev.target.files[0];
+        if (!f) return;
+        readImageFileToEntry(f, 'Offline Match').then(entry => {
+          runOfflineMatchForDataUrl(entry.thumbDataUrl, null);
+        }).catch(() => {});
+        ev.target.value = '';
+      }
+
+      const omCam = document.getElementById('omCameraInput');
+      const omGal = document.getElementById('omGalleryInput');
+      if (omCam) omCam.addEventListener('change', handleOmFile);
+      if (omGal) omGal.addEventListener('change', handleOmFile);
+      const omTakeBtn = document.getElementById('omTakePhotoBtn');
+      const omPickBtn = document.getElementById('omPickPhotoBtn');
+      if (omTakeBtn && omCam) omTakeBtn.addEventListener('click', () => omCam.click());
+      if (omPickBtn && omGal) omPickBtn.addEventListener('click', () => omGal.click());
+      const omClose = document.getElementById('closeOmModalBtn');
+      if (omClose) omClose.addEventListener('click', () => document.getElementById('psOfflineMatchModal').classList.add('hidden'));
+      const omAskAi = document.getElementById('omAskAiBtn');
+      if (omAskAi) omAskAi.addEventListener('click', () => {
+        document.getElementById('psOfflineMatchModal').classList.add('hidden');
+        if (omSourceInboxId) {
+          sendInboxSnapsToScan([omSourceInboxId]);
+        } else if (omCandidateDataUrl) {
+          appendPhotoToBatch(omCandidateDataUrl, omCandidateDataUrl, 'Offline Match Fallback', new Date().toLocaleTimeString());
+          setView('scan');
+        }
+      });
+
+
+
+
+      
+      // PackSnap v16.1-TEST Teach This Item (Multi-Angle Offline Training)
+      const TEACH_ANGLE_LABELS = ['Front', 'Side', 'Back', 'Top', 'Close-up'];
+      let teachTargetItemId = null;
+      let teachPendingLabel = 'Front';
+
+      function makeTinyPreviewDataUrl(dataUrl) {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const c = document.createElement('canvas');
+              const scale = Math.min(1, 140 / Math.max(img.width, img.height));
+              c.width = Math.max(1, Math.round(img.width * scale));
+              c.height = Math.max(1, Math.round(img.height * scale));
+              c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+              resolve(c.toDataURL('image/jpeg', 0.62));
+            } catch (e) { resolve(''); }
+          };
+          img.onerror = () => resolve('');
+          img.src = dataUrl;
+        });
+      }
+
+      function populateTeachDropdowns(selectedCat, selectedBoxId) {
+        const catSel = document.getElementById('teachItemCategorySelect');
+        if (catSel) {
+          const cats = Array.isArray(CATEGORIES) && CATEGORIES.length ? CATEGORIES : ['General', 'Tools', 'Electronics', 'Kitchen', 'Clothing', 'Decor', 'Books & Media', 'Fragile', 'Documents'];
+          catSel.innerHTML = cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+          catSel.value = cats.includes(selectedCat) ? selectedCat : 'General';
+        }
+        const boxSel = document.getElementById('teachItemBoxSelect');
+        if (boxSel) {
+          boxSel.innerHTML = data.boxes.length
+            ? data.boxes.map(b => `<option value="${esc(b.id)}">${esc(b.name)}${b.code ? ' (' + esc(b.code) + ')' : ''}</option>`).join('')
+            : `<option value="__create__">+ Auto-create Box 1</option>`;
+          if (selectedBoxId && data.boxes.some(b => b.id === selectedBoxId)) boxSel.value = selectedBoxId;
+        }
+      }
+
+      async function saveTeachDetails(silent) {
+        const nameEl = document.getElementById('teachItemNameInput');
+        const notesEl = document.getElementById('teachItemNotesInput');
+        const catEl = document.getElementById('teachItemCategorySelect');
+        const boxEl = document.getElementById('teachItemBoxSelect');
+        const name = (nameEl ? nameEl.value : '').trim();
+        const notes = (notesEl ? notesEl.value : '').trim();
+        const category = (catEl ? catEl.value : 'General') || 'General';
+        let boxId = boxEl ? boxEl.value : '__create__';
+
+        if (!name) {
+          if (!silent) showToast('Enter an Item Name first.', 'error');
+          return null;
+        }
+        let targetBox = (boxId && boxId !== '__create__') ? getBoxById(boxId) : null;
+        if (!targetBox && data.boxes.length > 0) targetBox = data.boxes[0];
+        if (!targetBox) {
+          targetBox = { id: uid('box'), name: 'Box 1', code: 'B1', location: 'Farm / Workshop', notes: 'Auto-created for Known Items', photos: [], createdAt: new Date().toISOString() };
+          data.boxes.push(targetBox);
+        }
+
+        let item = teachTargetItemId ? data.items.find(x => x.id === teachTargetItemId) : null;
+        if (!item) {
+          item = {
+            id: uid('it'),
+            boxId: targetBox.id,
+            name,
+            qty: 1,
+            category,
+            status: 'keep',
+            packed: true,
+            notes,
+            knownItem: true,
+            isKnown: true,
+            refHashes: [],
+            createdAt: new Date().toISOString()
+          };
+          data.items.unshift(item);
+          teachTargetItemId = item.id;
+        } else {
+          item.name = name;
+          item.notes = notes;
+          item.category = category;
+          item.boxId = targetBox.id;
+          item.isKnown = true;
+          item.knownItem = true;
+        }
+        await persistData();
+        if (typeof renderStats === 'function') renderStats();
+        if (typeof renderBoxes === 'function') renderBoxes();
+        populateTeachDropdowns(item.category, item.boxId);
+        if (!silent) showToast(`Saved "${item.name}" details!`, 'success');
+        renderTeachModal();
+        return item;
+      }
+
+      function renderTeachModal() {
+        const sub = document.getElementById('teachItemSubtitle');
+        const grid = document.getElementById('teachSlotsGrid');
+        const item = teachTargetItemId ? data.items.find(x => x.id === teachTargetItemId) : null;
+        if (!item) {
+          if (sub) sub.textContent = 'Fill in Name & Description/Notes, tap Save Details, then snap 3–5 angles offline';
+          if (grid) grid.innerHTML = `<div class="col-span-full text-center text-xs text-slate-500 dark:text-slate-400 py-3">Enter the Item Name above and tap <strong>Save Details</strong> (or tap any Snap button below to start).</div>`;
+          return;
+        }
+        const refs = Array.isArray(item.refHashes) ? item.refHashes : [];
+        if (sub) sub.textContent = `Teaching "${item.name}" — ${refs.length} of 5 angles saved offline`;
+        if (!grid) return;
+
+        grid.innerHTML = TEACH_ANGLE_LABELS.map(lbl => {
+          const saved = refs.find(r => r.label === lbl);
+          if (saved) {
+            return `
+              <div class="teach-angle-slot filled">
+                ${saved.thumb ? `<img src="${esc(saved.thumb)}" alt="${esc(lbl)}" class="w-full h-20 object-cover rounded-lg border border-emerald-300" />` : `<div class="w-full h-20 rounded-lg bg-emerald-100 flex items-center justify-center text-xs font-bold text-emerald-800">Saved</div>`}
+                <div class="text-xs font-extrabold text-emerald-900 dark:text-emerald-200">${esc(lbl)}</div>
+                <button type="button" class="teach-del-btn text-[11px] font-bold text-rose-600 hover:underline" data-lbl="${esc(lbl)}">Remove / Redo</button>
+              </div>
+            `;
+          }
+          return `
+            <div class="teach-angle-slot">
+              <div class="text-xs font-extrabold text-slate-700 dark:text-slate-200">${esc(lbl)}</div>
+              <button type="button" class="teach-snap-btn w-full h-8 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-bold" data-lbl="${esc(lbl)}">Snap</button>
+              <button type="button" class="teach-pick-btn w-full h-7 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-[11px] font-semibold" data-lbl="${esc(lbl)}">Gallery</button>
+            </div>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.teach-snap-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            teachPendingLabel = b.getAttribute('data-lbl');
+            const inp = document.getElementById('teachCamInput');
+            if (inp) inp.click();
+          });
+        });
+        grid.querySelectorAll('.teach-pick-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            teachPendingLabel = b.getAttribute('data-lbl');
+            const inp = document.getElementById('teachGalInput');
+            if (inp) inp.click();
+          });
+        });
+        grid.querySelectorAll('.teach-del-btn').forEach(b => {
+          b.addEventListener('click', async () => {
+            const lbl = b.getAttribute('data-lbl');
+            item.refHashes = (item.refHashes || []).filter(r => r.label !== lbl);
+            await persistData();
+            renderTeachModal();
+          });
+        });
+      }
+
+      async function handleTeachFile(ev) {
+        const f = ev.target && ev.target.files && ev.target.files[0];
+        if (!f) return;
+        let item = teachTargetItemId ? data.items.find(x => x.id === teachTargetItemId) : null;
+        if (!item) {
+          item = await saveTeachDetails(true);
+          if (!item) { ev.target.value = ''; return; }
+        }
+        try {
+          const entry = await readImageFileToEntry(f, teachPendingLabel);
+          const fp = await computeFingerprintFromDataUrl(entry.thumbDataUrl);
+          const tiny = await makeTinyPreviewDataUrl(entry.thumbDataUrl);
+          if (fp) {
+            if (!Array.isArray(item.refHashes)) item.refHashes = [];
+            item.refHashes = item.refHashes.filter(r => r.label !== teachPendingLabel);
+            item.refHashes.push({ label: teachPendingLabel, dhash: fp.dhash, hist: fp.hist, thumb: tiny });
+            item.isKnown = true;
+            item.knownItem = true;
+            if (!item.thumb) item.thumb = entry.thumbDataUrl;
+            await persistData();
+            if (typeof renderStats === 'function') renderStats();
+            showToast(`Saved "${teachPendingLabel}" angle for ${item.name}!`, 'success');
+            renderTeachModal();
+          }
+        } catch (e) {}
+        ev.target.value = '';
+      }
+
+      window.psOpenTeachItemModal = function(itemId) {
+        teachTargetItemId = itemId || null;
+        const m = document.getElementById('psTeachItemModal');
+        if (!m) return;
+        const item = teachTargetItemId ? data.items.find(x => x.id === teachTargetItemId) : null;
+        const nameEl = document.getElementById('teachItemNameInput');
+        const notesEl = document.getElementById('teachItemNotesInput');
+        if (nameEl) nameEl.value = item ? (item.name || '') : '';
+        if (notesEl) notesEl.value = item ? (item.notes || '') : '';
+        populateTeachDropdowns(item ? item.category : 'General', item ? item.boxId : null);
+        m.classList.remove('hidden');
+        renderTeachModal();
+      };
+
+      const tcInp = document.getElementById('teachCamInput');
+      const tgInp = document.getElementById('teachGalInput');
+      if (tcInp) tcInp.addEventListener('change', handleTeachFile);
+      if (tgInp) tgInp.addEventListener('change', handleTeachFile);
+      const tSaveBtn = document.getElementById('teachSaveDetailsBtn');
+      if (tSaveBtn) tSaveBtn.addEventListener('click', () => saveTeachDetails(false));
+      const tClose = document.getElementById('closeTeachModalBtn');
+      if (tClose) tClose.addEventListener('click', () => document.getElementById('psTeachItemModal').classList.add('hidden'));
+
+      const editTeachBtn = document.getElementById('editItemTeachBtn');
+      if (editTeachBtn) editTeachBtn.addEventListener('click', () => {
+        const curId = ui.editingItemId;
+        if (curId) window.psOpenTeachItemModal(curId);
+      });
+      const omTeachNewBtn = document.getElementById('omTeachNewBtn');
+      if (omTeachNewBtn) omTeachNewBtn.addEventListener('click', () => window.psOpenTeachItemModal(null));
+
+      try {
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+          window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./sw.js').catch(() => {});
+          });
+        }
+      } catch (e) {}
+
+
+      
+      // PackSnap v16.2-TEST Dead-Simple 2-Step Teach Item Wizard
+      const TW_LABELS = ['Front', 'Side', 'Back', 'Top', 'Close-up'];
+      let twEditingItemId = null;
+      let twPhotos = []; // { dataUrl, tiny, fp, label }
+
+      function twShowStep(step) {
+        const s1 = document.getElementById('twStep1');
+        const s2 = document.getElementById('twStep2');
+        const sd = document.getElementById('twDone');
+        const lbl = document.getElementById('twStepLabel');
+        if (s1) s1.classList.toggle('hidden', step !== 1);
+        if (s2) s2.classList.toggle('hidden', step !== 2);
+        if (sd) sd.classList.toggle('hidden', step !== 3);
+        if (lbl) {
+          lbl.textContent = step === 1 ? 'Step 1 of 2 — Take 1 to 5 photos'
+            : step === 2 ? 'Step 2 of 2 — What is it?'
+            : 'Saved offline!';
+        }
+        if (step === 2) {
+          twRenderMiniStrip();
+          setTimeout(() => {
+            const ni = document.getElementById('twNameInput');
+            if (ni) ni.focus();
+          }, 80);
+        }
+      }
+
+      function twRenderThumbs() {
+        const grid = document.getElementById('twThumbsGrid');
+        const cnt = document.getElementById('twPhotoCountLabel');
+        const nextBtn = document.getElementById('twNextBtn');
+        const clrBtn = document.getElementById('twClearPhotosBtn');
+        if (cnt) cnt.textContent = `${twPhotos.length} of 5 photos (only 1 required!)`;
+        if (nextBtn) nextBtn.disabled = twPhotos.length === 0;
+        if (clrBtn) clrBtn.classList.toggle('hidden', twPhotos.length === 0);
+        if (!grid) return;
+        grid.innerHTML = twPhotos.map((p, idx) => `
+          <div class="relative rounded-xl overflow-hidden border-2 border-emerald-400 bg-slate-100 dark:bg-slate-800" style="height:86px">
+            <img src="${esc(p.tiny || p.dataUrl)}" alt="Photo ${idx + 1}" class="w-full h-full object-cover" />
+            <button type="button" class="tw-rem-btn absolute top-1 right-1 w-6 h-6 rounded-full bg-slate-900/80 text-white text-xs font-bold flex items-center justify-center" data-idx="${idx}" aria-label="Remove photo">&times;</button>
+          </div>
+        `).join('');
+        grid.querySelectorAll('.tw-rem-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            twPhotos.splice(parseInt(b.getAttribute('data-idx'), 10), 1);
+            twRenderThumbs();
+          });
+        });
+      }
+
+      function twRenderMiniStrip() {
+        const el = document.getElementById('twMiniStrip');
+        if (!el) return;
+        el.innerHTML = twPhotos.map(p => `<img src="${esc(p.tiny || p.dataUrl)}" alt="" class="w-12 h-12 rounded-lg object-cover border border-emerald-400 shrink-0" />`).join('');
+      }
+
+      function twPopulateBoxes(selectedBoxId) {
+        const sel = document.getElementById('twBoxSelect');
+        if (!sel) return;
+        sel.innerHTML = data.boxes.length
+          ? data.boxes.map(b => `<option value="${esc(b.id)}">${esc(b.name)}${b.code ? ' (' + esc(b.code) + ')' : ''}</option>`).join('')
+          : `<option value="__create__">Known Items (auto-creates Box 1)</option>`;
+        if (selectedBoxId && data.boxes.some(b => b.id === selectedBoxId)) sel.value = selectedBoxId;
+      }
+
+      window.psOpenTeachWizard = async function(opts) {
+        const o = opts || {};
+        twEditingItemId = o.itemId || null;
+        twPhotos = [];
+        const nameEl = document.getElementById('twNameInput');
+        const notesEl = document.getElementById('twNotesInput');
+        const m = document.getElementById('psTeachWizModal');
+        if (!m) return;
+
+        if (twEditingItemId) {
+          const item = data.items.find(x => x.id === twEditingItemId);
+          if (item) {
+            if (nameEl) nameEl.value = item.name || '';
+            if (notesEl) notesEl.value = item.notes || '';
+            twPopulateBoxes(item.boxId);
+            if (Array.isArray(item.refHashes)) {
+              item.refHashes.slice(0, 5).forEach((r, i) => {
+                twPhotos.push({ dataUrl: r.thumb || item.thumb || '', tiny: r.thumb || '', fp: { dhash: r.dhash, hist: r.hist }, label: r.label || TW_LABELS[i] || 'Angle' });
+              });
+            }
+          }
+        } else {
+          if (nameEl) nameEl.value = '';
+          if (notesEl) notesEl.value = o.prefillNote || '';
+          twPopulateBoxes(data.boxes[0] ? data.boxes[0].id : null);
+        }
+
+        if (o.prefillDataUrl) {
+          const fp = await computeFingerprintFromDataUrl(o.prefillDataUrl);
+          const tiny = await makeTinyPreviewDataUrl(o.prefillDataUrl);
+          twPhotos.unshift({ dataUrl: o.prefillDataUrl, tiny: tiny || o.prefillDataUrl, fp, label: 'Front' });
+          if (twPhotos.length > 5) twPhotos = twPhotos.slice(0, 5);
+        }
+
+        twRenderThumbs();
+        m.classList.remove('hidden');
+        twShowStep(o.startAtStep === 2 && twPhotos.length > 0 ? 2 : 1);
+      };
+
+      // Route old Teach Item modal calls straight to the new 2-step wizard!
+      window.psOpenTeachItemModal = function(itemId) {
+        window.psOpenTeachWizard({ itemId: itemId || null });
+      };
+
+      async function twHandleFile(ev) {
+        const f = ev.target && ev.target.files && ev.target.files[0];
+        if (!f) return;
+        if (twPhotos.length >= 5) {
+          showToast('Maximum 5 photos per item.', 'error');
+          ev.target.value = '';
+          return;
+        }
+        try {
+          const entry = await readImageFileToEntry(f, 'Teach Photo');
+          const fp = await computeFingerprintFromDataUrl(entry.thumbDataUrl);
+          const tiny = await makeTinyPreviewDataUrl(entry.thumbDataUrl);
+          twPhotos.push({ dataUrl: entry.thumbDataUrl, tiny: tiny || entry.thumbDataUrl, fp, label: TW_LABELS[twPhotos.length] || 'Angle' });
+          twRenderThumbs();
+        } catch (e) {}
+        ev.target.value = '';
+      }
+
+      const twCam = document.getElementById('twCamInput');
+      const twGal = document.getElementById('twGalInput');
+      if (twCam) twCam.addEventListener('change', twHandleFile);
+      if (twGal) twGal.addEventListener('change', twHandleFile);
+      const twTake = document.getElementById('twTakePhotoBtn');
+      const twPick = document.getElementById('twPickGalBtn');
+      if (twTake && twCam) twTake.addEventListener('click', () => twCam.click());
+      if (twPick && twGal) twPick.addEventListener('click', () => twGal.click());
+      const twClear = document.getElementById('twClearPhotosBtn');
+      if (twClear) twClear.addEventListener('click', () => { twPhotos = []; twRenderThumbs(); });
+      const twNext = document.getElementById('twNextBtn');
+      if (twNext) twNext.addEventListener('click', () => { if (twPhotos.length > 0) twShowStep(2); });
+      const twBack = document.getElementById('twBackBtn');
+      if (twBack) twBack.addEventListener('click', () => twShowStep(1));
+      const twClose = document.getElementById('twCloseBtn');
+      if (twClose) twClose.addEventListener('click', () => document.getElementById('psTeachWizModal').classList.add('hidden'));
+      const twAnother = document.getElementById('twAnotherBtn');
+      if (twAnother) twAnother.addEventListener('click', () => window.psOpenTeachWizard({}));
+
+      const twSave = document.getElementById('twSaveBtn');
+      if (twSave) twSave.addEventListener('click', async () => {
+        const name = (document.getElementById('twNameInput').value || '').trim();
+        const notes = (document.getElementById('twNotesInput').value || '').trim();
+        if (!name) {
+          showToast('Type an Item Name first!', 'error');
+          document.getElementById('twNameInput').focus();
+          return;
+        }
+        const boxVal = document.getElementById('twBoxSelect').value;
+        let targetBox = (boxVal && boxVal !== '__create__') ? getBoxById(boxVal) : null;
+        if (!targetBox && data.boxes.length > 0) targetBox = data.boxes[0];
+        if (!targetBox) {
+          targetBox = { id: uid('box'), name: 'Box 1', code: 'B1', location: 'Known Items', notes: 'Auto-created by Teach Item', photos: [], createdAt: new Date().toISOString() };
+          data.boxes.push(targetBox);
+        }
+
+        const refHashes = twPhotos.filter(p => p.fp && p.fp.dhash).map((p, i) => ({
+          label: p.label || TW_LABELS[i] || 'Angle',
+          dhash: p.fp.dhash,
+          hist: p.fp.hist,
+          thumb: p.tiny || ''
+        }));
+        const mainThumb = (twPhotos[0] && (twPhotos[0].dataUrl || twPhotos[0].tiny)) || null;
+
+        let item = twEditingItemId ? data.items.find(x => x.id === twEditingItemId) : null;
+        if (item) {
+          item.name = name;
+          item.notes = notes;
+          item.boxId = targetBox.id;
+          item.refHashes = refHashes;
+          item.isKnown = true;
+          item.knownItem = true;
+          if (!item.thumb && mainThumb) item.thumb = mainThumb;
+        } else {
+          item = {
+            id: uid('it'),
+            boxId: targetBox.id,
+            name,
+            qty: 1,
+            category: 'General',
+            status: 'keep',
+            packed: true,
+            notes,
+            thumb: mainThumb,
+            knownItem: true,
+            isKnown: true,
+            refHashes,
+            createdAt: new Date().toISOString()
+          };
+          data.items.unshift(item);
+        }
+        if (!targetBox.coverThumb && mainThumb) targetBox.coverThumb = mainThumb;
+        await persistData();
+        if (typeof renderStats === 'function') renderStats();
+        if (typeof renderBoxes === 'function') renderBoxes();
+        const count = refHashes.length || twPhotos.length;
+        const msg = `Learned: ${item.name} (${count} photo${count === 1 ? '' : 's'})`;
+        showToast(msg, 'success');
+        const dm = document.getElementById('twDoneMsg');
+        if (dm) dm.textContent = msg;
+        twShowStep(3);
+      });
+
+      const v162IdBtn = document.getElementById('v162IdentifyBtn');
+      if (v162IdBtn) v162IdBtn.addEventListener('click', () => {
+        if (window.psOpenOfflineMatch) window.psOpenOfflineMatch('', null);
+      });
+      const v162TeachBtn = document.getElementById('v162TeachBtn');
+      if (v162TeachBtn) v162TeachBtn.addEventListener('click', () => window.psOpenTeachWizard({}));
+
+      const omTeachThisBtn = document.getElementById('omTeachThisPhotoBtn');
+      if (omTeachThisBtn) omTeachThisBtn.addEventListener('click', () => {
+        const photoUrl = omCandidateDataUrl;
+        const srcNote = omSourceInboxId ? ((data.unsortedInbox.find(x => x.id === omSourceInboxId) || {}).note || '') : '';
+        document.getElementById('psOfflineMatchModal').classList.add('hidden');
+        window.psOpenTeachWizard({ prefillDataUrl: photoUrl, prefillNote: srcNote, startAtStep: 2 });
+      });
+
 
       function renderSnapNotesModal() {
         ensureNotebookArray();
@@ -8288,7 +9088,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         <div>
           <div class="flex items-center gap-2">
             <h2 class="text-base font-extrabold text-slate-900 dark:text-white">PackSnap Quick Guide</h2>
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-50 dark:bg-indigo-500/20 text-brand-700 dark:text-indigo-200">v15.6 iPhone</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-50 dark:bg-indigo-500/20 text-brand-700 dark:text-indigo-200">v16.2-TEST iPhone</span>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400">100% offline plain-English instructions &amp; cheat sheet</p>
         </div>
@@ -8296,13 +9096,13 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
       </div>
       <div class="p-4 overflow-y-auto space-y-2.5">
         <div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800/70 text-xs text-indigo-900 dark:text-indigo-100">
-          <strong>Your Build: v15.6 iPhone (Safari)</strong> — Tuned with <code>webkitSpeechRecognition</code>, a large <strong>Tap to Speak / Resume</strong> bar if Safari pauses listening, <code>audio/mp4</code> voice memos, inline camera safety (<code>playsinline muted</code>), and iOS notch/home-bar safe-area padding.
+          <strong>Your Build: v16.2-TEST iPhone (Safari)</strong> — Tuned with <code>webkitSpeechRecognition</code>, a large <strong>Tap to Speak / Resume</strong> bar if Safari pauses listening, <code>audio/mp4</code> voice memos, inline camera safety (<code>playsinline muted</code>), and iOS notch/home-bar safe-area padding.
         </div>
 
         <details data-help-sec="home">
           <summary>Home Screen Map</summary>
           <div class="ps-help-body space-y-1.5">
-            <p>• Use the 4-tab bottom bar (<strong>Boxes</strong>, <strong>Capture</strong>, <strong>Notes</strong>, <strong>Tools</strong>). Check the top badge (<strong>v15.6 iPhone</strong>) and the save pill: <strong>Saving…</strong> / <strong>Saved on device</strong>.</p>
+            <p>• Use the 4-tab bottom bar (<strong>Boxes</strong>, <strong>Capture</strong>, <strong>Notes</strong>, <strong>Tools</strong>). Check the top badge (<strong>v16.2-TEST iPhone</strong>) and the save pill: <strong>Saving…</strong> / <strong>Saved on device</strong>.</p>
             <p>• Use <strong>Quick Snap</strong> for instant camera capture, <strong>Tripod Mode</strong> for hands-free voice packing, <strong>Scan Items</strong> for multi-photo/video scanning, and <strong>New Box</strong> to create storage bins.</p>
             <p>• Tap <strong>Backup</strong> in the top header anytime to download a JSON backup file.</p>
           </div>
@@ -8464,6 +9264,19 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
           <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Hands-free live camera, voice commands &amp; Voice-to-Snap-Notes.</div>
         </div>
       </button>
+
+            <div class="v162-two-grid">
+        <button id="v162IdentifyBtn" type="button" class="v162-big-btn">
+          <div class="w-12 h-12 rounded-2xl bg-violet-600 text-white flex items-center justify-center text-xl shadow-sm">🔍</div>
+          <div class="text-sm font-extrabold text-slate-900 dark:text-white leading-tight">Identify Offline</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">No AI · Zero signal</div>
+        </button>
+        <button id="v162TeachBtn" type="button" class="v162-big-btn">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-xl shadow-sm">🎯</div>
+          <div class="text-sm font-extrabold text-slate-900 dark:text-white leading-tight">Teach Item</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">Easy 2-step train</div>
+        </button>
+      </div>
 
       <div class="p-3.5 rounded-2xl bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-200/70 dark:border-indigo-800/60 text-xs text-indigo-900 dark:text-indigo-100 leading-relaxed">
         <strong>1-Tap Home Screen shortcut:</strong> Add <code>?quicksnap=1</code> to the end of your PackSnap URL when pinning a shortcut so it opens straight to <strong>Snap Photo Now</strong>.
@@ -8703,6 +9516,9 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 
         // 2. Click close button on any currently open modal so camera/mic/WakeLock/notes shut down cleanly
         const closeMap = [
+          ['psTeachWizModal', 'twCloseBtn'],
+          ['psTeachItemModal', 'closeTeachModalBtn'],
+          ['psOfflineMatchModal', 'closeOmModalBtn'],
           ['psHelpModal', 'closePsHelpModalBtn'],
           ['tripodModal', 'closeTripodModalBtn'],
           ['liveCameraModal', 'closeLiveCameraBtn'],
@@ -9011,5 +9827,169 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 
     })();
   </script>
+
+  <!-- PackSnap v16.0-TEST Offline Photo Match Modal (Zero AI) -->
+  <div id="psOfflineMatchModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="w-full max-w-xl bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden max-h-[92vh]">
+      <div class="flex items-center justify-between gap-2 px-4 py-3 border-b border-slate-200 dark:border-slate-800 shrink-0">
+        <div>
+          <h2 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">🔍 Identify Offline (No AI)</h2>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">100% on-device visual fingerprint — zero internet or API key needed</p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" data-go-home="1" class="ps-home-btn" title="Back to Home screen">🏠 Home</button>
+          <button id="closeOmModalBtn" type="button" class="h-8 px-3 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold">Close</button>
+        </div>
+      </div>
+
+      <div class="p-4 overflow-y-auto space-y-3.5">
+        <div class="flex items-center gap-2 flex-wrap">
+          <input id="omCameraInput" type="file" accept="image/*" capture="environment" class="sr-file-input" />
+          <input id="omGalleryInput" type="file" accept="image/*" class="sr-file-input" />
+          <button id="omTakePhotoBtn" type="button" class="h-10 px-4 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-extrabold">Snap Photo to Match</button>
+          <button id="omPickPhotoBtn" type="button" class="h-10 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold">Choose from Gallery</button>
+          <button id="omTeachNewBtn" type="button" class="h-10 px-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold">🎯 Teach Item (3–5 Angles)</button>
+        </div>
+
+        <div id="omPreviewRow" class="hidden flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+          <img id="omCandidateImg" src="" alt="Candidate photo" class="w-16 h-16 rounded-lg object-cover border border-slate-300 dark:border-slate-600 shrink-0" />
+          <div class="min-w-0 flex-1 space-y-1">
+            <div class="text-xs font-bold text-slate-900 dark:text-white">Destination Box</div>
+            <select id="omDestBoxSelect" aria-label="Destination box" class="w-full h-9 px-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold"></select>
+          </div>
+        </div>
+
+        <div id="omStatusLine" class="text-xs text-slate-500 dark:text-slate-400">Snap or choose a photo to compare it against your saved items locally.</div>
+        <div id="omResultsList" class="space-y-2.5"></div>
+
+        <div id="omFallbackRow" class="hidden pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 flex-wrap">
+          <span class="text-[11px] text-slate-500 dark:text-slate-400">Tip: Plain background + similar angle gives the best match.</span>
+          <div class="flex items-center gap-2 flex-wrap"><button id="omTeachThisPhotoBtn" type="button" class="h-9 px-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold">➕ Teach This Photo as New Item</button><button id="omAskAiBtn" type="button" class="h-9 px-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">None Match &rarr; Ask AI</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- PackSnap v16.1-TEST Teach This Item Modal (Multi-Angle Offline Training) -->
+  <div id="psTeachItemModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="w-full max-w-xl bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden max-h-[92vh]">
+      <div class="flex items-center justify-between gap-2 px-4 py-3 border-b border-slate-200 dark:border-slate-800 shrink-0">
+        <div>
+          <h2 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">🎯 Teach This Item (3–5 Angles)</h2>
+          <p id="teachItemSubtitle" class="text-[11px] text-slate-500 dark:text-slate-400">Snap 3–5 angles offline so PackSnap recognizes it from any side</p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" data-go-home="1" class="ps-home-btn" title="Back to Home screen">🏠 Home</button>
+          <button id="closeTeachModalBtn" type="button" class="h-8 px-3 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold">Done</button>
+        </div>
+      </div>
+
+      <div class="p-4 overflow-y-auto space-y-3.5">
+        <!-- Item Details Form (Name, Description/Notes, Optional Category & Box) -->
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
+          <div>
+            <label for="teachItemNameInput" class="block text-[11px] font-bold text-slate-700 dark:text-slate-200 mb-1">Item Name</label>
+            <input id="teachItemNameInput" type="text" placeholder="e.g., PTO Pin, Alternator, Fuel Filter..." class="w-full h-10 px-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm" />
+          </div>
+          <div>
+            <label for="teachItemNotesInput" class="block text-[11px] font-bold text-slate-700 dark:text-slate-200 mb-1">Description / Notes</label>
+            <input id="teachItemNotesInput" type="text" placeholder="e.g., Fits John Deere 4020, used, spare, missing pin..." class="w-full h-10 px-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="teachItemCategorySelect" class="block text-[11px] font-bold text-slate-700 dark:text-slate-200 mb-1">Category (optional)</label>
+              <select id="teachItemCategorySelect" class="w-full h-9 px-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold"></select>
+            </div>
+            <div>
+              <label for="teachItemBoxSelect" class="block text-[11px] font-bold text-slate-700 dark:text-slate-200 mb-1">Box (optional)</label>
+              <select id="teachItemBoxSelect" class="w-full h-9 px-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold"></select>
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <button id="teachSaveDetailsBtn" type="button" class="h-9 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold">Save Details</button>
+          </div>
+        </div>
+
+        <input id="teachCamInput" type="file" accept="image/*" capture="environment" class="sr-file-input" />
+        <input id="teachGalInput" type="file" accept="image/*" class="sr-file-input" />
+
+        <div id="teachSlotsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+
+        <div class="p-3 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 text-[11px] text-emerald-900 dark:text-emerald-200 leading-relaxed">
+          <strong>Dead-zone tip:</strong> Snap <em>Front, Side, Back, Top,</em> and a <em>Close-up</em>. Fingerprints and your Description / Notes save directly on your phone (zero internet needed).
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- PackSnap v16.2-TEST Dead-Simple 2-Step Teach Item Wizard -->
+  <div id="psTeachWizModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden max-h-[92vh]">
+      <div class="flex items-center justify-between gap-2 px-4 py-3 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <h2 id="twTitle" class="text-base font-extrabold text-slate-900 dark:text-white">🎯 Teach Item</h2>
+          <p id="twStepLabel" class="text-[11px] font-bold text-amber-600 dark:text-amber-300">Step 1 of 2 — Take 1 to 5 photos</p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" data-go-home="1" class="ps-home-btn" title="Back to Home screen">🏠 Home</button>
+          <button id="twCloseBtn" type="button" class="h-8 px-3 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold">Close</button>
+        </div>
+      </div>
+
+      <div class="p-4 overflow-y-auto space-y-4">
+        <input id="twCamInput" type="file" accept="image/*" capture="environment" class="sr-file-input" />
+        <input id="twGalInput" type="file" accept="image/*" class="sr-file-input" />
+
+        <!-- STEP 1: Take 1 to 5 photos -->
+        <div id="twStep1" class="space-y-3.5">
+          <div class="text-center space-y-2">
+            <button id="twTakePhotoBtn" type="button" class="w-full h-14 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-base font-extrabold shadow-md">📷 Take Photo</button>
+            <button id="twPickGalBtn" type="button" class="text-xs font-bold text-indigo-600 dark:text-indigo-300 hover:underline">Pick from Gallery</button>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <span id="twPhotoCountLabel" class="text-xs font-bold text-slate-600 dark:text-slate-300">0 of 5 photos (only 1 required!)</span>
+            <button id="twClearPhotosBtn" type="button" class="hidden text-[11px] font-bold text-rose-600">Clear</button>
+          </div>
+          <div id="twThumbsGrid" class="grid grid-cols-3 gap-2"></div>
+
+          <button id="twNextBtn" type="button" disabled class="w-full h-13 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-base font-extrabold shadow-md">Next → Name It</button>
+        </div>
+
+        <!-- STEP 2: What is it? -->
+        <div id="twStep2" class="hidden space-y-3">
+          <div id="twMiniStrip" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+          <div>
+            <label for="twNameInput" class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Item Name</label>
+            <input id="twNameInput" type="text" placeholder="e.g., John Deere Shear Pin" class="w-full h-12 px-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border-2 border-indigo-300 dark:border-indigo-700 text-base font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+          </div>
+          <div>
+            <label for="twNotesInput" class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Description / Note (optional)</label>
+            <input id="twNotesInput" type="text" placeholder="e.g., Spare shear pin, barn shelf, used" class="w-full h-11 px-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+          </div>
+          <div>
+            <label for="twBoxSelect" class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Box (optional)</label>
+            <select id="twBoxSelect" class="w-full h-11 px-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold"></select>
+          </div>
+          <button id="twSaveBtn" type="button" class="w-full h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-base font-extrabold shadow-md">✓ Save &amp; Train Item</button>
+          <button id="twBackBtn" type="button" class="w-full text-xs font-bold text-slate-500 dark:text-slate-400 hover:underline">← Back to Photos</button>
+        </div>
+
+        <!-- DONE Screen -->
+        <div id="twDone" class="hidden text-center space-y-4 py-3">
+          <div class="text-4xl">✅</div>
+          <div id="twDoneMsg" class="text-base font-extrabold text-slate-900 dark:text-white">Learned!</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">Saved offline and marked ⭐ Known for instant matching.</div>
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <button id="twAnotherBtn" type="button" class="h-12 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-extrabold">Teach Another</button>
+            <button type="button" data-go-home="1" class="h-12 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-extrabold">Done / Home</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
 </body>
 </html>

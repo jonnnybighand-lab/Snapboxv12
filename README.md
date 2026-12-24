@@ -1,6 +1,6 @@
-# PackSnap v15.6 (4-Tab Edition) — User Manual & Quick-Reference Cheat Sheet
+# PackSnap v16.2-TEST (4-Tab Edition) — User Manual & Quick-Reference Cheat Sheet
 
-PackSnap v15.6 is a clean, thumb-friendly **4-tab redesign** of your private, single-file storage inventory, declutter organizer, and notebook app (`index.html`). All of your boxes, items, photos, Snap Notes, and voice memos save directly on your device using the **exact same database and JSON backup format as v14.6**, so you can try v15.6 alongside your working v14.6 fallback anytime.
+PackSnap v16.2-TEST is a clean, thumb-friendly **4-tab redesign** of your private, single-file storage inventory, declutter organizer, and notebook app (`index.html`). All of your boxes, items, photos, Snap Notes, and voice memos save directly on your device using the **exact same database and JSON backup format as v14.6**, so you can try v16.2-TEST alongside your working v14.6 fallback anytime.
 
 ---
 
@@ -19,9 +19,9 @@ PackSnap v15.6 is a clean, thumb-friendly **4-tab redesign** of your private, si
 
 ## 2. Android vs. iPhone Build Summary
 
-| Feature | **`v15.6 Android`** (`packsnap-android-v15.6-4tab.zip`) | **`v15.6 iPhone`** (`packsnap-iphone-v15.6-4tab.zip`) |
+| Feature | **`v16.2-TEST Android`** (`packsnap-android-v16.2-TEST-4tab.zip`) | **`v16.2-TEST iPhone`** (`packsnap-iphone-v16.2-TEST-4tab.zip`) |
 | --- | --- | --- |
-| **Header badge** | `v15.6 Android` | `v15.6 iPhone` |
+| **Header badge** | `v16.2-TEST Android` | `v16.2-TEST iPhone` |
 | **Best browser** | Android Chrome (great for a dedicated tripod phone) | iPhone Safari |
 | **Tripod Mode mic** | Continuous auto-restart after pauses & transient errors | `webkitSpeechRecognition` with one gentle auto-restart + big **Tap to Speak / Resume** bar |
 | **Screen awake** | Screen Wake Lock enabled automatically while Tripod Mode is open | Wake Lock where supported + `playsinline muted` inline camera previews |
@@ -57,7 +57,7 @@ Tap **`🔊 Test Voice`** inside Tripod Mode first to confirm your phone speaker
 
 ---
 
-## 5. Auto-Save, Backups & Switching Between v14.6 ↔ v15.6 / Android ↔ iPhone
+## 5. Auto-Save, Backups & Switching Between v14.6 ↔ v16.2-TEST / Android ↔ iPhone
 
 - **Same format as v14.6:** IndexedDB (`packsnap_db`), `localStorage` fallback, `notebookPages`, and JSON Backup / Safe Merge are **100% identical**.
 - **Moving or merging data:** Open **Tools → Backup (JSON)** on one phone/site, open that `.json` file on the other, and tap **Tools → Import / Merge Backup (JSON)** → **Merge with Current Data (Recommended)**.
@@ -67,7 +67,45 @@ Tap **`🔊 Test Voice`** inside Tripod Mode first to confirm your phone speaker
 
 ## 6. Uploading to GitHub / Cloudflare Pages
 
-1. Unzip **`packsnap-android-v15.6-4tab.zip`** or **`packsnap-iphone-v15.6-4tab.zip`**.
+1. Unzip **`packsnap-android-v16.2-TEST-4tab.zip`** or **`packsnap-iphone-v16.2-TEST-4tab.zip`**.
 2. Upload lowercase **`index.html`** and **`README.md`** right at the root of your repo (no subfolders).
-3. Wait **~30 seconds** for Cloudflare Pages to deploy, then refresh your phone and confirm **`v15.6 Android`** or **`v15.6 iPhone`** in the top bar.
+3. Wait **~30 seconds** for Cloudflare Pages to deploy, then refresh your phone and confirm **`v16.2-TEST Android`** or **`v16.2-TEST iPhone`** in the top bar.
 4. Keep **one consistent URL per phone** so saved data stays in one place.
+
+---
+
+## Offline Photo Match (Experimental — Zero AI Required!)
+
+Try matching items **100% offline on your phone** with zero internet, zero API key, and zero cloud calls:
+
+- **From `Capture` tab:** Tap **`🧪 Match Offline (No AI)`**, snap a photo or choose from your gallery, and PackSnap compares a lightweight on-device visual fingerprint (64-bit `dHash` shape + 48-bin RGB color histogram) against all your saved item photos.
+- **From Unsorted Inbox:** Tap **`Match Offline`** right beside **`Save to Box`** and **`Scan & Assign`** on any photo card.
+- **Pick or fall back:** Tap **`Use This Name`** on one of the **Top 3 Closest Saved Matches** to save directly to your chosen box—or tap **`None Match → Ask AI`** to send it to the AI scanner instead.
+- **`⭐ Known Item` priority:** Open any saved item's Edit screen and check **`⭐ Known Item`** to give tricky repeat parts/tools a boost in offline matches.
+- **Best-results tip:** A **plain background** and **similar camera angle** give the highest offline match score!
+
+> This is a **separate trial build** (`v16.2-TEST`). Your **v14.6** and **v15.6** zip files remain completely untouched and share the exact same **JSON Backup / Safe Merge** format.
+
+---
+
+## Farm / Dead-Zone Offline Use (`🎯 Teach This Item` + `sw.js`)
+
+1. **`🎯 Teach This Item (3–5 Angles)` — Multi-Angle Offline Training:**
+   - Open any item's **Edit** screen and tap **`🎯 Teach Angles`** (next to **`⭐ Known Item`**), OR tap **`🎯 Teach Item (3–5 Angles)`** right inside **`🧪 Match Offline (No AI)`**.
+   - Enter/edit the **Item Name**, **Description / Notes** (e.g., *"Fits John Deere 4020, used, spare"*), and optional **Category / Box**, then tap **`Save Details`**.
+   - Snap or pick up to 5 angles (*Front*, *Side*, *Back*, *Top*, *Close-up*). PackSnap stores compact fingerprints (`item.refHashes`) offline on your phone so **Match Offline** finds the **best matching angle**, shows `⭐ Known · 4 angles` + `Best angle: Side` + your **Description / Notes**, and carries those notes straight over when you tap **`Use This Name`**!
+   - Tap **`Remove / Redo`** under any blurry angle to re-shoot it anytime.
+
+2. **Dead-Zone Offline Caching (`sw.js`):**
+   - Upload **all 3 files** from the zip right at the root of your GitHub / Cloudflare Pages repo: `index.html`, **`sw.js`**, and `README.md`.
+   - **Important:** Open PackSnap **once while on Wi-Fi / cell signal** so your phone saves the app shell locally. After that, PackSnap will still open and work **out on the farm with zero signal**!
+   - `sw.js` uses a **network-first** strategy, so whenever you *are* online, updates still load right away without getting stuck on old versions.
+
+---
+
+## Easy 2-Step `Teach Item` Wizard (v16.2-TEST)
+
+On the **`Capture`** tab, tap **`🎯 Teach Item`** (right next to **`🔍 Identify Offline`**):
+1. **Take 1 to 5 photos** (only 1 photo required!) and tap **`Next → Name It`**.
+2. Type the **Item Name** (plus optional **Description / Note** and **Box**) and tap **`✓ Save & Train Item`**.
+3. Done! If **`🔍 Identify Offline`** ever doesn't recognize a photo, tap **`➕ Teach This Photo as New Item`** to jump straight to Step 2 with that photo already attached.
